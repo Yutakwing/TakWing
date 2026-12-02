@@ -1,0 +1,2 @@
+.goniometry-keyboard-help { max-width: 75ch; color: var(--darkgray, #465650); font-size: .9rem; line-height: 1.5; }
+svg [tabindex]:focus-visible { outline: 3px solid #127bdf; outline-offset: 4px; }

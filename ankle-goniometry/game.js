@@ -140,6 +140,7 @@ const replayMotionButton = byId("replay-motion");
 const themeToggle = byId("theme-toggle");
 
 function localisePage() {
+  byId("angle-label").textContent = text.plantarflexion;
   document.documentElement.lang = text.lang;
   document.title = `${text.title} | Tak Wing Yu`;
   byId("back-link").href = localeKey === "en" ? "../resources.html" : `../${localeKey}/resources.html`;
@@ -541,3 +542,5 @@ localisePage();
 resetTimer();
 render();
 window.setTimeout(loadSiteStats, 400);
+
+window.GoniometryKeyboard.install({svg, getState: () => state, render, startTimer, locale: localeKey});

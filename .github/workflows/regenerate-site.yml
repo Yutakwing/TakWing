@@ -6,7 +6,8 @@ on:
     branches: [main]
     paths:
       - '*.mjs'
-      - data/publications.json
+      - data/*.json
+      - article-sources/*.md
       - .codex-review/site-audit.mjs
       - site-analytics.config.json
       - notes.css
@@ -29,10 +30,13 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Generate static pages
         run: node generate-site.mjs
+
+      - name: Run current regression checks
+        run: node --test cloudflare/test/*.test.mjs tests/review-fixes.test.mjs
 
       - name: Audit generated pages
         run: node .codex-review/site-audit.mjs

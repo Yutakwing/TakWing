@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://physio-skills-api.takwing-yu.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Student Login | Physiotherapy Skills Lab</title>
@@ -13,18 +14,7 @@
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="../../academic.css">
   <link rel="stylesheet" href="../assets/student.css">
-  <script>
-    (() => {
-      let stored = null;
-      try {
-        stored = localStorage.getItem("portfolio-theme-v2");
-      } catch (error) {
-        // The system preference remains available when storage is blocked.
-      }
-      const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = stored || system;
-    })();
-  </script>
+  <script src="../assets/theme-init.js"></script>
 </head>
 <body class="student-page">
   <header class="student-header">
@@ -55,19 +45,10 @@
       <p class="student-note">Accounts are allocated by the lecturer. Self-registration is not available.</p>
       <a class="student-back-link" href="../../index.html">Return to the public website</a>
     </section>
+    <p class="student-note"><a href="../privacy.html">Student privacy notice</a></p>
   </main>
   <script src="../assets/auth.js?v=20260908-results" defer></script>
   <script src="../assets/login.js" defer></script>
-  <script>
-    document.querySelector("[data-student-theme]").addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem("portfolio-theme-v2", next);
-      } catch (error) {
-        // Keep the theme active for this page even when storage is blocked.
-      }
-    });
-  </script>
+  <script src="../assets/theme-toggle.js" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ const second={
  'zh-hant':['庾德榮舉起張開的手掌，畫面顯示手部、手臂及臉部的彩色追蹤標記。','測試中的另一刻：看着自己的想法，隨着自己的動作作出回應。'],
  'zh-hans':['庾德荣举起张开的手掌，画面显示手部、手臂及面部的彩色追踪标记。','测试中的另一刻：看着自己的想法，随着自己的动作作出回应。']
 };
-const photo=locale=>`<figure><img src="../../assets/post-images/low-budget-ai-tracking-hand-face.png" alt="${second[locale][0]}" width="926" height="948" loading="lazy" decoding="async" style="display:block;width:min(100%,760px);height:auto;margin-inline:auto;object-fit:contain" /><figcaption>${second[locale][1]}</figcaption></figure>`;
+const photo=locale=>`<figure><img src="../../assets/post-images/low-budget-ai-tracking-hand-face.webp" alt="${second[locale][0]}" width="926" height="948" loading="lazy" decoding="async" style="display:block;width:min(100%,760px);height:auto;margin-inline:auto;object-fit:contain" /><figcaption>${second[locale][1]}</figcaption></figure>`;
 // Article source lives one directory below the locale root; English has one fewer prefix.
 const image=locale=>locale==='en'?photo(locale).replace('../../assets/','../assets/'):photo(locale);
 const angles={
@@ -18,7 +18,7 @@ const angles={
  'zh-hant':['庾德榮坐着測試原型，畫面顯示身體標記、關節角度估算，以及手部和臉部追蹤。','坐着測試原型：畫面同時顯示身體標記、關節角度估算，以及手部和臉部追蹤。這些螢幕上的估算仍需驗證。'],
  'zh-hans':['庾德荣坐着测试原型，画面显示身体标记、关节角度估算，以及手部和面部追踪。','坐着测试原型：画面同时显示身体标记、关节角度估算，以及手部和面部追踪。这些屏幕上的估算仍需验证。']
 };
-const angleImage=locale=>`<figure><img src="${locale==='en'?'../':'../../'}assets/post-images/low-budget-ai-tracking-joint-angles.png" alt="${angles[locale][0]}" width="1264" height="792" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin-inline:auto;object-fit:contain" /><figcaption>${angles[locale][1]}</figcaption></figure>`;
+const angleImage=locale=>`<figure><img src="${locale==='en'?'../':'../../'}assets/post-images/low-budget-ai-tracking-joint-angles.webp" alt="${angles[locale][0]}" width="1264" height="792" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin-inline:auto;object-fit:contain" /><figcaption>${angles[locale][1]}</figcaption></figure>`;
 export const trackingPostBodies={
  en:`<p>This week, I built a low-budget AI movement-tracking prototype.</p>
 <p>I’m a physiotherapy educator. I have no IT background. Yet here I am, watching a system I helped create follow my movements on screen.</p>

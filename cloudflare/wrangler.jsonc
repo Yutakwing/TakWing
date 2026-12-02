@@ -13,5 +13,23 @@
       "database_name": "physio-skills-test",
       "database_id": "bebe696c-68cd-4e90-979a-be7df7b21aa5"
     }
+  ],
+  "ratelimits": [
+    {
+      "name": "LOGIN_IP_LIMITER",
+      "namespace_id": "2026120201",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    },
+    {
+      "name": "LOGIN_ACCOUNT_LIMITER",
+      "namespace_id": "2026120202",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
   ]
 }

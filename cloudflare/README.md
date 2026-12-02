@@ -249,3 +249,13 @@ The browser scripts in `tests/` run against an isolated local Wrangler D1 databa
 and the repository served at `http://127.0.0.1:4201`. See the implementation report
 for commands and limits. They use existing TEST001 credentials from the ignored
 private file; they do not create or change production accounts.
+
+## Login rate limits
+
+Deploy the Worker with the accompanying `wrangler.jsonc` so both native rate-limit
+bindings are provisioned. Login allows 120 requests per IP per 60 seconds and 10
+per normalised account per 60 seconds. These are approximate per-location limits.
+Blocked requests return 429 with Retry-After; missing bindings fail closed with
+503. Unknown accounts still run password derivation. No database migration is
+required for this update. Publishing GitHub Pages does not deploy this Worker;
+run `npx wrangler deploy` from this directory using an authorised Cloudflare login.

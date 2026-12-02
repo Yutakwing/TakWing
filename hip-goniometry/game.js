@@ -60,7 +60,7 @@ const copy = {
     how: "玩法", howAxis: "把中心軸放在股骨大轉子。", howStationary: "把固定臂沿骨盆外側中線對準。",
     howMoving: "把移動臂沿股骨外側中線指向股骨外上髁。",
     flexionClinical: "練習提示：患者採仰臥位，屈曲膝關節以減少膕繩肌張力。穩定骨盆；若出現骨盆後傾或腰椎變平的代償，應停止動作。",
-    extensionClinical: "練習提示：患者採俯臥位並伸直膝關節。穩定骨盆，避免以前傾骨盆或腰椎伸展代償髖關節伸展。",
+    extensionClinical: "練習提示：患者採俯臥位並伸直膝關節。穩定骨盆，避免以骨盆前傾或腰椎伸展代償髖關節伸展。",
     stage1: "階段 1：放置中心軸", stage2: "階段 2：對準固定臂", stage3: "階段 3：對準移動臂",
     completeTitle: "挑戰完成", startFeedback: "把藍色中心拖到股骨大轉子。",
     axisCorrect: "正確。把綠色固定臂沿骨盆外側中線對準。", axisFar: distance => `中心軸距離股骨大轉子約 ${distance} 像素。`,
@@ -92,7 +92,7 @@ const copy = {
     how: "玩法", howAxis: "把中心轴放在股骨大转子。", howStationary: "把固定臂沿骨盆外侧中线对准。",
     howMoving: "把移动臂沿股骨外侧中线指向股骨外上髁。",
     flexionClinical: "练习提示：患者采用仰卧位，屈曲膝关节以减少腘绳肌张力。稳定骨盆；若出现骨盆后倾或腰椎变平的代偿，应停止动作。",
-    extensionClinical: "练习提示：患者采用俯卧位并伸直膝关节。稳定骨盆，避免以前倾骨盆或腰椎伸展代偿髋关节伸展。",
+    extensionClinical: "练习提示：患者采用俯卧位并伸直膝关节。稳定骨盆，避免以骨盆前倾或腰椎伸展代偿髋关节伸展。",
     stage1: "阶段 1：放置中心轴", stage2: "阶段 2：对准固定臂", stage3: "阶段 3：对准移动臂",
     completeTitle: "挑战完成", startFeedback: "把蓝色中心拖到股骨大转子。",
     axisCorrect: "正确。把绿色固定臂沿骨盆外侧中线对准。", axisFar: distance => `中心轴距离股骨大转子约 ${distance} 像素。`,
@@ -513,3 +513,5 @@ localisePage();
 resetTimer();
 render();
 window.setTimeout(loadSiteStats, 400);
+
+window.GoniometryKeyboard.install({svg, getState: () => state, render, startTimer, locale: localeKey});

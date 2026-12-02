@@ -12,7 +12,7 @@ import {movementAssessmentMeta} from './movement-assessment-content.mjs';
 import {profileConnections, projectEvidence} from './profile-connections.mjs';
 import {debriefMeta, debriefSlug} from "./simulation-debrief-content.mjs";
 import {summitMeta, summitSlug} from "./world-ai-summit-content.mjs";
-import {translateEditorial} from "./editorial-localisation.mjs";
+import {translateEditorial, normaliseEditorialLanguages} from "./editorial-localisation.mjs";
 import {developmentCopy, evidenceRoute, renderLeadership, renderImplementation} from "./educational-development.mjs";
 import {portfolioUi, skillsCatalogueCopy} from "./portfolio-ui.mjs";
 import {renderTalks, talks, renderEducatorResources, academicCv, portfolioMetadata} from './academic-profile.mjs';
@@ -47,7 +47,7 @@ import {
 } from "./portfolio-content.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const assetVersion = "20260809-practice-notes-v3";
+const assetVersion = "20261202-review-fixes";
 const mascotAssetVersion = "20260909-contact-form";
 const aiLiteracyAssetVersion = "20260908-results";
 const reasoningRunnerAssetVersion = "20260908-results";
@@ -789,10 +789,10 @@ const postImages = {
   341: "vr-human-physiology-cell.jpg",
   340: "active-listening-empathy-workshop.jpg",
   339: "handwritten-notes-learning.jpeg",
-  338: "low-budget-ai-tracking-prototype.png",
+  338: "low-budget-ai-tracking-prototype.webp",
   334: "movement-science-presentation-qa.webp",
   337: "cardio-ii-simulation-15-october-2026.jpg",
-  336: "world-physio-ai-summit-taiwan.jpg",
+  336: "world-physio-ai-summit-taiwan.webp",
   332: "enough-about-catching-ai-learning.webp",
   331: "can-you-hear-the-song-curse-of-knowledge.webp",
   333: "thinking-with-ai-conference.webp",
@@ -1683,7 +1683,7 @@ const pageShell = ({
   if (localeKey === "en" && !post && portfolioMetadata[pageType]) {
     [title, descriptionText] = portfolioMetadata[pageType];
   }
-  body = translateEditorial(body, localeKey);
+  body = normaliseEditorialLanguages(translateEditorial(body, localeKey), localeKey);
   const footerPurpose = localeKey === "en"
     ? "A public academic laboratory for physiotherapy education, AI, VR, and simulation."
     : localeKey === "zh-hant"
@@ -1708,7 +1708,6 @@ const pageShell = ({
       ? "./notes.html"
       : "../" + localeRelativePath(localeKey, "notes.html");
   const searchIndexPath = isPost ? "../search-index.json" : "./search-index.json";
-  const searchInlinePath = isPost ? "../search-index-inline.js" : "./search-index-inline.js";
   const alternateHref = (targetLocaleKey) =>
     post
       ? absoluteUrlFor(targetLocaleKey, { post })
@@ -1819,7 +1818,7 @@ ${languageSelector(localeKey, post, isPost, pageType)}
     <div class="page academic-page">
       <main class="content" id="main-content" tabindex="-1">${body}</main>
       <footer class="site-footer">
-        <nav aria-label="${locale.footerLinksLabel}"><a href="${staticPageHref("collaborate", localeKey, localeKey, isPost)}">${experienceContent[localeKey].nav.collaborate}</a><a href="${staticPageHref("skills-lab", localeKey, localeKey, isPost)}">${skillsLabLabel}</a><a href="${prefix}/student/login/">${portfolioUi[localeKey].login}</a>${extraScripts.includes("progress-client.js") ? "" : `<a href="${staticPageHref("privacy", localeKey, localeKey, isPost)}">${portfolioUi[localeKey].privacy}</a>`}</nav>
+        <nav aria-label="${locale.footerLinksLabel}"><a href="${staticPageHref("collaborate", localeKey, localeKey, isPost)}">${experienceContent[localeKey].nav.collaborate}</a><a href="${staticPageHref("skills-lab", localeKey, localeKey, isPost)}">${skillsLabLabel}</a><a href="${prefix}/student/login/">${portfolioUi[localeKey].login}</a><a href="${staticPageHref("privacy", localeKey, localeKey, isPost)}">${portfolioUi[localeKey].privacy}</a></nav>
         <nav class="footer-explore" aria-label="${pick(localeKey,'Explore the website','探索網站','探索网站')}">${['about','publications','media','resources','contact'].map(key=>`<a href="${staticPageHref(key,localeKey,localeKey,isPost)}"${key===activeNavKey?' aria-current="page"':''}>${key==='publications'?pick(localeKey,'Publications','學術出版','学术出版'):key==='contact'?pick(localeKey,'Contact','聯絡','联系'):experienceContent[localeKey].nav[key]}</a>`).join('')}</nav>
         ${renderFooterProfiles(localeKey)}
         <p class="footer-purpose">${footerPurpose}</p>
@@ -1832,7 +1831,6 @@ ${languageSelector(localeKey, post, isPost, pageType)}
         <div class="search-results"></div>
       </div>
     </div>
-    <script src="${searchInlinePath}?v=${assetVersion}" defer></script>
     <script src="${prefix}/script.js?v=${assetVersion}" defer></script>
 ${extraScripts.includes("progress-client.js") ? "" : `    <script src="${prefix}/assets/js/takwing-mascot.js?v=${mascotAssetVersion}" defer></script>`}
 ${extraScripts}${analyticsMarkup ? `
@@ -3079,7 +3077,7 @@ const buildSkillsLabPage = (localeKey) => {
     : `${prefix}/${href}${localeKey !== "en" && !href.startsWith("cardiorespiratory/") ? `?lang=${localeKey}` : ""}`;
   const body = `<article class="portfolio-subpage skills-lab-page" lang="${locales[localeKey].lang}">
     <section class="pilot-page-hero"><p class="eyebrow">${ui.practice}</p><h1>${ui.lab}</h1><p>${description}</p>
-      <div class="skills-access"><a class="primary-link" href="${prefix}/student/login/">${ui.login}</a><a class="secondary-link" href="${prefix}/student/dashboard/">${ui.dashboard}</a><p>${ui.recorded}</p><a href="${prefix}/student/privacy.html">${pick(localeKey,"Student privacy notice","學生私隱聲明（英文）","学生隐私声明（英文）")}</a></div>
+      <div class="skills-access"><a class="primary-link" href="${prefix}/student/login/">${ui.login}</a><a class="secondary-link" href="${prefix}/student/dashboard/">${ui.dashboard}</a><p>${ui.recorded}</p><a href="${staticPageHref("student/privacy", localeKey, localeKey, false)}">${pick(localeKey,"Student privacy notice","學生私隱摘要","学生隐私摘要")}</a></div>
     </section>
     <nav class="skills-category-nav" aria-label="${ui.categories}">${groups.map(g => `<a href="#${g.id}">${g.title}</a>`).join("")}<a href="#mobility">${ui.mobility} <small>${ui.development}</small></a><a href="#ai-movement-tracking">${tracking.title} <small>${ui.development}</small></a></nav>
     <div class="skills-category-grid">${groups.map(g => `<section class="skills-category" id="${g.id}" aria-labelledby="${g.id}-title"><p class="eyebrow">${ui.available}</p><h2 id="${g.id}-title">${g.title}</h2><p>${g.intro}</p>${g.hub ? `<a class="secondary-link" href="${activityHref(g.hub)}">${ui.hub}</a>` : ""}<ul>${g.activities.map(([title, href]) => `<li><a data-skills-activity href="${activityHref(href)}">${title}</a></li>`).join("")}</ul>${localeKey !== "en" && g.id === "cardiorespiratory" ? `<p class="skills-language-note">${ui.cardioLanguage}</p>` : ""}</section>`).join("")}
@@ -3456,7 +3454,7 @@ const buildClinicalReadinessPage = (localeKey) => {
         <div id="readinessComplete" class="lab-overlay hidden"><div class="lab-card"><p class="eyebrow">${lab.completeEyebrow}</p><h2>${lab.completeTitle}</h2><ul class="lab-completion-list">${lab.profile.map(([label, value]) => `<li><span>${label}</span><strong>${value}</strong></li>`).join("")}</ul><blockquote>${lab.completionQuote}</blockquote><button id="readinessRestartButton" class="lab-primary" type="button">${lab.exploreAgain}</button></div></div>
       </section>
       <section class="lab-station-shortcuts" aria-label="${lab.accessTitle}"><strong>${lab.accessTitle}</strong><div>${lab.access.map(([id, label]) => `<button type="button" data-readiness-station="${id}">${label}</button>`).join("")}</div></section>
-      <section class="lab-mobile-controls" aria-label="${lab.controls[0][1]}"><button type="button" data-readiness-key="ArrowUp" aria-label="${lab.controls[0][1]} up">▲</button><div><button type="button" data-readiness-key="ArrowLeft" aria-label="${lab.controls[0][1]} left">◀</button><button id="readinessInteractButton" type="button">${lab.interact}</button><button type="button" data-readiness-key="ArrowRight" aria-label="${lab.controls[0][1]} right">▶</button></div><button type="button" data-readiness-key="ArrowDown" aria-label="${lab.controls[0][1]} down">▼</button></section>
+      <section class="lab-mobile-controls" aria-label="${lab.controls[0][1]}"><button type="button" data-readiness-key="ArrowUp" aria-label="${lab.controls[0][1]} ${localeKey === "en" ? "up" : "上"}">▲</button><div><button type="button" data-readiness-key="ArrowLeft" aria-label="${lab.controls[0][1]} ${localeKey === "en" ? "left" : "左"}">◀</button><button id="readinessInteractButton" type="button">${lab.interact}</button><button type="button" data-readiness-key="ArrowRight" aria-label="${lab.controls[0][1]} ${localeKey === "en" ? "right" : "右"}">▶</button></div><button type="button" data-readiness-key="ArrowDown" aria-label="${lab.controls[0][1]} ${localeKey === "en" ? "down" : "下"}">▼</button></section>
       <section class="lab-stations">${lab.info.map(([symbol, title, text]) => `<article><span aria-hidden="true">${symbol}</span><h2>${title}</h2><p>${text}</p></article>`).join("")}</section>
       <div class="lab-support"><section class="lab-about"><h2>${lab.whyTitle}</h2><p>${lab.whyText}</p></section><aside class="lab-notice"><h2>${lab.noticeTitle}</h2><p>${lab.noticeText}</p></aside></div>
       <a class="lab-back" href="${staticPageHref("resources", localeKey, localeKey, false)}">← ${lab.back}</a>
@@ -3535,7 +3533,7 @@ const buildPost = (post, localeKey) => {
       <div class="article-tools" lang="en"><button type="button" data-copy-link hidden>Copy link</button><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteUrlFor(localeKey, { post }))}">Share on LinkedIn</a><span role="status" data-copy-status></span></div>
       <nav class="article-collections" aria-label="Writing collections" lang="en">${collections.filter(c=>writingMetadata[post.ID].collections.includes(c.id)).map(c=>`<a href="${staticPageHref('writing',localeKey,localeKey,true)}#collection-${c.id}">${escapeHtml(c.title)}</a>`).join('')}</nav>
       ${writingTranslationNotice(localeKey)}
-      ${freshnessMarkup(writingMetadata[post.ID])}
+      ${freshnessMarkup(writingMetadata[post.ID], localeKey)}
       ${renderPostAudio(post, localeKey)}
     </header>
     <figure class="post-figure">
@@ -3638,6 +3636,8 @@ ${posts.map((post) => `<item><title>${xmlEscape(stripHtml(titleFor(post, localeK
 
 fs.writeFileSync(path.join(root, ".nojekyll"), "");
 const sitemapEntries = [
+  ...Object.keys(locales).map(localeKey => absoluteUrlFor(localeKey, {pageType:"contact", pageName:"contact"})),
+  new URL("cardiorespiratory/breath-sounds/index.html", siteBase).href,
   ...Object.keys(locales).map(localeKey=>absoluteUrlFor(localeKey,{pageType:'simulation-debrief-guide',pageName:'simulation-debrief-guide'})),
   ...Object.keys(locales).flatMap(localeKey => ["publications"].map(pageName => absoluteUrlFor(localeKey,{pageType:pageName,pageName}))),
   ...Object.keys(locales).map(localeKey=>new URL((localeKey==='en'?'':localeKey+'/')+'student/privacy.html',siteBase).href),

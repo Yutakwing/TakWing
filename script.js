@@ -11,7 +11,8 @@ let focusBeforeOverlay = null;
 
 let searchIndex = window.SEARCH_INDEX || [];
 let normalizedSearchIndex = [];
-let searchIndexState = window.SEARCH_INDEX ? "ready" : "loading";
+let searchIndexState = window.SEARCH_INDEX ? "ready" : "idle";
+let searchLoadPromise;
 
 const searchMessages = {
   en: {
@@ -75,31 +76,43 @@ function prepareSearchIndex(items) {
   }));
 }
 
-if (window.SEARCH_INDEX) {
-  prepareSearchIndex(window.SEARCH_INDEX);
-} else {
-  fetch(searchIndexUrl, { cache: "no-cache" })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`Search index could not be loaded (${response.status})`);
+if (window.SEARCH_INDEX) prepareSearchIndex(window.SEARCH_INDEX);
+
+async function loadSearchIndex() {
+  if (searchIndexState === "ready") return;
+  if (searchLoadPromise) return searchLoadPromise;
+  searchIndexState = "loading";
+  const fallback = () => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = new URL("search-index-inline.js", searchIndexUrl).href;
+    script.onload = () => Array.isArray(window.SEARCH_INDEX) ? resolve(window.SEARCH_INDEX) : reject(new Error("Invalid search index"));
+    script.onerror = () => { script.remove(); reject(new Error("Search index unavailable")); };
+    document.head.append(script);
+  });
+  searchLoadPromise = (async () => {
+    try {
+      let items;
+      if (location.protocol === "file:") items = await fallback();
+      else {
+        try {
+          const response = await fetch(searchIndexUrl);
+          if (!response.ok) throw new Error("Search index unavailable");
+          items = await response.json();
+          if (!Array.isArray(items)) throw new Error("Invalid search index");
+        } catch { items = await fallback(); }
       }
-      return response.json();
-    })
-    .then((items) => {
       prepareSearchIndex(items);
-    if (searchInput?.value?.trim()) {
-      renderSearch(searchInput.value);
-    }
-    })
-    .catch((error) => {
-      console.error(error);
-      searchIndex = [];
-      normalizedSearchIndex = [];
+    } catch {
       searchIndexState = "error";
-      if (searchInput?.value?.trim()) {
-        renderSearch(searchInput.value);
-      }
-    });
+      searchLoadPromise = null; // A later open can retry.
+    }
+    if (searchInput?.value?.trim()) renderSearch(searchInput.value);
+  })();
+  return searchLoadPromise;
+}
+
+function escapeSearch(value) {
+  return String(value || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
 function normalizeSearchText(value) {
@@ -122,6 +135,7 @@ function toggleTheme() {
 }
 
 function renderSearch(query) {
+  if (!searchResults) return;
   const value = normalizeSearchText(query);
   if (!value) {
     searchResults.innerHTML = "";
@@ -169,10 +183,11 @@ function renderSearch(query) {
     .slice(0, 8)
     .map((item) => {
       if (item.empty) {
-        return `<div class="search-empty"><strong>${item.title}</strong><br><small>${item.description}</small></div>`;
+        return `<div class="search-empty"><strong>${escapeSearch(item.title)}</strong><br><small>${escapeSearch(item.description)}</small></div>`;
       }
       const url = new URL(item.href, searchBase);
-      return `<a href="${url.href}"><strong>${item.title}</strong><br><small>${item.description}</small></a>`;
+      if (!["http:", "https:", "file:"].includes(url.protocol)) return "";
+      return `<a href="${escapeSearch(url.href)}"><strong>${escapeSearch(item.title)}</strong><br><small>${escapeSearch(item.description)}</small></a>`;
     })
     .join("");
   applyLinkTargets(searchResults);
@@ -182,6 +197,7 @@ function renderSearch(query) {
 function updateProgress() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  if (!progress) return;
   progress.style.width = `${percent}%`;
 }
 
@@ -196,9 +212,11 @@ document.querySelectorAll(".theme-toggle").forEach((button) => {
 
 document.querySelectorAll(".search-button").forEach((button) => {
   button.addEventListener("click", () => {
+    if (!searchOverlay || !searchInput) return;
     focusBeforeOverlay = button;
     searchOverlay.classList.add("active");
     searchInput.focus();
+    void loadSearchIndex();
   });
 });
 
@@ -218,15 +236,15 @@ function closeMobileMenu({ restoreFocus = true } = {}) {
   if (restoreFocus) menuToggle.focus();
 }
 
-searchOverlay.addEventListener("click", (event) => {
+searchOverlay?.addEventListener("click", (event) => {
   if (event.target === searchOverlay) {
     closeSearch();
   }
 });
 
-searchInput.addEventListener("input", (event) => renderSearch(event.target.value));
+searchInput?.addEventListener("input", (event) => renderSearch(event.target.value));
 
-searchResults.addEventListener("click", (event) => {
+searchResults?.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (link) {
     searchOverlay.classList.remove("active");
@@ -235,10 +253,10 @@ searchResults.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    if (searchOverlay.classList.contains("active")) closeSearch();
-    if (mobilePanel.classList.contains("open")) closeMobileMenu();
+    if (searchOverlay?.classList.contains("active")) closeSearch();
+    if (mobilePanel?.classList.contains("open")) closeMobileMenu();
   }
-  if (event.key === "Tab" && searchOverlay.classList.contains("active")) {
+  if (event.key === "Tab" && searchOverlay?.classList.contains("active")) {
     const focusable = [...searchOverlay.querySelectorAll('input, button:not([disabled]), a[href]')].filter(el => el.getClientRects().length);
     const first = focusable[0], last = focusable.at(-1);
     if (event.shiftKey && (document.activeElement === first || !searchOverlay.contains(document.activeElement))) {
@@ -248,7 +266,7 @@ document.addEventListener("keydown", (event) => {
     }
     return;
   }
-  if (event.key === "Tab" && mobilePanel.classList.contains("open")) {
+  if (event.key === "Tab" && mobilePanel?.classList.contains("open")) {
     const focusable = [...mobilePanel.querySelectorAll('a[href], button:not([disabled])')];
     const first = focusable[0];
     const last = focusable.at(-1);
@@ -262,7 +280,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-menuToggle.addEventListener("click", () => {
+menuToggle?.addEventListener("click", () => {
   const isOpen = mobilePanel.classList.toggle("open");
   mobilePanel.setAttribute("aria-hidden", String(!isOpen));
   mobilePanel.inert = !isOpen;
@@ -270,7 +288,7 @@ menuToggle.addEventListener("click", () => {
   if (isOpen) closeMenuButton.focus();
 });
 
-closeMenuButton.addEventListener("click", () => closeMobileMenu());
+closeMenuButton?.addEventListener("click", () => closeMobileMenu());
 
 document.querySelectorAll(".mobile-panel a").forEach((link) => {
   link.addEventListener("click", () => {

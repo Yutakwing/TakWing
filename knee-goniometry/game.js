@@ -472,3 +472,5 @@ localisePage();
 resetTimer();
 render();
 window.setTimeout(loadSiteStats, 400);
+
+window.GoniometryKeyboard.install({svg, getState: () => state, render, startTimer, locale: localeKey});

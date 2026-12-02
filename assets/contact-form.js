@@ -28,7 +28,7 @@
     const payload = {
       name: fields.name.trim(), email: fields.email.trim(), subject: fields.subject.trim(), message: fields.message.trim(),
       _replyto: fields.email.trim(), _subject: `TakWing website: ${fields.subject.trim()}`,
-      _url: 'https://yutakwing.github.io/TakWing/contact.html', _template: 'table', _honey: fields.company_website,
+      _url: location.href.split('#')[0], _template: 'table', _honey: fields.company_website,
     };
     pending = true; button.disabled = true;
     show(form.dataset.sending);

@@ -46,7 +46,7 @@
     const isTypingTest = game.game_id === "typing-speed";
     const rows = [
       ["Status", item.completed ? "Completed" : "Not completed"],
-      [isTypingTest ? "Best performance score" : "Best score", item.best_score == null ? "—" : isTypingTest ? String(Math.round(item.best_score)) : `${Math.round(item.best_score)}%`],
+      ["Best score", "—"],
       ["Attempts", String(item.total_attempts)],
     ];
     if (item.best_technical_score != null) rows[1] = [isTypingTest ? 'Best accuracy' : 'Best technical score', `${item.best_technical_score}%`];

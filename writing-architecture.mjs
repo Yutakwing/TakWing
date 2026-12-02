@@ -87,13 +87,13 @@ export function articleContents(body, {shortNote = false, headingLang = "en"} = 
   const toc = !shortNote && headings.length >= 4 ? `<details class="article-toc" lang="en"><summary>In this article</summary><nav aria-label="In this article" lang="${escapeHtml(headingLang)}"><ol>${headings.map(h=>`<li><a href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a></li>`).join('')}</ol></nav></details>` : '';
   return {html,toc,headings};
 }
-export function freshnessMarkup(metadata) {
+export function freshnessMarkup(metadata, locale = "en") {
   const validDate = date => /^\d{4}-\d{2}-\d{2}$/.test(date || '') && new Date(date).toISOString().slice(0,10) === date;
   const lines=[];
   for(const [key,label] of [['editorialUpdated','Updated'],['sourceReviewDate','Sources reviewed']]) {
     if (!metadata[key]) continue;
     if (!validDate(metadata[key])) throw new Error(`Invalid ${key}`);
-    const display = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(metadata[key]));
+    const display = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale === 'zh-hant' ? 'zh-Hant' : 'zh-Hans',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(metadata[key]));
     lines.push(`${label} <time datetime="${metadata[key]}">${display}</time>`);
   }
   return lines.length ? `<p class="writing-freshness" lang="en">${lines.join(' · ')}</p>` : '';

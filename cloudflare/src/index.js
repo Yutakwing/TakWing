@@ -172,6 +172,34 @@ async function deleteExpiredSessions(env) {
     .run();
 }
 
+// Unknown and inactive accounts still perform the same password KDF.
+export async function passwordMatchesAccount(user, password, verify = verifyPassword) {
+  const matches = await verify(password, user?.password_salt || "AAAAAAAAAAAAAAAAAAAAAA==", user?.password_hash || "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+  return Boolean(user) && matches;
+}
+
+async function limitLogin(request, env, username, origin) {
+  if (!env.LOGIN_IP_LIMITER || !env.LOGIN_ACCOUNT_LIMITER) {
+    return json({error: "Sign-in is temporarily unavailable."}, 503, origin);
+  }
+  try {
+    // Hash account identifiers before using them as limiter keys.
+    const account = bytesToHex(await sha256(username));
+    const ip = request.headers.get("CF-Connecting-IP") || "local";
+    const limits = await Promise.all([
+      env.LOGIN_IP_LIMITER.limit({key: "login-ip:" + ip}),
+      env.LOGIN_ACCOUNT_LIMITER.limit({key: "login-account:" + account}),
+    ]);
+    if (limits.some(result => !result.success)) {
+      const response = json({error: "Too many sign-in attempts. Please wait a minute and try again."}, 429, origin);
+      response.headers.set("Retry-After", "60");
+      return response;
+    }
+  } catch {
+    return json({error: "Sign-in is temporarily unavailable."}, 503, origin);
+  }
+}
+
 async function login(request, env, origin) {
   let body;
   try {
@@ -186,6 +214,9 @@ async function login(request, env, origin) {
     return json({ error: "Invalid account or password." }, 401, origin);
   }
 
+  const limited = await limitLogin(request, env, username, origin);
+  if (limited) return limited;
+
   const user = await env.DB.prepare(`
     SELECT id, username, password_hash, password_salt, role
     FROM users
@@ -193,7 +224,7 @@ async function login(request, env, origin) {
     LIMIT 1
   `).bind(username).first();
 
-  if (!user || !(await verifyPassword(password, user.password_salt, user.password_hash))) {
+  if (!(await passwordMatchesAccount(user, password))) {
     return json({ error: "Invalid account or password." }, 401, origin);
   }
 
@@ -393,7 +424,7 @@ export async function handleRequest(request, env, ctx) {
 
   const { pathname } = new URL(request.url);
   try {
-    if (request.method === "POST" && pathname === "/api/login") return login(request, env, origin);
+    if (request.method === "POST" && pathname === "/api/login") return await login(request, env, origin);
     if (request.method === "POST" && pathname === "/api/logout") return logout(request, env, origin);
     if (request.method === "GET" && pathname === "/api/me") return me(request, env, origin);
     if (request.method === "GET" && pathname === "/api/games") return games(request, env, origin);

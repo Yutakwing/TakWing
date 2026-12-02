@@ -65,6 +65,7 @@ function localTarget(sourceFile, rawUrl) {
     clean = absolute.pathname;
   }
   let target;
+  if (clean.startsWith("/") && !clean.startsWith("/TakWing/")) throw new Error(`Root-relative URL outside project base: ${rawUrl}`);
   if (clean.startsWith("/TakWing/")) target = path.join(root, clean.slice("/TakWing/".length));
   else if (clean.startsWith("/")) target = path.join(root, clean.slice(1));
   else target = path.resolve(path.dirname(sourceFile), clean || path.basename(sourceFile));
@@ -79,7 +80,7 @@ for (const file of htmlFiles) {
     .map((match) => attributes(match[0]).hreflang)
     .filter(Boolean);
   if (canonical.length) {
-    const expectedAlternates = ["en", "zh-Hant", "zh-Hans", "x-default"];
+    const expectedAlternates = relative(file) === "cardiorespiratory/index.html" ? ["en", "x-default"] : ["en", "zh-Hant", "zh-Hans", "x-default"];
     for (const hreflang of expectedAlternates) {
       if (!alternates.includes(hreflang)) record(errors, file, `missing hreflang \"${hreflang}\"`);
     }

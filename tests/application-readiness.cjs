@@ -15,7 +15,7 @@ const base=process.env.SITE_URL || 'http://127.0.0.1:4201/';
    await page.keyboard.press('Tab');assert.equal(await page.locator('.skip-link').evaluate(e=>e===document.activeElement),true);
    if(locale)assert.match(await page.locator('.skip-link').innerText(),/跳至主要/);
    await page.keyboard.press('Enter');assert.equal(await page.locator('main').evaluate(e=>e===document.activeElement),true);
-   if(file==='about.html')assert(await page.locator('#academic-profiles a[href$="assets/tak-wing-yu-public-cv.pdf"]').isVisible());
+   if(file==='about.html')assert(await page.locator('a[href="./about.html#professional-background"]').isVisible());
    if(file==='media.html') {
     assert.equal(await page.locator('#talks .publication-card').count(),4);
     assert.equal(await page.locator('.talk-category-nav a').count(),2);

@@ -8,7 +8,7 @@ for(const locale of ['','zh-hant/','zh-hans/']){
  for(const doi of dois)assert(text.includes('https://doi.org/'+doi),doi);
  assert(text.includes('movement-science-presentation-qa.webp'));assert(text.includes('2026-10-19'));assert(text.includes('Tak Wing Yu'));
  const index=JSON.parse(fs.readFileSync(path.join(root,locale,'search-index.json'),'utf8'));const entry=index.find(e=>e.href.endsWith('/'+slug+'.html'));assert(entry);assert(!forbidden.test(JSON.stringify(entry)));
- assert(fs.readFileSync(path.join(root,locale,'feed.xml'),'utf8').includes(locale?'隨機':'Randomised')||locale==='zh-hans/');
+ assert(fs.readFileSync(path.join(root,locale,'feed.xml'),'utf8').includes(locale==='zh-hant/'?'隨機':locale==='zh-hans/'?'随机':'Randomised'));
 }
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});let cases=0;try{
 for(const width of [390,1440])for(const theme of ['light','dark'])for(const locale of ['','zh-hant/','zh-hans/']){

@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { hashPassword } from "../src/index.js";
+import worker, { hashPassword, passwordMatchesAccount } from "../src/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://yutakwing.github.io";
@@ -80,7 +80,7 @@ async function createEnvironment() {
       VALUES (?, ?, ?, 'student', 1)
     `).run(username, hash, saltBase64);
   }
-  return { env: { DB, ENVIRONMENT: "production", ALLOWED_ORIGIN: origin }, passwords };
+  return { env: { DB, LOGIN_IP_LIMITER: {limit:async()=>({success:true})}, LOGIN_ACCOUNT_LIMITER: {limit:async()=>({success:true})}, ENVIRONMENT: "production", ALLOWED_ORIGIN: origin }, passwords };
 }
 
 function apiRequest(path, { method = "GET", token = "", body, requestOrigin = origin } = {}) {
@@ -356,4 +356,36 @@ test('Zapier receives only a pseudonymous result; HTTP failure and duplicates do
   assert.match(calls[0].user_ref,/^[a-f0-9]{32}$/);assert.equal(calls[0].attempt_number,1);
   for(const forbidden of ['user_id','username','email','password','session_token','transcript'])assert.equal(forbidden in calls[0],false);
  } finally {globalThis.fetch=originalFetch;}
+});
+
+test("unknown accounts perform password verification without ever authenticating", async () => {
+  let calls = 0;
+  assert.equal(await passwordMatchesAccount(null, "test", async (password, salt, hash) => {
+    calls++; assert.equal(password, "test"); assert.equal(atob(salt).length, 16); assert.equal(atob(hash).length, 32); return true;
+  }), false);
+  assert.equal(calls, 1);
+});
+test("rate limits apply to valid and unknown usernames before authentication", async () => {
+  const {env,passwords}=await createEnvironment(); const keys=[];
+  env.LOGIN_ACCOUNT_LIMITER={limit:async({key})=>{keys.push(key);return {success:false}}};
+  for (const username of ["TEST001","UNKNOWN001"]) {
+    const {response}=await jsonResponse(env,"/api/login",{method:"POST",body:{username,password:passwords.get("TEST001")}});
+    assert.equal(response.status,429);assert.equal(response.headers.get("Retry-After"),"60");
+  }
+  assert(keys.every(key=>/^login-account:[a-f0-9]{64}$/.test(key)));
+});
+test("missing or unavailable limiter fails closed without creating a session", async () => {
+  const {env,passwords}=await createEnvironment(); delete env.LOGIN_IP_LIMITER;
+  const {response}=await jsonResponse(env,"/api/login",{method:"POST",body:{username:"TEST001",password:passwords.get("TEST001")}});
+  assert.equal(response.status,503);
+  assert.equal(env.DB.sqlite.prepare("SELECT count(*) AS n FROM sessions").get().n,0);
+});
+test("IP limiter covers account rotation and limiter errors fail closed", async () => {
+  const {env,passwords}=await createEnvironment();let seen;
+  env.LOGIN_IP_LIMITER={limit:async({key})=>{seen=key;return {success:false}}};
+  let result=await jsonResponse(env,"/api/login",{method:"POST",body:{username:"TEST001",password:passwords.get("TEST001")}});
+  assert.equal(result.response.status,429);assert.equal(seen,"login-ip:local");
+  env.LOGIN_IP_LIMITER={limit:async()=>{throw Error("offline")}};
+  result=await jsonResponse(env,"/api/login",{method:"POST",body:{username:"TEST001",password:passwords.get("TEST001")}});
+  assert.equal(result.response.status,503);
 });
