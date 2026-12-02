@@ -3586,3 +3586,29 @@ summary:focus-visible {
 #professional-background { scroll-margin-top: 7rem; }
 
 .publication-card h3, .publication-citation { overflow-wrap: anywhere; }
+
+/* Concise overviews with optional evidence and design detail. */
+.pilot-affiliation { margin: -.35rem 0 1.3rem; color: var(--darkgray); font-size: .95rem; }
+.project-case-studies { gap: 1.5rem; }
+.project-case-study { padding: 1.5rem 0; }
+.project-case-study header { margin-bottom: .75rem; gap: 1.25rem; }
+.project-case-study h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.project-detail, .teaching-detail, .implementation-detail, .research-approach-detail { margin: 1rem 0; border-top: 1px solid var(--lightgray); }
+.project-detail > summary, .teaching-detail > summary, .implementation-detail > summary, .research-approach-detail > summary { cursor: pointer; padding: 1rem .25rem; color: var(--secondary); font-weight: 650; }
+.project-detail > summary:focus-visible, .teaching-detail > summary:focus-visible, .implementation-detail > summary:focus-visible, .research-approach-detail > summary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.project-detail[open] { padding-bottom: 1rem; }
+.resource-category-index ul { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding-left: 1.25rem; }
+.resource-catalogue .resource-group { margin-block: 2rem; }
+.resource-group, .project-case-study, #teaching-in-practice article { scroll-margin-top: 8rem; }
+
+.pilot-projects-page .project-index { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem; margin-bottom: 2rem; }
+.pilot-projects-page .project-index a { min-height: 0; padding: .8rem 1rem; gap: .35rem; }
+.resource-catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.resource-catalogue > h2 { grid-column: 1 / -1; }
+.resource-catalogue .resource-group { margin: 0; padding: 1.25rem; border: 1px solid var(--lightgray); border-radius: 6px; }
+.resource-catalogue .resource-group h2 { font-size: 1.3rem; }
+.resource-catalogue .resource-grid { display: block; }
+.resource-catalogue .resource-grid article { padding: .8rem 0; border: 0; background: transparent; }
+.resource-catalogue .resource-grid h3 { font-size: 1.05rem; }
+.resource-catalogue .resource-grid p { font-size: .95rem; margin-bottom: 0; }
+@media (max-width: 700px) { .resource-catalogue { grid-template-columns: 1fr; } }

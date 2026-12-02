@@ -47,3 +47,21 @@ test("build audit rejects project-root mistakes and watches translation sources"
  const workflow=read(".github/workflows/regenerate-site.yml");
  assert(workflow.includes('data/*.json'));assert(workflow.includes('article-sources/*.md'));
 });
+test("copyable publication citations preserve the source author names in every language",()=>{
+ const citations=html=>[...html.matchAll(/data-citation="([^"]+)"/g)].map(m=>m[1]);
+ const english=citations(read('publications.html'));assert(english.length>0);
+ for(const locale of ['zh-hant/','zh-hans/'])assert.deepEqual(citations(read(locale+'publications.html')),english);
+});
+test("Chinese article bridges are translated and declare their locale",()=>{
+ for(const [locale,lang] of [['zh-hant','zh-Hant'],['zh-hans','zh-Hans']]){
+  let bridges=0;
+  for(const name of fs.readdirSync(path.join(root,locale,'posts')).filter(n=>n.endsWith('.html'))){
+   const html=read(locale+'/posts/'+name);
+   for(const [section] of html.matchAll(/<section class="writing-connection"[\s\S]*?<\/section>/g)){
+    bridges++;assert(section.includes('lang="'+lang+'"'));
+    for(const [,paragraph] of section.matchAll(/<p>([\s\S]*?)<\/p>/g))assert(/[\u3400-\u9fff]/.test(paragraph),name);
+   }
+  }
+  assert(bridges>0);
+ }
+});

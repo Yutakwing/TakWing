@@ -1,5 +1,5 @@
 import {retainedMeta, retainedSlug} from "./retained-learning-content.mjs";
-import {visitorCopy, featuredCaseIds, readingPostIds} from "./visitor-paths.mjs";
+import {visitorCopy, readingPostIds} from "./visitor-paths.mjs";
 import {vrCellMeta, vrCellSlug} from "./vr-cell-content.mjs";
 import {actorBlogMeta, actorBlogSlug} from "./beyond-iq-actor-content.mjs";
 import {learningBlogMeta, learningBlogSlug} from "./learning-blog-content.mjs";
@@ -47,7 +47,7 @@ import {
 } from "./portfolio-content.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const assetVersion = "20261202-review-fixes";
+const assetVersion = "20261202-content-cleanup";
 const mascotAssetVersion = "20260909-contact-form";
 const aiLiteracyAssetVersion = "20260908-results";
 const reasoningRunnerAssetVersion = "20260908-results";
@@ -1208,9 +1208,9 @@ const categories = (post) => Object.keys(post.categories || {});
 
 const localizePersonalName = (value, localeKey) => {
   if (localeKey === "en") return String(value);
-  // Keep the shared author identity and public name variants intact in JSON-LD.
-  return String(value).split(/(<script type="application\/ld\+json">[\s\S]*?<\/script>)/g)
-    .map(part => part.startsWith('<script type="application/ld+json">') ? part : part
+  // Preserve source names in structured data, bibliographic text and copied citations.
+  return String(value).split(/(<script type="application\/ld\+json">[\s\S]*?<\/script>|data-citation="[^"]*"|<p class="publication-citation">[\s\S]*?<\/p>)/g)
+    .map(part => /^(?:<script|data-citation=|<p class="publication-citation">)/.test(part) ? part : part
       .replaceAll("Tak Wing Yu", locales[localeKey].displayName)
       .replaceAll("Tak Wing", locales[localeKey].displayName)).join("");
 };
@@ -1767,7 +1767,7 @@ const pageShell = ({
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="${prefix}/styles.css?v=${assetVersion}" />
-    <link rel="stylesheet" href="${prefix}/academic.css?v=20261023-profile" />
+    <link rel="stylesheet" href="${prefix}/academic.css?v=${assetVersion}" />
     <link rel="stylesheet" href="${prefix}/assets/css/skills-lab.css?v=20260918" />
     <link rel="stylesheet" href="${prefix}/assets/css/scholarship.css?v=20260905" />
 ${extraScripts.includes("progress-client.js") ? "" : `    <link rel="stylesheet" href="${prefix}/assets/css/takwing-mascot.css?v=${mascotAssetVersion}" />`}
@@ -1922,7 +1922,7 @@ const formatPublicationCitation = (item) => {
   const volumeAndIssue = item.volume ? `${item.volume}${issue}` : "";
   const location = [volumeAndIssue, item.pages].filter(Boolean).join(": ");
   const journalPart = [trimTrailingStop(item.journal), location].filter(Boolean).join(", ");
-  return [trimTrailingStop(item.authors), year, trimTrailingStop(item.title), journalPart, item.doi ? `https://doi.org/${item.doi}` : ""]
+  return [trimTrailingStop(item.apaAuthors || item.authors), year, trimTrailingStop(item.title), journalPart, item.doi ? `https://doi.org/${item.doi}` : ""]
     .filter(Boolean)
     .join(". ")
     .replace(/\. https:\/\//, ". https://");
@@ -1940,7 +1940,7 @@ const renderPublicationActions = (item, localeKey = "en") => {
   ].filter(Boolean);
   return `<div class="citation-actions">
     ${links.join("")}
-    <button type="button" class="icon-button citation-copy" data-citation="${formatPublicationCitation(item).replace(/"/g, "&quot;")}" data-copy-label="${actionLabels.copy}" data-copied-label="${actionLabels.copied}" aria-label="${actionLabels.copy}" aria-live="polite">⎘</button>
+    <button type="button" class="icon-button citation-copy" data-citation="${escapeHtml(formatPublicationCitation(item))}" data-copy-label="${actionLabels.copy}" data-copied-label="${actionLabels.copied}" aria-label="${actionLabels.copy}" aria-live="polite">⎘</button>
   </div>`;
 };
 
@@ -2472,10 +2472,10 @@ const buildResearchPage = (localeKey) => {
 const publicationCitationHtml = item => `${escapeHtml(item.apaAuthors || item.authors)} (${item.year}). ${escapeHtml(trimTrailingStop(item.title))}. <em>${escapeHtml(item.journal)}${item.volume ? ', '+item.volume : ''}</em>${item.issue ? '('+item.issue+')' : ''}${item.pages ? ', '+item.pages : ''}.${item.doi ? (item.url === `https://doi.org/${item.doi}` ? ` <a href="${item.url}">https://doi.org/${item.doi}</a>` : ` https://doi.org/${escapeHtml(item.doi)}`) : ""}`;
 const journalPublications = () => publications.filter(p=>p.section==='peer-reviewed').sort((a,b)=>(b.publicationDate || b.year).localeCompare(a.publicationDate || a.year));
 const publicationCards = (items,localeKey) => `<div class="scholar-list">${items.map(item=>`<article class="publication-card" lang="en"><p class="eyebrow">${item.section==='peer-reviewed'?'Peer reviewed':'Preprint · Not peer reviewed'}${item.openAccess?' · Open access':''} · ${item.authors.startsWith('Tak Wing Yu')?'First author':'Co-author'}</p><h3>${escapeHtml(item.title)}</h3><p class="publication-citation">${publicationCitationHtml(item)}</p><p lang="${locales[localeKey].lang}">${publicationSummaryFor(item,localeKey)}</p>${renderPublicationActions(item,localeKey)}${item.journalUrl?`<p><a href="${item.journalUrl}">${item.openAccess?'Read open-access article':'Journal record'}</a></p>`:''}${item.earlierVersion?`<p><a href="${item.earlierVersion}">Earlier version available as a preprint.</a></p>`:''}</article>`).join('')}</div>`;
-const conferenceRecords = () => conferences.map(c=>`<article class="publication-card" lang="en"><h3>${escapeHtml(c.title)}</h3><p>${c.event} · ${c.year} · Abstract ${c.id}</p><p>${c.format} · Tak Wing Yu: ${c.role}</p></article>`).join('');
+const conferenceRecords = (localeKey) => conferences.map(c=>`<article class="publication-card" lang="${locales[localeKey].lang}"><h3 lang="en">${escapeHtml(c.title)}</h3><p><span lang="en">${escapeHtml(c.event)}</span> · ${c.year} · ${pick(localeKey,'Abstract','摘要','摘要')} ${c.id}</p><p>${c.format === 'Poster' ? pick(localeKey,'Poster','海報報告','海报展示') : pick(localeKey,'Oral presentation','口頭報告','口头报告')} · ${pick(localeKey,'Tak Wing Yu: Presenting author','報告作者：庾德榮','报告作者：庾德荣')}</p></article>`).join('');
 const buildPublicationsPage = localeKey => {
  const t=(...x)=>pick(localeKey,...x);
- const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section><section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords()}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — repository record','健康專業教育中的虛擬實境：儲存庫紀錄','健康专业教育中的虚拟现实：存储库记录')}</h3><p>${t('Descriptive label; the formal title is awaiting verification. This is separate from the journal articles above.','以上為描述性標籤，正式標題仍待核實，並非上列期刊論文。','以上为描述性标签，正式标题仍待核实，并非上列期刊论文。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
+ const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section><section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords(localeKey)}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — repository record','健康專業教育中的虛擬實境：儲存庫紀錄','健康专业教育中的虚拟现实：存储库记录')}</h3><p>${t('Descriptive label; the formal title is awaiting verification. This is separate from the journal articles above.','以上為描述性標籤，正式標題仍待核實，並非上列期刊論文。','以上为描述性标签，正式标题仍待核实，并非上列期刊论文。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
  const schema={'@context':'https://schema.org','@graph':journalPublications().map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.split(', ').map(name=>({'@type':'Person',name})),datePublished:p.publicationDate || p.year,identifier:p.doi,url:p.journalUrl || p.url,isPartOf:{'@type':'Periodical',name:p.journal},...(p.openAccess?{isAccessibleForFree:true}:{})}))};
  return pageShell({localeKey,title:t('Publications','學術出版','学术出版')+' | Tak Wing Yu',descriptionText:t('Journal articles and verified scholarly outputs by Tak Wing Yu.','庾德榮的期刊論文及已核實學術成果。','庾德荣的期刊论文及已核实学术成果。'),pageType:'publications',body,structuredData:`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`});
 };
@@ -2496,10 +2496,7 @@ const buildTeachingPage = (localeKey) => {
         <p class="eyebrow">${labels.title}</p>
         <div><h1>${labels.title}</h1><p>${content.intro}</p></div>
       </div>
-      ${localeKey === "en" ? `<nav class="teaching-section-nav" aria-label="Teaching page sections"><a href="#teaching-approach">Approach and feedback</a><a href="#teaching-curriculum">Curriculum and assessment</a><a href="#teaching-in-practice">Teaching examples</a><a href="#teaching-reflection">Reflection</a></nav>` : ""}
-      <div class="teaching-overview-grid">
-        ${content.spotlights.map(([label, title, summary]) => `<article class="teaching-spotlight-card"><span>${label}</span><strong>${title}</strong><p>${summary}</p></article>`).join("")}
-      </div>
+      <nav class="teaching-section-nav" aria-label="${pick(localeKey,"Teaching page sections","教學頁章節","教学页章节")}"><a href="#teaching-approach">${labels.approachTitle}</a><a href="#teaching-in-practice">${pick(localeKey,"Teaching examples","教學案例","教学案例")}</a><a href="#teaching-curriculum">${labels.curriculumTitle}</a><a href="#educational-development">${pick(localeKey,"Leadership","教育發展","教育发展")}</a></nav>
       ${renderMovementFeature(localeKey, staticPageHref("skills-lab", localeKey, localeKey, false))}
     </section>
     <section class="section-block teaching-pathway-section">
@@ -2507,27 +2504,16 @@ const buildTeachingPage = (localeKey) => {
       <ol class="practice-pathway">${positioning.teachingSteps.map((step, index) => `<li><span>0${index + 1}</span><strong>${step}</strong></li>`).join("")}</ol>
       <p class="pathway-note">${positioning.teachingClosing}</p>
     </section>
-    <section class="section-block thinking-partner-section">
-      <div><p class="eyebrow">${positioning.researchEyebrow}</p><h2>${positioning.aiTitle}</h2><p>${positioning.aiText}</p></div>
-      <ol class="reasoning-sequence">${positioning.aiSequence.map((step) => `<li>${step}</li>`).join("")}</ol>
-    </section>
-    <section class="section-block split-section">
-      <div class="section-heading"><p class="eyebrow">${labels.areasEyebrow}</p><h2>${labels.areasTitle}</h2></div>
-      <div class="scholar-list compact"><article class="publication-card">${renderList(content.areas)}</article></div>
-    </section>
     <section class="section-block split-section" id="teaching-approach">
       <div class="section-heading"><p class="eyebrow">${labels.approachEyebrow}</p><h2>${labels.approachTitle}</h2></div>
-      <div class="scholar-list compact"><article class="publication-card">${localeKey === "en" ? teachingContext.approach : ""}${renderList(content.approaches)}</article></div>
+      <div class="scholar-list compact"><article class="publication-card">${localeKey === "en" ? teachingContext.approach : ""}<details class="teaching-detail"><summary>${pick(localeKey,"Teaching principles","教學原則","教学原则")}</summary>${renderList(content.approaches)}</details></article></div>
     </section>
     <section class="section-block split-section" id="teaching-curriculum">
       <div class="section-heading"><p class="eyebrow">${labels.curriculumEyebrow}</p><h2>${labels.curriculumTitle}</h2></div>
-      <div class="scholar-list compact"><article class="publication-card">${localeKey === "en" ? teachingContext.curriculum : ""}${renderList(content.curriculum)}</article></div>
+      <div class="scholar-list compact"><article class="publication-card">${localeKey === "en" ? teachingContext.curriculum : ""}<details class="teaching-detail"><summary>${pick(localeKey,"Curriculum and assessment responsibilities","課程與評核工作","课程与评核工作")}</summary>${renderList(content.curriculum)}</details></article></div>
     </section>
     ${renderLeadership(localeKey)}
     ${renderTeachingPractice(localeKey)}
-    ${localeKey === "en" ? `<section class="section-block">
-      <article class="award-card"><span>Interactive learning tool</span><strong>AI Literacy Check for Health Professions</strong><p>A simple 15-question knowledge check on verification, privacy, bias, learning, and responsible AI use.</p><p><a class="primary-link" href="./ai-literacy-check.html">Take the AI literacy check</a></p></article>
-    </section>` : ""}
     <section class="section-block">
       <article class="award-card"><span>${labels.innovation}</span><strong>${labels.innovationTitle}</strong><p>${content.innovation}</p></article>
     </section>
@@ -2605,8 +2591,8 @@ const practiceHref = (link, localeKey) => link.page === 'goniometry'
   : `${staticPageHref(link.page,localeKey,localeKey,true)}${link.fragment ? `#${link.fragment}` : ''}`;
 const renderWritingConnections = (post, localeKey) => {
   const m=writingMetadata[post.ID];
-  return `${m.practiceLinks?.length ? `<section class="writing-connection" lang="en"><h2>From writing to practice</h2>${m.practiceLinks.map(l=>`<p>${escapeHtml(l.text)}</p><a href="${practiceHref(l,localeKey)}">${escapeHtml(l.title)}</a>`).join('')}</section>` : ''}
-  ${m.ideaProgression?.length ? `<section class="writing-connection" lang="en"><h2>Where this idea went next</h2>${m.ideaProgression.map(l=>{const target=posts.find(p=>p.ID===l.postId); return `<p>${escapeHtml(l.text)}</p><a href="${postHref(target,localeKey,true)}" lang="${locales[localeKey].lang}">${titleFor(target,localeKey)}</a>`;}).join('')}</section>` : ''}
+  return `${m.practiceLinks?.length ? `<section class="writing-connection" lang="${locales[localeKey].lang}"><h2>From writing to practice</h2>${m.practiceLinks.map(l=>`<p>${escapeHtml(l.text)}</p><a href="${practiceHref(l,localeKey)}">${escapeHtml(l.title)}</a>`).join('')}</section>` : ''}
+  ${m.ideaProgression?.length ? `<section class="writing-connection" lang="${locales[localeKey].lang}"><h2>Where this idea went next</h2>${m.ideaProgression.map(l=>{const target=posts.find(p=>p.ID===l.postId); return `<p>${escapeHtml(l.text)}</p><a href="${postHref(target,localeKey,true)}" lang="${locales[localeKey].lang}">${titleFor(target,localeKey)}</a>`;}).join('')}</section>` : ''}
   ${m.officialSources?.length ? `<section class="writing-official-sources" lang="en"><h2>Official sources</h2><p>Supplementary provenance: this official source is already cited elsewhere in the Writing archive. Its inclusion does not indicate a new policy review.</p><ul>${m.officialSources.map(l=>`<li><a href="${escapeHtml(l.url)}">${escapeHtml(l.title)}</a></li>`).join('')}</ul></section>` : ''}`;
 };
 
@@ -2822,21 +2808,6 @@ const renderVisitorPaths = localeKey => {
   </nav>`;
 };
 
-const renderFeaturedCases = localeKey => {
-  const copy = visitorCopy[localeKey];
-  const projects = experienceContent[localeKey].projectsData;
-  return `<section id="case-studies" class="section-block featured-case-studies" aria-labelledby="featured-case-title">
-    <div class="section-heading"><h2 id="featured-case-title">${copy.cases}</h2></div>
-    <div class="visitor-grid">${featuredCaseIds.map((id, i) => {
-      const project = projects.find(item => item.id === id);
-      return `<article class="publication-card"><h3>${project.title}</h3>
-        <dl>${copy.caseLabels.map((label, j) => `<dt>${label}</dt><dd>${copy.caseNotes[i][j]}</dd>`).join("")}</dl>
-        <div class="visitor-links"><a href="#${id}">${copy.caseAction}</a>${id === "physiology-vr" ? `<a href="${postHref(posts.find(post => post.ID === 341), localeKey)}">${writingPageContent[localeKey].readArticle}</a>` : ""}</div>
-      </article>`;
-    }).join("")}</div>
-  </section>`;
-};
-
 const buildMergedIndex = (localeKey) => {
   const locale = locales[localeKey];
   const content = experienceContent[localeKey];
@@ -2856,6 +2827,7 @@ const buildMergedIndex = (localeKey) => {
         <p class="eyebrow">${home.eyebrow}</p>
         <h1 class="pilot-name">${home.name}</h1>
         <p class="pilot-role">${home.role}</p>
+        <p class="pilot-affiliation">${pick(localeKey,"Saint Francis University, Hong Kong","香港聖方濟各大學","香港圣方济各大学")}</p>
 
         <h2 class="pilot-title">${pick(localeKey,"Better learning through AI, VR and simulation.","用人工智能、虛擬實境和模擬教學改善學習。","用人工智能、虚拟现实和模拟教学改善学习。")}</h2>
         <p class="pilot-lede">${home.lede}</p>
@@ -2943,17 +2915,11 @@ const buildMergedResearchPage = (localeKey) => {
   const preprints = publications.filter((item) => item.section === "preprint");
   const body = `<article class="portfolio-subpage pilot-projects-page">
     <section class="pilot-page-hero"><p class="eyebrow">${experience.nav.research}</p><h1>${experience.nav.research}</h1><p>${academicPageContent[localeKey].research.intro}</p></section>
-  <section class="learning-connection" data-reveal>
-    <div><p class="eyebrow">${home.connectionEyebrow}</p><h2>${home.connectionTitle}</h2><p>${home.connectionIntro}</p></div>
-    <ol>${home.connectionSteps.map(([title, text]) => `<li><strong>${title}</strong><span>${text}</span></li>`).join("")}</ol>
-    <p class="connection-closing">${home.connectionClosing}</p>
-  </section>
-    ${renderFeaturedCases(localeKey)}
     ${renderImplementation(localeKey)}
     <section class="section-block research-positioning">
       <div class="section-heading"><p class="eyebrow">${positioning.researchEyebrow}</p><div><h2>${positioning.researchTitle}</h2><p>${positioning.researchIntro}</p></div></div>
-      <article class="thinking-partner-card"><div><h3>${positioning.aiTitle}</h3><p>${positioning.aiText}</p></div><ol class="reasoning-sequence">${positioning.aiSequence.map((step) => `<li>${step}</li>`).join("")}</ol></article>
-      <article class="vrilo-pathway"><header><p class="eyebrow">${positioning.vriloEyebrow}</p><h3>${positioning.vriloTitle}</h3><p>${positioning.vriloIntro}</p></header><ol>${positioning.vriloStages.map((stage, index) => `<li><span>0${index + 1}</span><strong>${stage}</strong></li>`).join("")}</ol></article>
+      <details class="research-approach-detail"><summary>${pick(localeKey,"AI and VR learning design","人工智能與虛擬實境學習設計","人工智能与虚拟现实学习设计")}</summary><article class="thinking-partner-card"><div><h3>${positioning.aiTitle}</h3><p>${positioning.aiText}</p></div><ol class="reasoning-sequence">${positioning.aiSequence.map((step) => `<li>${step}</li>`).join("")}</ol></article>
+      <article class="vrilo-pathway"><header><p class="eyebrow">${positioning.vriloEyebrow}</p><h3>${positioning.vriloTitle}</h3><p>${positioning.vriloIntro}</p></header><ol>${positioning.vriloStages.map((stage, index) => `<li><span>0${index + 1}</span><strong>${stage}</strong></li>`).join("")}</ol></article></details>
     </section>
     <figure class="research-context">
       <img src="${rootPrefixFor(localeKey, false)}/assets/post-images/when-teaching-becomes-boring.webp" alt="${postImageAlts[localeKey][330]}" width="1200" height="800" loading="lazy" decoding="async" />
@@ -2961,9 +2927,11 @@ const buildMergedResearchPage = (localeKey) => {
     </figure>
     ${profileConnections(profile,localeKey,"research")}
     <p><a class="secondary-link" href="./simulation-debrief-guide.html">${pick(localeKey,'Use the simulation debrief worksheet','使用模擬教學反思工作紙','使用模拟教学反思工作纸')}</a></p>
+    <section id="case-studies" class="section-block"><h2>${pick(localeKey,"Projects and evidence","項目與證據","项目与证据")}</h2><p>${pick(localeKey,"Browse each project’s purpose and status. Open its evidence and design details for the full account.","先了解各項目的目的與進展，再展開證據及設計細節。","先了解各项目的目的与进展，再展开证据及设计细节。")}</p></section>
     <nav class="project-index" aria-label="${content.title}">${experience.projectsData.map((project) => `<a href="#${project.id}"><span>${project.number}</span>${project.title}</a>`).join("")}</nav>
     <div class="project-case-studies">${experience.projectsData.map((project) => `<section id="${project.id}" class="project-case-study">
       <header><span>${project.number}</span><div><p class="eyebrow">${content.eyebrow}</p>${projectStatusBadge(project, localeKey)}<h2>${project.title}</h2><p>${project.strapline}</p></div></header>
+      <details class="project-detail"><summary>${pick(localeKey,"Evidence and design details","證據與設計細節","证据与设计细节")}</summary>
       ${projectImage(project, localeKey)}
       ${projectEvidence(project,localeKey)}
       <div class="project-evidence-grid">
@@ -2975,6 +2943,7 @@ const buildMergedResearchPage = (localeKey) => {
       <aside><span>${content.labels.next}</span><strong>${project.next}</strong></aside>
       ${projectRelatedWriting(project, localeKey)}
       ${localeKey === "en" && ["reasoning-chatbot","simulation-role-rotation","vr-acupuncture"].includes(project.id) ? `<p lang="en"><a class="secondary-link" href="./teaching.html#${project.id === "simulation-role-rotation" ? "simulation-learning" : project.id === "vr-acupuncture" ? "technology-learning" : "movement-assessment"}">Explore the related teaching design</a></p>` : ""}
+      </details>
     </section>`).join("")}</div>
     <section id="publications" class="section-block"><h2>${pick(localeKey,'Research outputs','研究成果','研究成果')}</h2><p><a class="primary-link" href="./publications.html">${pick(localeKey,'View publications and scholarly outputs','查看出版與學術成果','查看出版与学术成果')}</a></p></section>
   </article>`;
@@ -3044,10 +3013,8 @@ const buildMergedResourcesPage = (localeKey) => {
   resources.items
     .filter((item) => !individualGoniometryGames.has(item[2]))
     .forEach((item) => groupedItems[groupFor(item[2])[0]].push(item));
-  const resourceCards = (items) => items.map(([title, text, href, action]) => {
-    const [, detailKey] = groupFor(href);
-    return `<article><span>${resources.available}</span><h3>${title}</h3><p>${text}</p><dl class="resource-details">${href === "typing-test" ? '<div lang="en"><dt>Time</dt><dd>60 seconds</dd></div>' : ""}<div><dt>${groupUi.audience}</dt><dd>${groupUi.audiences[detailKey]}</dd></div><div><dt>${groupUi.practice}</dt><dd>${groupUi.practices[detailKey]}</dd></div></dl><a class="secondary-link" href="${resourceHref(href)}">${action}</a></article>`;
-  }).join("");
+  const resourceCards = (items) => items.map(([title, text, href]) => `<article><h3><a href="${resourceHref(href)}">${title}</a></h3><p>${text}</p></article>`).join("");
+
   const studentAccess = {
     en: ["Have an account?", "Log in here", "Access the Student Skills Lab and track your practice progress."],
     "zh-hant": ["已有帳戶？", "按此登入", "進入學生技能實驗室，記錄你的練習進度。"],
@@ -3057,9 +3024,10 @@ const buildMergedResourcesPage = (localeKey) => {
     <section class="pilot-page-hero"><p class="eyebrow">${resources.eyebrow}</p><h1>${resources.title}</h1><p>${resources.intro}</p><p class="student-access"><strong>${studentAccess[0]}</strong> <a class="secondary-link" href="${prefix}/student/login/">${studentAccess[1]}</a><br><span>${studentAccess[2]}</span></p></section>
     <p class="skills-lab-entry"><a class="secondary-link" href="${staticPageHref("skills-lab", localeKey, localeKey, false)}">${portfolioUi[localeKey].explore}</a> — ${portfolioUi[localeKey].browse}</p>
     ${renderEducatorResources(localeKey)}
-    <details class="section-block"><summary>${portfolioUi[localeKey].existing}</summary>
+    <nav class="resource-category-index" aria-label="${pick(localeKey,"Available resources","可用資源","可用资源")}"><h2>${pick(localeKey,"Browse available resources","瀏覽可用資源","浏览可用资源")}</h2><ul>${groupUi.groups.map(([id,title],index)=>`<li><a href="#${index===0?"goniometry":id==="integrated"?"interactive-tools":id}">${title}</a></li>`).join("")}</ul></nav>
+    <section class="section-block resource-catalogue"><h2>${portfolioUi[localeKey].existing}</h2>
     ${groupUi.groups.map(([id, title, intro], index) => `<section id="${index === 0 ? "goniometry" : id === "integrated" ? "interactive-tools" : id}" class="section-block resource-group"><div class="section-heading"><div><p class="eyebrow">${resources.available}</p><h2>${title}</h2></div><p>${intro}</p></div><div class="resource-grid">${resourceCards(groupedItems[id])}</div></section>`).join("")}
-    </details>
+    </section>
     <section class="design-prompt"><p class="eyebrow">${resources.promptTitle}</p><blockquote>${resources.prompt}</blockquote></section>
   </article>`;
   return pageShell({ localeKey, title: `${resources.title} | ${locale.siteName}`, descriptionText: resources.intro, body, pageType: "resources" });
@@ -3107,7 +3075,7 @@ const buildMediaPage = (localeKey) => {
     <section class="section-block media-featured" id="featured-video" aria-labelledby="featured-video-title" lang="en">
       <div class="section-heading"><p class="eyebrow">Watch</p><h2 id="featured-video-title">Featured video</h2></div>
       <article class="media-feature-card">
-        <div class="media-player"><iframe src="https://www.youtube-nocookie.com/embed/${showcase.id}?playsinline=1&amp;autoplay=0" width="640" height="360" title="${showcase.title} — ${showcase.label}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="media-player"><iframe src="https://www.youtube-nocookie.com/embed/${showcase.id}?playsinline=1&amp;autoplay=0" width="640" height="360" title="${pick(localeKey,showcase.title + ' — ' + showcase.label,'教與學中的科技：教學短片','教与学中的技术：教学短片')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="media-feature-copy"><p class="eyebrow">${showcase.label}</p><h3>${showcase.title}</h3><p>${showcase.description}</p><p class="media-feature-source">YouTube title: ${showcase.sourceTitle}</p><a class="secondary-link" href="${showcase.watchUrl}" target="_blank" rel="noopener noreferrer">Watch on YouTube<span aria-hidden="true"> ↗</span></a></div>
       </article>
     </section>
@@ -3504,7 +3472,7 @@ const renderArticleDiscovery = (post, localeKey) => {
   const chronological = [[posts[index + 1], "Previous article"], [posts[index - 1], "Next article"]].filter(([item]) => item);
   return `<section class="continue-exploring"><h2 lang="en">Continue exploring</h2><div class="scholarship-grid">${related.map((item) => `<article><span class="eyebrow">${categoryFor(item, locales[localeKey])}</span><h3><a href="${postHref(item, localeKey, true)}">${titleFor(item, localeKey)}</a></h3><p>${summaryFor(item, localeKey, 150)}</p></article>`).join("")}</div></section>
     <nav class="post-sequence" aria-label="Chronological articles">${chronological.map(([item, label]) => `<a href="${postHref(item, localeKey, true)}"><small lang="en">${label}</small>${titleFor(item, localeKey)}</a>`).join("")}</nav>
-    <section class="follow-work" lang="en"><h2>Follow my work</h2><p>I write about clinical reasoning, AI, virtual reality, simulation and health professions education.</p><nav aria-label="Follow my work">${profiles.map(([label, href]) => `<a href="${href}">${label}</a>`).join("")}</nav></section>`;
+    <section class="follow-work" lang="${locales[localeKey].lang}"><h2>Follow my work</h2><p>I write about clinical reasoning, AI, virtual reality, simulation and health professions education.</p><nav aria-label="Follow my work">${profiles.map(([label, href]) => `<a href="${href}" lang="en">${label}</a>`).join("")}</nav></section>`;
 };
 
 const buildPost = (post, localeKey) => {
@@ -3529,7 +3497,7 @@ const buildPost = (post, localeKey) => {
       <p class="content-meta">${locale.displayName} · <time datetime="${post.date.slice(0, 10)}">${formatDate(post.date, locale)}</time> · <span data-reading-time data-reading-label="${writingPageContent[localeKey].minuteRead}">${readingMinutes(post, localeKey)} ${writingPageContent[localeKey].minuteRead}</span> · ${formatLabel}${categoryFor(post, locale)}</p>
       <h1>${title}</h1>
       <p class="post-standfirst">${summaryFor(post, localeKey, 220)}</p>
-      ${localeKey !== "en" ? '<!-- Translation pending: sharing tools and article discovery headings. -->' : ""}
+
       <div class="article-tools" lang="en"><button type="button" data-copy-link hidden>Copy link</button><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteUrlFor(localeKey, { post }))}">Share on LinkedIn</a><span role="status" data-copy-status></span></div>
       <nav class="article-collections" aria-label="Writing collections" lang="en">${collections.filter(c=>writingMetadata[post.ID].collections.includes(c.id)).map(c=>`<a href="${staticPageHref('writing',localeKey,localeKey,true)}#collection-${c.id}">${escapeHtml(c.title)}</a>`).join('')}</nav>
       ${writingTranslationNotice(localeKey)}
