@@ -8,6 +8,7 @@ export const collections = [
 const A = 'ai-learning-assessment', C = 'clinical-reasoning', V = 'vr-simulation', E = 'educator-life';
 const entry = (collections, contentType, rationale, extra = {}) => ({collections, contentType, rationale, ...extra});
 export const writingMetadata = {
+  343: entry([A,E], "ESSAY", "Personal reflection on AI assistants, vibe coding, app development and time saved; no model-specific or quantified productivity claims."),
   342: entry([A,V], "ESSAY", "Curriculum reflection on cognitive offloading, foundational knowledge, and evaluating retention and transfer in AI and VR."),
   341: entry([V,E], "PRACTICE NOTE", "Classroom reflection on shared VR exploration, safety roles and the distinction between identification and explanation."),
   340: entry([C,E,V], "ESSAY", "Personal reflection on actor training, emotional intelligence and clinical readiness; workshop observations are not a formal effectiveness evaluation.", {sourceReviewDate:"2026-11-06"}),
