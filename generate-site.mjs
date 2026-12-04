@@ -789,7 +789,7 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][342] = 
 Object.assign(postSummaries["zh-hant"], {333:"反思課程改革、批判性人工智能素養，以及如何讓學生判斷保持在教育設計的核心。"});
 Object.assign(postSummaries["zh-hans"], {333:"反思课程改革、批判性人工智能素养，以及如何让学生判断保持在教育设计的核心。"});
 const postImages = {
-  343: "my-journey-with-ai.webp",
+  343: "my-journey-with-ai-v2.webp",
   342: "what-learners-keep.svg",
   341: "vr-human-physiology-cell.jpg",
   340: "active-listening-empathy-workshop.jpg",
