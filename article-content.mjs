@@ -1,3 +1,4 @@
+import {icfBodies} from "./icf-symposium-content.mjs";
 import {journeyBodies} from "./ai-journey-content.mjs";
 import {retainedBodies} from "./retained-learning-content.mjs";
 import {vrCellBodies} from "./vr-cell-content.mjs";
@@ -4069,3 +4070,5 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][341] = 
 for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][342] = retainedBodies[locale];
 
 for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][343] = journeyBodies[locale];
+
+for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][344] = icfBodies[locale];

@@ -1,3 +1,4 @@
+import {icfMeta, icfSlug} from "./icf-symposium-content.mjs";
 import {journeyMeta, journeySlug} from "./ai-journey-content.mjs";
 import {retainedMeta, retainedSlug} from "./retained-learning-content.mjs";
 import {visitorCopy, readingPostIds} from "./visitor-paths.mjs";
@@ -57,6 +58,7 @@ const postsExport = JSON.parse(fs.readFileSync(path.join(root, "wordpress-posts.
 const site = JSON.parse(fs.readFileSync(path.join(root, "wordpress-site.json"), "utf8"));
 const publications = JSON.parse(fs.readFileSync(path.join(root, "data", "publications.json"), "utf8"));
 const draftPosts = [
+  { ID:344, author:{name:"Dr Tommy T. W. Yu"}, date:"2026-12-05T18:00:00+08:00", modified:"2026-12-05T18:00:00+08:00", title:icfMeta.en.title, slug:icfSlug, excerpt:icfMeta.en.summary, content:"", categories:{"Health Professional Education Blogs":{name:"Health Professional Education Blogs"}} },
   { ID:343, author:{name:"Tak Wing Yu"}, date:"2026-12-03T12:00:00+08:00", modified:"2026-12-03T12:00:00+08:00", title:journeyMeta.en.title, slug:journeySlug, excerpt:journeyMeta.en.summary, content:"", categories:{"Health Professional Education Blogs":{name:"Health Professional Education Blogs"}} },
   { ID:342, author:{name:"Tak Wing Yu"}, date:"2026-11-13T12:00:00+08:00", modified:"2026-11-13T12:00:00+08:00", title:retainedMeta.en.title, slug:retainedSlug, excerpt:retainedMeta.en.summary, content:"", categories:{"Health Professional Education Blogs":{name:"Health Professional Education Blogs"}} },
   { ID:341, author:{name:"Tak Wing Yu"}, date:"2026-11-07T14:24:00+08:00", modified:"2026-11-07T14:24:00+08:00", title:vrCellMeta.en.title, slug:vrCellSlug, excerpt:vrCellMeta.en.summary, content:"", categories:{"Health Professional Education Blogs":{name:"Health Professional Education Blogs"}} },
@@ -432,7 +434,7 @@ const draftPosts = [
     categories: { "Health Professional Education Blogs": { name: "Health Professional Education Blogs" } },
   },
 ];
-const portfolioPostIds = new Set([343, 342, 341, 340, 339, 338, 337, 336, 332, 331, 333, 334, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 306, 305, 304, 303, 302, 301, 300, 256, 226, 254, 227, 217, 215, 200, 189, 181, 175, 146, 137]);
+const portfolioPostIds = new Set([344, 343, 342, 341, 340, 339, 338, 337, 336, 332, 331, 333, 334, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 306, 305, 304, 303, 302, 301, 300, 256, 226, 254, 227, 217, 215, 200, 189, 181, 175, 146, 137]);
 const posts = [...postsExport.posts, ...draftPosts]
   .filter((post) => portfolioPostIds.has(post.ID))
   .sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -619,6 +621,7 @@ const postTitles = {
     300: "人工智能应是思考伙伴，而不是临床捷径",
   },
 };
+for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][344] = icfMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][343] = journeyMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][336] = summitMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][337] = debriefMeta[locale].title;
@@ -777,6 +780,7 @@ const postSummaries = {
     300: "主张物理治疗学生应先自行推理，再咨询人工智能，并继续为临床判断负责。",
   },
 };
+for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][344] = icfMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][343] = journeyMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][336] = summitMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][337] = debriefMeta[locale].summary;
@@ -789,6 +793,7 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][342] = 
 Object.assign(postSummaries["zh-hant"], {333:"反思課程改革、批判性人工智能素養，以及如何讓學生判斷保持在教育設計的核心。"});
 Object.assign(postSummaries["zh-hans"], {333:"反思课程改革、批判性人工智能素养，以及如何让学生判断保持在教育设计的核心。"});
 const postImages = {
+  344: "icf-symposium-2026-guest-collage.jpg",
   343: "my-journey-with-ai-v2.webp",
   342: "what-learners-keep.svg",
   341: "vr-human-physiology-cell.jpg",
@@ -1015,6 +1020,7 @@ const postImageAlts = {
     300: "物理治疗教师与学生在临床推理中把人工智能作为辅助思考工具。",
   },
 };
+for (const locale of ["en", "zh-hant", "zh-hans"]) postImageAlts[locale][344] = icfMeta[locale].alt;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postImageAlts[locale][343] = journeyMeta[locale].alt;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postImageAlts[locale][336] = summitMeta[locale].alt;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postImageAlts[locale][337] = debriefMeta[locale].alt;
@@ -1068,6 +1074,7 @@ const postImageCaptions = {
     320: "从治疗床的另一端，亲身体验颈椎牵引装置。",
   },
 };
+for (const locale of ["en", "zh-hant", "zh-hans"]) postImageCaptions[locale][344] = icfMeta[locale].caption;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postImageCaptions[locale][343] = journeyMeta[locale].caption;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postImageCaptions[locale][336] = summitMeta[locale].caption;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postImageCaptions[locale][337] = debriefMeta[locale].caption;
@@ -1227,7 +1234,7 @@ const categoryCount = posts.reduce((acc, post) => {
 }, {});
 
 const aiPostIds = new Set([343, 342, 339, 338, 337, 336, 332, 333, 334, 329, 318, 317, 316, 315, 312, 311, 309, 307, 306, 305, 303, 301, 300, 256, 226]);
-const physioPostIds = new Set([341, 340, 331, 327, 326, 325, 324, 323, 322, 321, 320, 319, 314, 313, 217, 215, 200, 189, 181, 175, 146]);
+const physioPostIds = new Set([344, 341, 340, 331, 327, 326, 325, 324, 323, 322, 321, 320, 319, 314, 313, 217, 215, 200, 189, 181, 175, 146]);
 const practiceNotePostIds = new Set([327, 326, 325, 324, 323, 322, 321, 320]);
 
 const postGroupKey = (post) => {
@@ -1616,7 +1623,7 @@ const imageSrc = (post, localeKey, isPost = false) =>
   `${rootPrefixFor(localeKey, isPost)}/assets/post-images/${postImages[post.ID]}`;
 
 const postImage = (post, localeKey, isPost = false, className = "post-image", loading = null) => {
-  const isFullImagePost = isPost && (post.ID === 341 || post.ID === 340 || post.ID === 339 || post.ID === 338 || post.ID === 337 || post.ID === 336 || post.ID === 331 || post.ID === 332 || post.ID === 333 || post.ID === 334 || post.ID === 310 || post.ID === 320 || post.ID === 322);
+  const isFullImagePost = isPost && (post.ID === 344 || post.ID === 341 || post.ID === 340 || post.ID === 339 || post.ID === 338 || post.ID === 337 || post.ID === 336 || post.ID === 331 || post.ID === 332 || post.ID === 333 || post.ID === 334 || post.ID === 310 || post.ID === 320 || post.ID === 322);
   const isPortraitArticleImage = isPost && (post.ID === 340 || post.ID === 339 || post.ID === 320);
   const imageClass = isFullImagePost ? `${className} post-image--contain` : className;
   const loadingMode = loading || (isPost ? "eager" : "lazy");
@@ -1625,8 +1632,8 @@ const postImage = (post, localeKey, isPost = false, className = "post-image", lo
     : isFullImagePost
     ? "display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain"
     : "display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover";
-  const width = post.ID === 341 ? 1280 : post.ID === 340 ? 756 : post.ID === 339 ? 1128 : post.ID === 338 ? 1068 : post.ID === 337 ? 1600 : post.ID === 336 ? 4319 : post.ID === 331 || post.ID === 332 ? 1600 : post.ID === 333 ? 1672 : post.ID === 334 ? 1536 : post.ID === 320 ? 900 : 1200;
-  const height = post.ID === 341 ? 1280 : post.ID === 340 ? 1280 : post.ID === 339 ? 1600 : post.ID === 338 ? 760 : post.ID === 337 ? 1200 : post.ID === 336 ? 4319 : post.ID === 331 || post.ID === 332 ? 901 : post.ID === 333 ? 941 : post.ID === 334 ? 1024 : post.ID === 320 ? 1199 : post.ID === 322 ? 1200 : 800;
+  const width = post.ID === 344 || post.ID === 341 ? 1280 : post.ID === 340 ? 756 : post.ID === 339 ? 1128 : post.ID === 338 ? 1068 : post.ID === 337 ? 1600 : post.ID === 336 ? 4319 : post.ID === 331 || post.ID === 332 ? 1600 : post.ID === 333 ? 1672 : post.ID === 334 ? 1536 : post.ID === 320 ? 900 : 1200;
+  const height = post.ID === 344 || post.ID === 341 ? 1280 : post.ID === 340 ? 1280 : post.ID === 339 ? 1600 : post.ID === 338 ? 760 : post.ID === 337 ? 1200 : post.ID === 336 ? 4319 : post.ID === 331 || post.ID === 332 ? 901 : post.ID === 333 ? 941 : post.ID === 334 ? 1024 : post.ID === 320 ? 1199 : post.ID === 322 ? 1200 : 800;
   return `<img class="${imageClass}" src="${imageSrc(post, localeKey, isPost)}" alt="${postImageAlts[localeKey][post.ID]}" width="${width}" height="${height}" loading="${loadingMode}"${loadingMode === "eager" ? ' fetchpriority="high"' : ""} decoding="async" style="${inlineStyle}" />`;
 };
 
