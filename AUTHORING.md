@@ -50,8 +50,10 @@ Run `node tests/phase2-blog-publication.cjs` with a local `/TakWing/` preview an
 
 The approved education-first structure is rendered by `portfolio-revamp.mjs`, using translated interface copy in `portfolio-revamp-content.mjs` and public records in `data/portfolio-contributions.json`. Each contribution needs a stable ID, category, three translated titles and summaries, role, status and a relevant evidence link. Keep private working-dossier material outside this public registry.
 
-The generator produces Contributions, Professional Learning and a real printable CV in all three languages, and builds their search entries and sitemap URLs. Existing article and project anchors remain stable. The Collaborate alias preserves query parameters and fragments when forwarding to Contact.
+The generator produces Contributions, Professional Learning pages in all three languages, and builds their search entries and sitemap URLs. Existing article and project anchors remain stable. The Collaborate alias preserves query parameters and fragments when forwarding to Contact.
 
 Use `python3 preview.py` or `Start Preview.command` for a local review. The server is local-only, blocks external data submissions and adds a review banner. It never publishes the site.
 
 Checks: `node .codex-review/site-audit.mjs`, `node --test tests/portfolio-revamp.test.mjs`, and the existing regression suite. Browser checks are `tests/portfolio-revamp.browser.cjs`, `tests/portfolio-print.browser.cjs` and `tests/mini-game-review.browser.cjs`; set `PLAYWRIGHT_MODULE` if Playwright is not on the normal Node module path.
+
+The public site has no CV page or download. Keep personal career histories, application material and internal verification notes outside the public repository. About contains a short professional biography; exclude retired CV routes from links, search and the sitemap.

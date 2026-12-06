@@ -2,13 +2,6 @@ import fs from 'node:fs';
 import {escapeHtml as esc} from './writing-architecture.mjs';
 export const conferences = JSON.parse(fs.readFileSync(new URL('./data/conferences.json', import.meta.url), 'utf8'));
 export const pick = (locale, en, tc, sc) => locale === 'zh-hant' ? tc : locale === 'zh-hans' ? sc : en;
-export const education = [
- {degree:['Doctor of Philosophy in Physiotherapy','物理治療哲學博士','物理治疗哲学博士'],year:2026},
- {degree:['Master of Science in Physiotherapy','物理治療理學碩士','物理治疗理学硕士'],year:2017},
- {degree:['Bachelor of Science (Honours) in Physiotherapy','物理治療理學士（榮譽）','物理治疗理学士（荣誉）'],year:2013}
-];
-export const thesis = 'Development of Guiding Principles for the Use of Virtual Reality to Support Teaching and Learning for Health Professions Students';
-export function educationHtml(locale) {return `<ul>${education.map(d=>`<li><strong>${pick(locale,...d.degree)}</strong><br>${pick(locale,'University of the Western Cape, South Africa','南非西開普大學','南非西开普大学')} · ${d.year}</li>`).join('')}</ul><p>${pick(locale,'PhD thesis','博士論文','博士论文')}: <em lang="en">${thesis}</em></p>`;}
 export const studentPrivacyBody = `<h1>Student Skills Lab privacy notice</h1><p>Last updated: 6 October 2026. This notice describes the account and progress system in the repository. It is separate from public-site analytics.</p>
 <section><h2>Information recorded</h2><p>Allocated username, account status, a salted password hash and session records are stored for authentication. Plaintext passwords are not stored in the database. A session token is held in your browser’s sessionStorage for sign-in; sessions expire after eight hours or are revoked when you log out.</p><p>Tracked activities record the activity ID, attempt identifier, technical and independence scores, completion, attempts within the activity, hint and AI request counts, highest support level, duration, categorised errors, timestamps and limited activity metrics such as typing speed and accuracy. A separate progress summary records latest/best scores and cumulative attempts and support use. The result endpoint does not store chatbot transcripts or raw pointer movements.</p></section>
 <section><h2>Purpose and assessment</h2><p>Records support practice feedback, personal progress and educational improvement. Scores are intended for formative practice and do not represent formal clinical competency assessment. These records are not a certification of competence or an automatic summative grade. Public, untracked play remains available without saving results to a student account.</p></section>

@@ -9,5 +9,4 @@
  const articleSelect=document.querySelector('[data-writing-area]');
  const filter=install({search:document.querySelector('[data-writing-search]'),select:articleSelect,items:[...document.querySelectorAll('[data-writing-article]')],count:document.querySelector('[data-writing-count]'),category:el=>el.dataset.collections.split(' '),contents:el=>el.textContent});
  document.querySelectorAll('[data-writing-filter]').forEach(button=>button.addEventListener('click',()=>{articleSelect.value=button.dataset.writingFilter;filter();document.getElementById('archive').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector('[data-writing-search]').focus({preventScroll:true});}));
- document.querySelector('[data-print-cv]')?.addEventListener('click',()=>window.print());
 })();

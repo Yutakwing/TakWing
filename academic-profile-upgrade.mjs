@@ -1,13 +1,4 @@
 const t=(l,en,tc,sc)=>l==='zh-hant'?tc:l==='zh-hans'?sc:en;
-export function professionalBackground(l){
- const rows=[
- [['April 2024–present','2024年4月至今','2024年4月至今'],['Senior Lecturer in Physiotherapy','物理治療高級講師','物理治疗高级讲师'],['Saint Francis University, Hong Kong. Undergraduate teaching, curriculum coordination, assessment and educational development.','香港聖方濟各大學；本科教學、課程統籌、評估與教育發展。','香港圣方济各大学；本科教学、课程统筹、评估与教育发展。']],
- [['1 March 2024–28 February 2027','2024年3月1日至2027年2月28日','2024年3月1日至2027年2月28日'],['Research Fellow','研究員','研究员'],['Department of Physiotherapy, University of the Western Cape, South Africa.','南非西開普大學物理治療學系。','南非西开普大学物理治疗学系。']],
- [['December 2015–December 2023','2015年12月至2023年12月','2015年12月至2023年12月'],['Clinical Supervisor and Lecturer','臨床督導與講師','临床督导与讲师'],['University of the Western Cape, South Africa.','南非西開普大學。','南非西开普大学。']],
- [['2015–December 2023','2015年至2023年12月','2015年至2023年12月'],['Private practice owner and physiotherapist','私人診所創辦人及物理治療師','私人诊所创办人及物理治疗师'],['Yu Tak Wing Physiotherapist, South Africa. Community rehabilitation and patient education alongside teaching and clinical supervision.','南非 Yu Tak Wing Physiotherapist；在教學與臨床督導工作以外，提供社區復康及病人教育。','南非 Yu Tak Wing Physiotherapist；在教学与临床督导工作以外，提供社区康复及患者教育。']]
- ];
- return `<section class="section-block" id="professional-background"><h2>${t(l,'Professional background','專業經歷','专业经历')}</h2><p>${t(l,'Selected appointments and clinical experience.','精選任職及臨床經驗。','精选任职及临床经验。')}</p><ol class="background-timeline">${rows.map(([date,title,detail])=>`<li><p class="eyebrow">${t(l,...date)}</p><h3>${t(l,...title)}</h3><p>${t(l,...detail)}</p></li>`).join('')}</ol></section>`;
-}
 export function debriefGuide(l){
  const prompts=[
  [['Notice','觀察','观察'],['What happened? Describe one observable action without naming a learner or patient.','發生了甚麼？描述一項可觀察的行動，不記錄學習者或病人姓名。','发生了什么？描述一项可观察的行动，不记录学习者或患者姓名。']],

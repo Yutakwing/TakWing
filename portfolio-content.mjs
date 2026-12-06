@@ -144,16 +144,6 @@ export const aboutContent = {
     "School of Health Sciences",
     "Saint Francis University, Hong Kong",
   ],
-  education: [
-    "BSc in Physiotherapy",
-    "MSc in Physiotherapy",
-    "PhD in Physiotherapy, completed in 2026",
-  ],
-  registration: [
-    "Registered Physiotherapist in Hong Kong",
-    "Registered Physiotherapist with the Health Professions Council of South Africa (HPCSA)",
-    "Registered Physiotherapist with the UK Health and Care Professions Council (HCPC)",
-  ],
   researchInterests: [
     "Artificial intelligence in health professions education",
     "Virtual reality and immersive learning",
@@ -236,92 +226,6 @@ export const teachingContent = {
     "A current area of innovation is the development and integration of a virtual reality acupuncture learning application with training, practice, and assessment modes.",
 };
 
-export const cvContent = {
-  intro:
-    "This profile summary presents a concise overview of the current academic role, teaching, research, and professional profile.",
-  sections: [
-    {
-      title: "Current appointment",
-      items: [
-        "Senior Lecturer in Physiotherapy",
-        "School of Health Sciences",
-        "Saint Francis University, Hong Kong",
-      ],
-    },
-    {
-      title: "Professional profile",
-      items: [
-        "Physiotherapy Educator and Researcher",
-        "Research interests in artificial intelligence, virtual reality, clinical reasoning, educational technology, and health professions education",
-        "Academic writer maintaining a public reflective notebook on teaching, learning, research, and emerging technology",
-      ],
-    },
-    {
-      title: "Qualifications and registration",
-      items: [
-        "PhD in Physiotherapy completed in 2026",
-        "Registered Physiotherapist in Hong Kong",
-      ],
-    },
-    {
-      title: "Subject areas",
-      items: [
-        "Human Physiology",
-        "Functional Anatomy",
-        "Movement Science and Kinesiology",
-        "Advanced Health Technology",
-        "Acupuncture for Physiotherapist Practice",
-        "Physiotherapy Assessment and Clinical Reasoning",
-      ],
-    },
-    {
-      title: "Teaching and curriculum work",
-      items: [
-        "Constructive Alignment and Learning Design",
-        "Case-Based and Active Learning",
-        "Virtual Reality and AI-Supported Teaching Innovation",
-        "OSPE and Practical Assessment Design",
-        "Internal Moderation, Rubrics, and Case Development",
-        "Curriculum Alignment and Staff Development in Teaching and Learning",
-      ],
-    },
-    {
-      title: "Research themes",
-      items: [
-        "Artificial intelligence in health professions education",
-        "Virtual reality and immersive learning",
-        "Clinical reasoning and assessment",
-        "Physiotherapy education and inclusive learning design",
-        "Movement, rehabilitation, and sports technology",
-      ],
-    },
-    {
-      title: "Selected current projects",
-      items: [
-        "AI-supported clinical reasoning in physiotherapy education",
-        "Virtual reality design principles for health professions education",
-        "VR-supported acupuncture learning",
-        "Technology-enhanced movement and sports research",
-      ],
-    },
-    {
-      title: "Award and recognition",
-      items: [
-        "Teaching Excellence Award, 2026",
-      ],
-    },
-    {
-      title: "Contact",
-      items: [
-        "Tak Wing Yu",
-        "Senior Lecturer in Physiotherapy",
-        "School of Health Sciences, Saint Francis University, Hong Kong",
-        "Email: twyu@sfu.edu.hk",
-        "Personal email: yutakwing001@gmail.com",
-      ],
-    },
-  ],
-};
 
 export const englishPagePlaceholders = {
   about: {

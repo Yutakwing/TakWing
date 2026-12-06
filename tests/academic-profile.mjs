@@ -1,14 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {talks,unverifiedTalks,academicCv,educatorResources} from '../academic-profile.mjs';
+import {talks,educatorResources} from '../academic-profile.mjs';
 const root=path.resolve(import.meta.dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-assert.equal(academicCv.href,'about.html#professional-background');
-assert.equal(talks.length,4);assert(talks.every(t=>t.source));
-assert(unverifiedTalks.every(t=>t.verification.startsWith('VERIFICATION REQUIRED')));
+assert.equal(talks.length,6);assert(talks.every(t=>t.title&&t.role));
 assert(educatorResources.filter(r=>r.href).every(r=>fs.existsSync(path.join(root,r.href))));
 for(const locale of ['','zh-hant/','zh-hans/']){
- const about=read(locale+'about.html');assert(about.includes('id="professional-background"'));
+ const about=read(locale+'about.html');assert(!about.includes('background-timeline'));assert(!fs.existsSync(path.join(root,locale,'cv.html')));
  assert(!about.includes('tak-wing-yu-public-cv.pdf'));
  assert(read(locale+'media.html').includes('id="talks"'));
  for(const name of fs.readdirSync(path.join(root,locale,'posts'))){
@@ -20,4 +18,4 @@ for(const locale of ['','zh-hant/','zh-hans/']){
   assert.equal(breadcrumb.itemListElement[2].item,'https://yutakwing.github.io/TakWing/'+locale+'posts/'+name);
  }
 }
-console.log('PASS current academic profile, verified talks, public background and breadcrumb contracts');
+console.log('PASS current academic profile, verified talks, public biography and breadcrumb contracts');

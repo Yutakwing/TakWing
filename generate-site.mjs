@@ -12,8 +12,8 @@ import {learningBlogMeta, learningBlogSlug} from "./learning-blog-content.mjs";
 import {trackingPostMeta, trackingPostSlug} from "./low-budget-tracking-content.mjs";
 import { trackingProjects, trackingUi } from "./tracking-projects.mjs";
 import {studentPrivacyPage} from './student/privacy-notice.mjs';
-import {professionalBackground,debriefGuide} from './academic-profile-upgrade.mjs';
-import {pick,conferences,educationHtml} from './profile-evidence.mjs';
+import {debriefGuide} from './academic-profile-upgrade.mjs';
+import {pick,conferences} from './profile-evidence.mjs';
 import {movementAssessmentMeta} from './movement-assessment-content.mjs';
 import {profileConnections, projectEvidence} from './profile-connections.mjs';
 import {debriefMeta, debriefSlug} from "./simulation-debrief-content.mjs";
@@ -21,7 +21,7 @@ import {summitMeta, summitSlug} from "./world-ai-summit-content.mjs";
 import {translateEditorial, normaliseEditorialLanguages} from "./editorial-localisation.mjs";
 import {developmentCopy, evidenceRoute, renderLeadership, renderImplementation} from "./educational-development.mjs";
 import {portfolioUi, skillsCatalogueCopy} from "./portfolio-ui.mjs";
-import {renderTalks, talks, renderEducatorResources, academicCv, portfolioMetadata} from './academic-profile.mjs';
+import {renderTalks, talks, renderEducatorResources, portfolioMetadata} from './academic-profile.mjs';
 import { renderTeachingPractice, teachingContext } from './teaching-practice.mjs';
 import { renderSiteAnalytics, privacyBody, privacyDescription, analyticsConfig } from "./site-analytics.mjs";
 import { collections, writingMetadata, articleContents, freshnessMarkup, validateWritingMetadata, escapeHtml } from "./writing-architecture.mjs";
@@ -42,7 +42,6 @@ import { reasoningRunnerContent } from "./reasoning-runner-content.mjs";
 import { clinicalReadinessContent } from "./clinical-readiness-content.mjs";
 import {
   aboutContent,
-  cvContent,
   englishPagePlaceholders,
   homepageContent,
   profile,
@@ -53,7 +52,7 @@ import {
 } from "./portfolio-content.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const assetVersion = "20261206-portfolio";
+const assetVersion = "20261206-public-profile";
 const mascotAssetVersion = "20260909-contact-form";
 const aiLiteracyAssetVersion = "20260908-results";
 const reasoningRunnerAssetVersion = "20260908-results";
@@ -1119,7 +1118,6 @@ const locales = {
       publications: "Publications",
       teaching: "Teaching",
       writing: "Writing",
-      cv: "CV",
       contact: "Contact",
       notes: "Notes",
     },
@@ -1160,7 +1158,6 @@ const locales = {
       publications: "出版",
       teaching: "教學",
       writing: "寫作",
-      cv: "履歷",
       contact: "聯絡",
       notes: "筆記",
     },
@@ -1201,7 +1198,6 @@ const locales = {
       publications: "出版",
       teaching: "教学",
       writing: "写作",
-      cv: "履历",
       contact: "联系",
       notes: "笔记",
     },
@@ -1410,16 +1406,12 @@ const academicPageContent = {
         title: "About", profile: "Profile", appointment: "Current appointment", background: "Background",
         educationRegistration: "Education and registration", education: "Education", registration: "Professional registration",
         research: "Research", interests: "Research interests", service: "Service", leadership: "Selected academic leadership and service",
-        cvEyebrow: "CV highlights", cvTitle: "Professional profile at a glance", award: "Award",
+        award: "Award",
       },
       currentAppointment: aboutContent.currentAppointment,
       secondaryAppointment: ["Research Fellow", "Community and Health Sciences", "University of the Western Cape"],
-      education: aboutContent.education,
-      registration: aboutContent.registration,
       researchInterests: aboutContent.researchInterests,
       leadershipService: aboutContent.leadershipService,
-      cvIntro: cvContent.intro,
-      cvSections: cvContent.sections,
     },
     research: {
       description: englishPagePlaceholders.research.description,
@@ -1465,8 +1457,6 @@ const academicPageContent = {
     redirects: {
       publications: "Publication information has been folded into the Research page to keep the site simpler and easier to navigate.",
       publicationsAction: "View Research",
-      cv: "CV content has been merged into the About page to keep the site simpler.",
-      cvAction: "View About",
     },
   },
   "zh-hant": {
@@ -1497,21 +1487,13 @@ const academicPageContent = {
       description: "庾德榮的專業背景、現任職務與學術簡介。",
       biography: ["我是物理治療教育工作者與研究人員，工作聚焦健康專業教育、教育科技、臨床推理及課程設計。", "我的工作連結物理治療、教學創新與應用學術研究，特別關注人工智能、虛擬實境、評估、無障礙使用，以及具意義學習經驗的設計。"],
       imageAlt: "展示庾德榮學術職銜與研究興趣的專業簡介卡。",
-      labels: { title: "關於", profile: "簡介", appointment: "現任職務", background: "背景", educationRegistration: "學歷與專業註冊", education: "學歷", registration: "專業註冊", research: "研究", interests: "研究興趣", service: "服務", leadership: "精選學術領導與服務", cvEyebrow: "履歷重點", cvTitle: "專業概況", award: "獎項" },
+      labels: { title: "關於", profile: "簡介", appointment: "現任職務", background: "背景", educationRegistration: "學歷與專業註冊", education: "學歷", registration: "專業註冊", research: "研究", interests: "研究興趣", service: "服務", leadership: "精選學術領導與服務", award: "獎項" },
       currentAppointment: ["物理治療高級講師", "健康科學院", "聖方濟各大學，香港"],
       secondaryAppointment: ["研究員", "社區與健康科學學院", "西開普大學"],
       education: ["物理治療學士", "物理治療碩士", "物理治療博士，2026 年完成"], registration: ["香港註冊物理治療師", "南非醫療專業委員會（HPCSA）註冊物理治療師", "英國健康與照護專業委員會（HCPC）註冊物理治療師"],
       researchInterests: ["健康專業教育中的人工智能", "虛擬實境與沉浸式學習", "臨床推理與評估", "學習設計與課程配合", "教育科技的實施與無障礙使用", "動作、復康與運動科技"],
       leadershipService: ["物理治療教育的課程與評估設計", "運用虛擬實境及人工智能輔助學習的教學創新", "內部審核、個案設計及實務評估發展", "教與學相關的員工發展及教育交流"],
-      cvIntro: "以下概述目前的學術職務、教學、研究及專業背景。",
-      cvSections: [
-        { title: "現任職務", items: ["物理治療高級講師", "健康科學院", "聖方濟各大學，香港"] },
-        { title: "專業概況", items: ["物理治療教育工作者與研究人員", "研究人工智能、虛擬實境、臨床推理、教育科技及健康專業教育", "透過公開筆記本反思教學、學習、研究及新興科技"] },
-        { title: "學歷與註冊", items: ["2026 年完成物理治療博士學位", "香港註冊物理治療師"] },
-        { title: "教學與課程工作", items: ["建構性配合與學習設計", "個案為本及主動學習", "虛擬實境與人工智能輔助教學創新", "OSPE 與實務評估設計", "內部審核、評分準則及個案發展"] },
-        { title: "研究主題", items: ["健康專業教育中的人工智能", "虛擬實境與沉浸式學習", "臨床推理與評估", "物理治療教育與共融學習設計", "動作、復康與運動科技"] },
-        { title: "獎項與肯定", items: ["教學卓越獎，2026"] },
-      ],
+
     },
     research: {
       description: "庾德榮在物理治療與健康專業教育方面的研究主題、現行項目及學術成果。",
@@ -1545,7 +1527,7 @@ const academicPageContent = {
       labels: { title: "教學", areasEyebrow: "教學範疇", areasTitle: "教學範疇", approachEyebrow: "方法", approachTitle: "教育方法", curriculumEyebrow: "課程", curriculumTitle: "課程與評估工作", innovation: "教學創新", innovationTitle: "虛擬實境針灸學習應用程式" },
     },
     contact: { description: "庾德榮的大學及個人聯絡資料與學術平台連結。", title: "聯絡", intro: "大學及個人聯絡資料，以及可用的學術平台連結。", imageAlt: "庾德榮戴着混合實境頭戴裝置並微笑的風格化肖像。", details: "聯絡資料", profiles: "學術平台", profilesIntro: "瀏覽外部研究及出版紀錄。", universityEmail: "大學電郵", personalEmail: "個人電郵" },
-    redirects: { publications: "出版資料已整合至研究頁面，讓網站更簡潔易用。", publicationsAction: "瀏覽研究", cv: "履歷內容已整合至關於頁面，讓網站更簡潔。", cvAction: "瀏覽關於" },
+    redirects: { publications: "出版資料已整合至研究頁面，讓網站更簡潔易用。", publicationsAction: "瀏覽研究", },
   },
   "zh-hans": {
     profile: { headline: "物理治疗教育工作者与研究人员", secondaryHeadline: "人工智能、虚拟现实、临床推理与健康专业教育", appointment: "物理治疗高级讲师", school: "健康科学学院", institution: "圣方济各大学，香港", portraitAlt: "庾德荣的专业肖像。" },
@@ -1562,12 +1544,11 @@ const academicPageContent = {
       description: "庾德荣的专业背景、现任职务与学术简介。",
       biography: ["我是物理治疗教育工作者与研究人员，工作聚焦健康专业教育、教育科技、临床推理及课程设计。", "我的工作连接物理治疗、教学创新与应用学术研究，特别关注人工智能、虚拟现实、评估、无障碍使用，以及有意义学习体验的设计。"],
       imageAlt: "展示庾德荣学术职衔与研究兴趣的专业简介卡。",
-      labels: { title: "关于", profile: "简介", appointment: "现任职务", background: "背景", educationRegistration: "学历与专业注册", education: "学历", registration: "专业注册", research: "研究", interests: "研究兴趣", service: "服务", leadership: "精选学术领导与服务", cvEyebrow: "履历重点", cvTitle: "专业概况", award: "奖项" },
+      labels: { title: "关于", profile: "简介", appointment: "现任职务", background: "背景", educationRegistration: "学历与专业注册", education: "学历", registration: "专业注册", research: "研究", interests: "研究兴趣", service: "服务", leadership: "精选学术领导与服务", award: "奖项" },
       currentAppointment: ["物理治疗高级讲师", "健康科学学院", "圣方济各大学，香港"], secondaryAppointment: ["研究员", "社区与健康科学学院", "西开普大学"], education: ["物理治疗学士", "物理治疗硕士", "物理治疗博士，2026 年完成"], registration: ["香港注册物理治疗师", "南非医疗专业委员会（HPCSA）注册物理治疗师", "英国健康与照护专业委员会（HCPC）注册物理治疗师"],
       researchInterests: ["健康专业教育中的人工智能", "虚拟现实与沉浸式学习", "临床推理与评估", "学习设计与课程衔接", "教育科技的实施与无障碍使用", "动作、康复与运动科技"],
       leadershipService: ["物理治疗教育的课程与评估设计", "运用虚拟现实及人工智能辅助学习的教学创新", "内部审核、案例设计及实践评估发展", "教与学相关的教师发展及教育交流"],
-      cvIntro: "以下概述目前的学术职务、教学、研究及专业背景。",
-      cvSections: [{ title: "现任职务", items: ["物理治疗高级讲师", "健康科学学院", "圣方济各大学，香港"] }, { title: "专业概况", items: ["物理治疗教育工作者与研究人员", "研究人工智能、虚拟现实、临床推理、教育科技及健康专业教育", "通过公开笔记本反思教学、学习、研究及新兴科技"] }, { title: "学历与注册", items: ["2026 年完成物理治疗博士学位", "香港注册物理治疗师"] }, { title: "教学与课程工作", items: ["建构性衔接与学习设计", "案例为本及主动学习", "虚拟现实与人工智能辅助教学创新", "OSPE 与实践评估设计", "内部审核、评分标准及案例发展"] }, { title: "研究主题", items: ["健康专业教育中的人工智能", "虚拟现实与沉浸式学习", "临床推理与评估", "物理治疗教育与包容性学习设计", "动作、康复与运动科技"] }, { title: "奖项与肯定", items: ["教学卓越奖，2026"] }],
+
     },
     research: {
       description: "庾德荣在物理治疗与健康专业教育方面的研究主题、当前项目及学术成果。",
@@ -1584,7 +1565,7 @@ const academicPageContent = {
       labels: { title: "教学", areasEyebrow: "教学领域", areasTitle: "教学领域", approachEyebrow: "方法", approachTitle: "教育方法", curriculumEyebrow: "课程", curriculumTitle: "课程与评估工作", innovation: "教学创新", innovationTitle: "虚拟现实针灸学习应用程序" },
     },
     contact: { description: "庾德荣的大学及个人联系资料与学术平台链接。", title: "联系", intro: "大学及个人联系资料，以及可用的学术平台链接。", imageAlt: "庾德荣戴着混合现实头戴设备并微笑的风格化肖像。", details: "联系资料", profiles: "学术平台", profilesIntro: "浏览外部研究及出版记录。", universityEmail: "大学邮箱", personalEmail: "个人邮箱" },
-    redirects: { publications: "出版资料已整合至研究页面，让网站更简洁易用。", publicationsAction: "浏览研究", cv: "履历内容已整合至关于页面，让网站更简洁。", cvAction: "浏览关于" },
+    redirects: { publications: "出版资料已整合至研究页面，让网站更简洁易用。", publicationsAction: "浏览研究", },
   },
 };
 
@@ -1706,7 +1687,7 @@ const pageShell = ({
     body=revampBody({localeKey,pageType,body,post,context:{
       articles:posts.map(p=>({id:p.ID,title:titleFor(p,localeKey),href:postHref(p,localeKey),date:p.date.slice(0,10),dateLabel:formatDate(p.date,locale),summary:summaryFor(p,localeKey,170),collections:writingMetadata[p.ID].collections})),
       publications:journalPublications(),citations:journalPublications().map(publicationCitationHtml),projects:experienceContent[localeKey].projectsData,
-      analyticsEnabled:analyticsConfig.enabled,education:educationHtml(localeKey),background:professionalBackground(localeKey),funding:renderImplementation(localeKey).slice(renderImplementation(localeKey).indexOf('<section class="section-block" id="funded-education"')),
+      analyticsEnabled:analyticsConfig.enabled,funding:renderImplementation(localeKey).slice(renderImplementation(localeKey).indexOf('<section class="section-block" id="funded-education"')),
       profileLinks:profileConnections(profile,localeKey,"about"),readingList:renderReadingList(localeKey)
     }});
   }
@@ -1844,7 +1825,7 @@ ${languageSelector(localeKey, post, isPost, pageType)}
       <main class="content" id="main-content" tabindex="-1">${body}</main>
       <footer class="site-footer">
         <nav aria-label="${locale.footerLinksLabel}"><a href="${staticPageHref("contact", localeKey, localeKey, isPost)}">${navLabel(localeKey,"contact",experienceContent[localeKey].nav.collaborate)}</a><a href="${staticPageHref("skills-lab", localeKey, localeKey, isPost)}">${skillsLabLabel}</a><a href="${prefix}/student/login/">${portfolioUi[localeKey].login}</a><a href="${staticPageHref("privacy", localeKey, localeKey, isPost)}">${portfolioUi[localeKey].privacy}</a></nav>
-        <nav class="footer-explore" aria-label="${pick(localeKey,'Explore the website','探索網站','探索网站')}">${['about','publications','media','resources','contributions','cv','professional-learning'].map(key=>`<a href="${staticPageHref(key,localeKey,localeKey,isPost)}"${key===activeNavKey?' aria-current="page"':''}>${key==='contributions'?pick(localeKey,'Contributions','貢獻紀錄','贡献记录'):key==='cv'?pick(localeKey,'CV','履歷','简历'):key==='professional-learning'?pick(localeKey,'Professional learning','專業學習','专业学习'):key==='media'?pick(localeKey,'Talks & media','演講與媒體','演讲与媒体'):key==='publications'?pick(localeKey,'Publications','學術出版','学术出版'):key==='contact'?pick(localeKey,'Contact','聯絡','联系'):experienceContent[localeKey].nav[key]}</a>`).join('')}</nav>
+        <nav class="footer-explore" aria-label="${pick(localeKey,'Explore the website','探索網站','探索网站')}">${['about','publications','media','resources','contributions','professional-learning'].map(key=>`<a href="${staticPageHref(key,localeKey,localeKey,isPost)}"${key===activeNavKey?' aria-current="page"':''}>${key==='contributions'?pick(localeKey,'Contributions','貢獻紀錄','贡献记录'):key==='professional-learning'?pick(localeKey,'Professional learning','專業學習','专业学习'):key==='media'?pick(localeKey,'Talks & media','演講與媒體','演讲与媒体'):key==='publications'?pick(localeKey,'Publications','學術出版','学术出版'):key==='contact'?pick(localeKey,'Contact','聯絡','联系'):experienceContent[localeKey].nav[key]}</a>`).join('')}</nav>
         ${renderFooterProfiles(localeKey)}
         <p class="footer-purpose">${footerPurpose}</p>
         <p>© <span data-current-year>2026</span> ${locale.displayName}. ${locale.copyright}</p>
@@ -1994,7 +1975,6 @@ const renderEmailLinks = (localeKey = "en", className = "profile-links") => {
   const contact = academicPageContent[localeKey].contact;
   const entries = [
     [contact.universityEmail, profile.institutionalEmail],
-    [contact.personalEmail, profile.personalEmail],
   ].filter(([, email]) => email);
   return `<div class="${className}">${entries.map(([label, email]) => `<span>${label}: ${email}</span>`).join("")}</div>`;
 };
@@ -2104,7 +2084,7 @@ const buildSearchEntries = (localeKey) => {
       href: "./collaborate.html",
       description: content.collaborate.intro,
       category: "Collaborate",
-      content: searchText(content.collaborate.interests, content.collaborate.invitation, profile.institutionalEmail, profile.personalEmail, "ORCID Google Scholar LinkedIn Instagram yutakwing002"),
+      content: searchText(content.collaborate.interests, content.collaborate.invitation, profile.institutionalEmail, "ORCID Google Scholar LinkedIn Instagram yutakwing002"),
     },
     {
       title: aiLiteracyPageContent[localeKey].title,
@@ -2208,12 +2188,8 @@ const portfolioSearchContent = (localeKey, pageKey) => {
     return searchText(
       academic.about.biography,
       academic.about.currentAppointment,
-      academic.about.secondaryAppointment,
-      academic.about.education,
-      academic.about.registration,
       academic.about.researchInterests,
-      academic.about.leadershipService,
-      academic.about.cvSections.flatMap((section) => section.items)
+      academic.about.leadershipService
     );
   }
 
@@ -2236,7 +2212,7 @@ const portfolioSearchContent = (localeKey, pageKey) => {
   }
 
   if (pageKey === "contact") {
-    return searchText(locale.displayName, academic.profile.appointment, academic.profile.school, academic.profile.institution, profile.institutionalEmail, profile.personalEmail);
+    return searchText(locale.displayName, academic.profile.appointment, academic.profile.school, academic.profile.institution, profile.institutionalEmail);
   }
 
   return "";
@@ -2396,66 +2372,6 @@ ${profileLinksSection}
   });
 };
 
-const buildAboutPage = (localeKey) => {
-  const locale = locales[localeKey];
-  const academic = academicPageContent[localeKey];
-  const content = academic.about;
-  const labels = content.labels;
-  const body = `<article class="portfolio-subpage about-page">
-    <section class="section-block">
-      <div class="section-heading">
-        <p class="eyebrow">${labels.title}</p>
-        <div><h1>${labels.title}</h1><p>${content.biography[0]}</p></div>
-      </div>
-      <div class="contact-section">
-        <figure class="contact-figure">
-          <img src="${rootPrefixFor(localeKey, false)}/assets/about-page-card.webp" alt="${content.imageAlt}" width="1733" height="941" loading="lazy" decoding="async" />
-        </figure>
-        <div class="profile-summary-card">
-          ${content.biography.slice(1).map((paragraph) => `<p>${paragraph}</p>`).join("")}
-        </div>
-      </div>
-    </section>
-    <section class="section-block split-section">
-      <div class="section-heading"><p class="eyebrow">${labels.profile}</p><h2>${labels.appointment}</h2></div>
-      <div class="scholar-list compact"><article class="publication-card">${renderList(content.currentAppointment)}</article></div>
-    </section>
-    <section class="section-block split-section">
-      <div class="section-heading"><p class="eyebrow">${labels.background}</p><h2>${labels.educationRegistration}</h2></div>
-      <div class="scholar-list compact">
-        <article class="publication-card"><span>${labels.education}</span>${renderList(content.education)}</article>
-        <article class="publication-card"><span>${labels.registration}</span>${renderList(content.registration)}</article>
-      </div>
-    </section>
-    <section class="section-block split-section">
-      <div class="section-heading"><p class="eyebrow">${labels.research}</p><h2>${labels.interests}</h2></div>
-      <div class="scholar-list compact"><article class="publication-card">${renderList(content.researchInterests)}</article></div>
-    </section>
-    <section class="section-block split-section">
-      <div class="section-heading"><p class="eyebrow">${labels.service}</p><h2>${labels.leadership}</h2></div>
-      <div class="scholar-list compact"><article class="publication-card">${renderList(content.leadershipService)}</article></div>
-    </section>
-    <section class="section-block">
-      <div class="section-heading">
-        <p class="eyebrow">${labels.cvEyebrow}</p>
-        <div><h2>${labels.cvTitle}</h2><p>${content.cvIntro}</p></div>
-      </div>
-      <div class="scholar-list">
-        ${content.cvSections.map((section) => `<article class="publication-card"><span>${section.title}</span>${renderList(section.items)}</article>`).join("")}
-      </div>
-    </section>
-    <section class="section-block">
-      <article class="award-card"><span>${labels.award}</span><strong>${academic.home.award.title}</strong><p>${academic.home.award.summary}</p></article>
-      <div class="hero-actions">
-        <a class="secondary-link" href="${staticPageHref("research", localeKey, localeKey, false)}">${locale.nav.research}</a>
-        <a class="secondary-link" href="${staticPageHref("teaching", localeKey, localeKey, false)}">${locale.nav.teaching}</a>
-        <a class="secondary-link" href="${staticPageHref("contact", localeKey, localeKey, false)}">${locale.nav.contact}</a>
-      </div>
-    </section>
-  </article>`;
-  return pageShell({ localeKey, title: `${labels.title} | ${locale.siteName}`, descriptionText: content.description, body, pageType: "about", structuredData: personStructuredData });
-};
-
 const buildResearchPage = (localeKey) => {
   const locale = locales[localeKey];
   const content = academicPageContent[localeKey].research;
@@ -2505,7 +2421,6 @@ const buildPublicationsPage = localeKey => {
  const schema={'@context':'https://schema.org','@graph':journalPublications().map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.split(', ').map(name=>({'@type':'Person',name})),datePublished:p.publicationDate || p.year,identifier:p.doi,url:p.journalUrl || p.url,isPartOf:{'@type':'Periodical',name:p.journal},...(p.openAccess?{isAccessibleForFree:true}:{})}))};
  return pageShell({localeKey,title:t('Publications','學術出版','学术出版')+' | Tak Wing Yu',descriptionText:t('Journal articles and verified scholarly outputs by Tak Wing Yu.','庾德榮的期刊論文及已核實學術成果。','庾德荣的期刊论文及已核实学术成果。'),pageType:'publications',body,structuredData:`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`});
 };
-const buildPublicCv = localeKey => pageShell({localeKey,title:"CV",descriptionText:"",body:"",pageType:"cv"});
 
 const buildTeachingPage = (localeKey) => {
   const locale = locales[localeKey];
@@ -2907,8 +2822,7 @@ const buildMergedAboutPage = (localeKey) => {
   const body = `<article class="portfolio-subpage pilot-story-page">
     <section class="pilot-page-hero"><p class="eyebrow">${story.eyebrow}</p><h1>${story.title}</h1>${localeKey === "en" ? `<p>${profile.nameIntroduction}</p>` : ""}<p>${story.intro}</p></section>${identityBanner ? `
     ${identityBanner}` : ""}
-    <p class="academic-contact"><a href="mailto:twyu@sfu.edu.hk">twyu@sfu.edu.hk</a></p><section class="section-block" id="academic-profiles"><h2>${portfolioUi[localeKey].profiles}</h2>${profileConnections(profile,localeKey,"about")}${academicCv.href ? `<p><a class="secondary-link" href="./${academicCv.href}">${portfolioUi[localeKey].cv}</a></p>` : `<p>${portfolioUi[localeKey].cvPending} <a href="./contact.html">${locales[localeKey].nav.contact}</a></p>`}</section>
-    ${professionalBackground(localeKey)}
+    <p class="academic-contact"><a href="mailto:twyu@sfu.edu.hk">twyu@sfu.edu.hk</a></p><section class="section-block" id="academic-profiles"><h2>${portfolioUi[localeKey].profiles}</h2>${profileConnections(profile,localeKey,"about")}</section>
     <section class="story-timeline">${story.chapters.map(([title, text], index) => `<article><span>0${index + 1}</span><div><h2>${title}</h2><p>${text}</p></div></article>`).join("")}</section>
     <section class="pilot-philosophy"><p class="eyebrow">${story.philosophyTitle}</p><blockquote>${story.philosophy}</blockquote></section>
     <section class="section-block"><div class="pilot-principles">${story.principles.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join("")}</div></section>
@@ -2917,8 +2831,8 @@ const buildMergedAboutPage = (localeKey) => {
       <div class="about-profile-copy"><img class="about-secondary-portrait" src="${rootPrefixFor(localeKey, false)}/assets/about-tak-wing-yu-illustration.webp" alt="${localeKey === "en" ? "Chibi-style portrait of Tak Wing Yu smiling and waving in a grey blazer." : localeKey === "zh-hant" ? "庾德榮穿着灰色西裝外套、微笑揮手的 Q 版肖像。" : "庾德荣穿着灰色西装外套、微笑挥手的 Q 版肖像。"}" width="1024" height="1024" loading="lazy" decoding="async" />
         <p class="eyebrow">${about.labels.profile}</p>
         <h2>${about.labels.appointment}</h2>
-        <div class="appointment-columns"><article>${renderList(about.currentAppointment)}</article><article>${renderList(about.secondaryAppointment)}</article></div>
-        <div class="about-credentials"><article><span>${about.labels.education}</span>${educationHtml(localeKey)}</article><article><span>${about.labels.registration}</span>${renderList(about.registration)}</article></div>
+        <p>${pick(localeKey,"Senior Lecturer in Physiotherapy at Saint Francis University, Hong Kong.","香港聖方濟各大學物理治療高級講師。","香港圣方济各大学物理治疗高级讲师。")}</p>
+        <p>${pick(localeKey,"My work brings together teaching, clinical reasoning, simulation and educational research.","我的工作結合教學、臨床推理、模擬教學及教育研究。","我的工作结合教学、临床推理、模拟教学及教育研究。")}</p>
         <article class="award-card"><span>${about.labels.award}</span><strong>${academic.home.award.title}</strong><p>${academic.home.award.summary}</p></article>
       </div>
     </section>
@@ -3575,7 +3489,7 @@ for (const [localeKey, locale] of Object.entries(locales)) {
   writeHtml(path.join(localeRoot, "projects.html"), buildMergedRedirectPage(localeKey, content.projects.title, content.projects.intro, "research", content.nav.research));
   writeHtml(path.join(localeRoot, "ideas.html"), buildMergedRedirectPage(localeKey, content.ideas.title, content.ideas.intro, "resources", content.nav.resources));
   writeHtml(path.join(localeRoot, "publications.html"), buildPublicationsPage(localeKey));
-  writeHtml(path.join(localeRoot, "cv.html"), buildPublicCv(localeKey));
+  fs.rmSync(path.join(localeRoot, "cv.html"), {force:true});
   writeHtml(path.join(localeRoot, "contact.html"), buildContactPage(localeKey));
   for(const pageType of ['contributions','professional-learning'])writeHtml(path.join(localeRoot,pageType+'.html'),pageShell({localeKey,pageType,title:pageType,descriptionText:'',body:''}));
 
@@ -3605,7 +3519,7 @@ ${posts.map((post) => `<item><title>${xmlEscape(stripHtml(titleFor(post, localeK
 
 fs.writeFileSync(path.join(root, ".nojekyll"), "");
 const sitemapEntries = [
-  ...Object.keys(locales).flatMap(localeKey=>["cv","contributions","professional-learning"].map(pageName=>absoluteUrlFor(localeKey,{pageType:pageName,pageName}))),
+  ...Object.keys(locales).flatMap(localeKey=>["contributions","professional-learning"].map(pageName=>absoluteUrlFor(localeKey,{pageType:pageName,pageName}))),
   ...Object.keys(locales).map(localeKey => absoluteUrlFor(localeKey, {pageType:"contact", pageName:"contact"})),
   new URL("cardiorespiratory/breath-sounds/index.html", siteBase).href,
   ...Object.keys(locales).map(localeKey=>absoluteUrlFor(localeKey,{pageType:'simulation-debrief-guide',pageName:'simulation-debrief-guide'})),

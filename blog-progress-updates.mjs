@@ -10,15 +10,14 @@ const links = {
   skills: '../skills-lab.html',
   ospe: '../research.html#ai-ospe-tracking',
   badminton: '../research.html#badminton-body-tracking',
-  background: '../about.html#professional-background',
 };
 const a = (key, text) => `<a href="${links[key]}">${text}</a>`;
 // Each entry contains English, Traditional Chinese and Simplified Chinese paragraphs.
 const updates = {
   137: [
-    [`Since writing this reflection in 2020, I have completed my PhD in Physiotherapy at the University of the Western Cape in 2026. The questions about supervision, evidence and learning through challenge remain relevant after the degree. My ${a('background', 'professional background')} now records that milestone.`],
-    [`自 2020 年寫下這篇反思後，我已於 2026 年完成南非西開普大學的物理治療哲學博士學位。取得學位後，關於指導、證據及在挑戰中學習的問題，仍然重要。我的${a('background', '專業背景頁面')}已記錄這個里程碑。`],
-    [`自 2020 年写下这篇反思后，我已于 2026 年完成南非西开普大学的物理治疗哲学博士学位。取得学位后，关于指导、证据及在挑战中学习的问题，仍然重要。我的${a('background', '专业背景页面')}已记录这个里程碑。`],
+    [`Since writing this reflection in 2020, I have completed my PhD in Physiotherapy at the University of the Western Cape in 2026. The questions about supervision, evidence and learning through challenge remain relevant after the degree.`],
+    [`自 2020 年寫下這篇反思後，我已於 2026 年完成南非西開普大學的物理治療哲學博士學位。取得學位後，關於指導、證據及在挑戰中學習的問題，仍然重要。`],
+    [`自 2020 年写下这篇反思后，我已于 2026 年完成南非西开普大学的物理治疗哲学博士学位。取得学位后，关于指导、证据及在挑战中学习的问题，仍然重要。`],
   ],
   175: [
     [`My later work moved from exploring VR demonstrations to organising a classroom activity in which students explored the inside of a cell. Small groups shared the experience through an iPad, with a designated safety observer and peers helping the headset user identify structures. I describe the activity in ${a('vr', 'Inside a Cell')}.`, 'This is a follow-up in my teaching practice, rather than a comparative evaluation of 3D Organon or proof that VR improves learning. The question raised here—what does the experience help students understand?—still matters.'],

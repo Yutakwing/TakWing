@@ -22,7 +22,7 @@ export const copy={
  approach:['How I approach learning','我如何設計學習','我如何设计学习'],
  approachText:['Start with the learning need. Ask students to explain their reasoning, give them something concrete to improve, and connect the next attempt with the demands of practice. Technology is useful when it serves that task.','從學習需要出發，請學生解釋推理，提供具體的改善方向，並把下一次嘗試連結至實務要求。科技須服務這項任務。','从学习需要出发，请学生解释推理，提供具体的改进方向，并将下一次尝试与实践要求联系起来。技术应服务于这项任务。'],
  resources:['Resources for educators','教育工作者資源','教育工作者资源'],
- resourceIntro:['Ready-to-use teaching aids and selected design guidance. Public practice activities are listed once, in the Skills Lab.','可直接使用的教學輔助工具及精選設計指引。公開練習活動統一列於技能實驗室。','可直接使用的教学辅助工具和精选设计指导。公开练习活动统一列在技能实验室。'],
+ resourceIntro:['Teaching aids, design guidance and links to public practice activities in the Skills Lab.','教學輔助工具、設計指引及技能實驗室的公開練習活動。','教学辅助工具、设计指导及技能实验室的公开练习活动。'],
  worksheet:['Simulation debrief worksheet','模擬教學反思工作紙','模拟教学反思工作纸'],
  worksheetDescription:['Prompts for observation, reasoning and planning the next attempt. Adapt the worksheet to your teaching context.','以觀察、推理及計劃下一次練習為核心的提示，可按教學情境調整。','围绕观察、推理及计划下一次练习的提示，可根据教学情境调整。'],
  openLab:['Open the Skills Lab','開啟技能實驗室','打开技能实验室'],
@@ -32,13 +32,13 @@ export const copy={
  catalogueLink:['Browse the full contribution record','瀏覽完整貢獻紀錄','浏览完整贡献记录'],
  all:['All areas','所有範疇','所有领域'],find:['Find a contribution','尋找相關工作','查找相关工作'],filter:['Filter by area','按範疇篩選','按领域筛选'],shown:['records shown','項紀錄','项记录'],
  researchIntro:['My research examines how educational designs work in practice: curriculum integration, simulation, reasoning and the implementation of learning technologies in physiotherapy and health professions education.','我的研究探討教育設計如何在實務中運作，關注物理治療及健康專業教育的課程整合、模擬教學、推理及學習科技實施。','我的研究探讨教育设计如何在实践中发挥作用，关注物理治疗和健康专业教育的课程整合、模拟教学、推理及学习技术实施。'],
- publications:['Publications','學術出版','学术出版'],talks:['Talks & professional exchange','演講與專業交流','演讲与专业交流'],cv:['Public academic CV','公開學術履歷','公开学术简历'],print:['Print CV','列印履歷','打印简历'],
+ publications:['Publications','學術出版','学术出版'],talks:['Talks & professional exchange','演講與專業交流','演讲与专业交流'],
  credentials:['Education and recognition','學歷與認可','学历与认可'],award:['Teaching Excellence Award · 2026','教學卓越獎 · 2026','教学卓越奖 · 2026'],phd:['PhD in Physiotherapy · 2026','物理治療哲學博士 · 2026','物理治疗哲学博士 · 2026'],
  latest:['Recent writing','近期文章','近期文章'],writing:['Writing','文章','文章'],writingIntro:['Reflections on the questions behind teaching, clinical practice and educational innovation. Choose a theme or search the complete archive.','反思教學、臨床實務及教育創新背後的問題。可選擇主題，或搜尋完整文章庫。','反思教学、临床实践和教育创新背后的问题。可以选择主题，或搜索完整文章库。'],archive:['Browse the archive','瀏覽文章庫','浏览文章库'],searchArticles:['Search article titles','搜尋文章標題','搜索文章标题'],allArticles:['All articles','所有文章','全部文章'],browseTheme:['Browse this theme','瀏覽此主題','浏览此主题'],notes:['Academic notes','學術筆記','学术笔记'],follow:['Follow new writing','追蹤新文章','关注新文章'],
  starting:['Find your starting point','從這裏開始','从这里开始'],
  collaboration:['Work together','一起合作','一起合作'],collaborationText:['I welcome research, teaching development and professional exchange. Tell me the educational problem, who the learners are and what you hope to understand or improve.','歡迎討論研究、教學發展及專業交流。請告訴我教育問題、學習者背景，以及你希望了解或改善的事情。','欢迎讨论研究、教学发展和专业交流。请告诉我教育问题、学习者背景，以及你希望了解或改善的事情。'],
  footer:['Physiotherapy education, thoughtful learning design and collaborative scholarship.','物理治療教育、用心的學習設計與協作學術工作。','物理治疗教育、用心的学习设计与协作学术工作。'],
- evidence:['These are teaching and development records. Project status and available evidence are described in the linked accounts.','以下是教學與發展紀錄，項目進展及現有證據詳見相關文章。','以下是教学和发展记录，项目进展及现有证据详见相关内容。']
+ evidence:['Follow the links to explore the teaching approaches, projects and reflections.','可透過相關連結了解教學方法、項目及反思。','可通过相关链接了解教学方法、项目及反思。']
 };
 export const interests=[
  [['Learning and clinical reasoning','學習與臨床推理','学习与临床推理'],['How do students build understanding, explain decisions and prepare for uncertainty?','學生如何建立理解、解釋決定及面對不確定性？','学生如何形成理解、解释决定并面对不确定性？'],'./teaching.html#teaching-approach'],
