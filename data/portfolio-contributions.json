@@ -1,0 +1,534 @@
+[
+  {
+    "id": "physiology",
+    "category": "teaching",
+    "title": [
+      "Human Physiology and VR cell exploration",
+      "人體生理學與虛擬細胞探索",
+      "人体生理学与虚拟细胞探索"
+    ],
+    "summary": [
+      "Small-group exploration with a headset user, safety monitor and peers guiding through a mirrored iPad view.",
+      "以小組探索，分配頭戴裝置使用者、安全觀察員及透過 iPad 同步畫面引導的組員。",
+      "小组探索中安排头戴设备使用者、安全观察员，以及通过 iPad 同步画面提供引导的同伴。"
+    ],
+    "href": "./posts/inside-a-cell-teaching-human-physiology-with-vr.html",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/inside-a-cell-teaching-human-physiology-with-vr.html"
+  },
+  {
+    "id": "anatomy",
+    "category": "teaching",
+    "title": [
+      "Functional Anatomy",
+      "功能解剖學",
+      "功能解剖学"
+    ],
+    "summary": [
+      "Connect anatomical structure with observation, movement and clinical meaning.",
+      "把解剖構造連結至觀察、動作及臨床意義。",
+      "把解剖结构与观察、动作及临床意义联系起来。"
+    ],
+    "href": "./teaching.html#subjects",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./teaching.html#subjects"
+  },
+  {
+    "id": "movement",
+    "category": "teaching",
+    "title": [
+      "Movement Science: prepare, present and defend",
+      "動作科學：準備、匯報與答辯",
+      "运动科学：准备、汇报与答辩"
+    ],
+    "summary": [
+      "AI-supported preparation and collaborative analysis lead into a group presentation and structured randomised viva.",
+      "由人工智能支援準備及協作分析，延伸至小組匯報與結構化隨機答辯。",
+      "将人工智能辅助准备和协作分析，与小组汇报及结构化随机答辩衔接。"
+    ],
+    "href": "./posts/movement-science-assessment-redesign-for-generative-ai.html",
+    "role": "designer",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/movement-science-assessment-redesign-for-generative-ai.html"
+  },
+  {
+    "id": "technology",
+    "category": "teaching",
+    "title": [
+      "Health Technology and digital anatomy",
+      "健康科技與數碼解剖資源",
+      "健康技术与数字解剖资源"
+    ],
+    "summary": [
+      "Choose immersive and digital resources around a defined learning task, with preparation and guidance.",
+      "從明確的學習任務出發選擇沉浸式及數碼資源，並提供準備與指導。",
+      "根据明确的学习任务选择沉浸式和数字资源，并提供准备与指导。"
+    ],
+    "href": "./teaching.html#technology-learning",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./teaching.html#technology-learning"
+  },
+  {
+    "id": "cardio",
+    "category": "teaching",
+    "title": [
+      "Cardiopulmonary simulation and debriefing",
+      "心肺模擬教學與反思討論",
+      "心肺模拟教学与反思讨论"
+    ],
+    "summary": [
+      "Human-led discussion comes first; reviewed AI-assisted consolidation helps organise themes for the next attempt.",
+      "先由教師主持討論，再以經覆核的人工智能整理主題，協助規劃下一次練習。",
+      "先由教师主持讨论，再用经审核的人工智能辅助整理主题，为下一次练习作准备。"
+    ],
+    "href": "./posts/after-the-debrief-using-ai-to-keep-simulation-learning-alive.html",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/after-the-debrief-using-ai-to-keep-simulation-learning-alive.html"
+  },
+  {
+    "id": "acupuncture",
+    "category": "teaching",
+    "title": [
+      "Curriculum-integrated acupuncture VR",
+      "融入課程的針灸虛擬實境",
+      "融入课程的针灸虚拟现实"
+    ],
+    "summary": [
+      "Educational design connects theory, point localisation, safety, training, practice and assessment, with clinical and software collaborators.",
+      "與臨床及軟件夥伴合作，以教學設計連結理論、穴位定位、安全、訓練、練習及評估。",
+      "与临床及软件合作伙伴共同设计，连接理论、穴位定位、安全、训练、练习和评估。"
+    ],
+    "href": "./research.html#vr-acupuncture",
+    "role": "designer",
+    "status": "evaluation",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./research.html#vr-acupuncture"
+  },
+  {
+    "id": "quizzes",
+    "category": "teaching",
+    "title": [
+      "Content-mastery quizzes and student feedback",
+      "內容掌握測驗與學生回饋",
+      "内容掌握测验与学生反馈"
+    ],
+    "summary": [
+      "Short formative checks and student feedback help identify misunderstandings and questions for teaching review.",
+      "透過簡短形成性測驗及學生回饋，辨識誤解及值得檢視的教學問題。",
+      "通过简短的形成性测验和学生反馈，识别误解及需要反思的教学问题。"
+    ],
+    "href": "./posts/beyond-a-score-what-content-mastery-quizzes-make-visible.html",
+    "role": "designer",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/beyond-a-score-what-content-mastery-quizzes-make-visible.html"
+  },
+  {
+    "id": "communication",
+    "category": "teaching",
+    "title": [
+      "Communication, empathy and caregiver education",
+      "溝通、同理心與照顧者教育",
+      "沟通、同理心与照护者教育"
+    ],
+    "summary": [
+      "Actor-informed reflection and simulation focus attention on listening, explanation and the person receiving care.",
+      "透過表演訓練啟發的反思及模擬情境，關注聆聽、解釋及接受照護的人。",
+      "借助表演训练启发的反思和模拟情境，关注倾听、解释和接受照护的人。"
+    ],
+    "href": "./posts/beyond-iq-actor-training-emotional-intelligence-clinical-readiness.html",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/beyond-iq-actor-training-emotional-intelligence-clinical-readiness.html"
+  },
+  {
+    "id": "year-one",
+    "category": "leadership",
+    "title": [
+      "Year 1 transition and mentoring",
+      "一年級適應與導師支援",
+      "一年级适应与导师支持"
+    ],
+    "summary": [
+      "As Year 1 Head Teacher, support induction, mentoring, cohort communication and coordination with teaching colleagues.",
+      "作為一年級班主任，支援迎新、導師輔導、學生溝通及教師協調。",
+      "作为一年级班主任，支持迎新、导师辅导、学生沟通和教师协调。"
+    ],
+    "href": "./teaching.html#educational-development",
+    "role": "head",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./teaching.html#educational-development"
+  },
+  {
+    "id": "curriculum",
+    "category": "leadership",
+    "title": [
+      "Curriculum and teaching-plan coordination",
+      "課程與教學計劃協調",
+      "课程与教学计划协调"
+    ],
+    "summary": [
+      "Contribute to alignment across the physiotherapy programme, connecting intended outcomes, learning activities and assessment.",
+      "參與物理治療課程的銜接工作，連結預期成果、學習活動及評估。",
+      "参与物理治疗课程的衔接工作，连接预期成果、学习活动和评估。"
+    ],
+    "href": "./teaching.html#teaching-curriculum",
+    "role": "programme",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./teaching.html#teaching-curriculum"
+  },
+  {
+    "id": "moderation",
+    "category": "leadership",
+    "title": [
+      "Assessment and internal moderation",
+      "評估與內部評核",
+      "评估与内部审核"
+    ],
+    "summary": [
+      "Contribute to rubrics, cases, practical and OSPE assessment, and professional discussion of shared standards.",
+      "參與評分準則、個案、實務及 OSPE 評估，並與同事討論共同標準。",
+      "参与评分标准、案例、实践及 OSPE 评估，并与同事讨论共同标准。"
+    ],
+    "href": "./teaching.html#teaching-curriculum",
+    "role": "programme",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./teaching.html#teaching-curriculum"
+  },
+  {
+    "id": "educator-development",
+    "category": "leadership",
+    "title": [
+      "Developing educators and clinical education partnerships",
+      "教育工作者發展與臨床教育合作",
+      "教育工作者发展与临床教育合作"
+    ],
+    "summary": [
+      "Collaborate with colleagues and clinical educators on learning design, simulation and purposeful technology use; share practice through invited talks.",
+      "與同事及臨床教育工作者合作，探討學習設計、模擬教學及有目的的科技運用，並透過受邀演講分享實務。",
+      "与同事和临床教育工作者合作，探讨学习设计、模拟教学及有目的的技术应用，并通过受邀演讲分享实践。"
+    ],
+    "href": "./media.html#talks",
+    "role": "collaborator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./media.html#talks"
+  },
+  {
+    "id": "support",
+    "category": "leadership",
+    "title": [
+      "Inclusive student support and outreach",
+      "共融學生支援與外展",
+      "包容性学生支持与外展"
+    ],
+    "summary": [
+      "Clear expectations, accessible participation and appropriate support inform teaching and work with prospective students.",
+      "以清晰要求、可及的參與方式及適切支援，促進教學及與準學生的交流。",
+      "以清晰要求、便利的参与方式和适当支持，开展教学及与未来学生的交流。"
+    ],
+    "href": "./posts/supporting-students-with-special-educational-needs-a-guide-for-lecturers.html",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/supporting-students-with-special-educational-needs-a-guide-for-lecturers.html"
+  },
+  {
+    "id": "clinical-education",
+    "category": "leadership",
+    "title": [
+      "Clinical supervision and placement partnerships",
+      "臨床督導與實習合作",
+      "临床督导与实习合作"
+    ],
+    "summary": [
+      "Connect students, clinical educators and university support through clinical education and reflective practice.",
+      "透過臨床教育及反思實務，連結學生、臨床教育工作者及大學支援。",
+      "通过临床教育和反思实践，连接学生、临床教育工作者与大学支持。"
+    ],
+    "href": "./posts/clinical-education-triangle-students-clinical-educators-visiting-lecturers.html",
+    "role": "collaborator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/clinical-education-triangle-students-clinical-educators-visiting-lecturers.html"
+  },
+  {
+    "id": "phd",
+    "category": "research",
+    "title": [
+      "Doctoral research on VR integration",
+      "虛擬實境融入教育的博士研究",
+      "虚拟现实融入教育的博士研究"
+    ],
+    "summary": [
+      "PhD research developed guiding principles for the use of VR to support teaching and learning for health professions students.",
+      "博士研究探討如何以指導原則支持虛擬實境融入健康專業學生的教與學。",
+      "博士研究探讨支持虚拟现实融入健康专业学生教学与学习的指导原则。"
+    ],
+    "href": "./about.html",
+    "role": "researcher",
+    "status": "completed",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./about.html"
+  },
+  {
+    "id": "publications",
+    "category": "research",
+    "title": [
+      "Peer-reviewed scholarship",
+      "同行評審學術成果",
+      "同行评审学术成果"
+    ],
+    "summary": [
+      "Published work connects physiotherapy, clinical learning, interprofessional education and virtual reality.",
+      "已發表的研究連結物理治療、臨床學習、跨專業教育及虛擬實境。",
+      "已发表的研究连接物理治疗、临床学习、跨专业教育和虚拟现实。"
+    ],
+    "href": "./publications.html",
+    "role": "author",
+    "status": "published",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./publications.html"
+  },
+  {
+    "id": "role-rotation",
+    "category": "research",
+    "title": [
+      "Simulation role rotation",
+      "模擬教學角色輪替",
+      "模拟教学角色轮换"
+    ],
+    "summary": [
+      "Co-Investigator on IDG250204, exploring Learner, Peer Patient, Observer and Peer Debriefer roles. Analysis is ongoing.",
+      "擔任 IDG250204 共同研究員，探討學習者、同儕病人、觀察員及同儕反思引導者角色；分析仍在進行。",
+      "担任 IDG250204 共同研究员，探讨学习者、同伴患者、观察员及同伴反思引导者角色；分析仍在进行。"
+    ],
+    "href": "./research.html#simulation-role-rotation",
+    "role": "coi",
+    "status": "ongoing",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./research.html#simulation-role-rotation"
+  },
+  {
+    "id": "ipe",
+    "category": "research",
+    "title": [
+      "Interprofessional simulation",
+      "跨專業模擬教學",
+      "跨专业模拟教学"
+    ],
+    "summary": [
+      "Co-Investigator on IDG250202: nursing and physiotherapy simulation, 2026–2028.",
+      "擔任 IDG250202 共同研究員，研究護理與物理治療模擬教學（2026–2028）。",
+      "担任 IDG250202 共同研究员，研究护理与物理治疗模拟教学（2026–2028）。"
+    ],
+    "href": "./research.html#funded-education",
+    "role": "coi",
+    "status": "ongoing",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./research.html#funded-education"
+  },
+  {
+    "id": "handover",
+    "category": "research",
+    "title": [
+      "AI-supported clinical handover",
+      "人工智能支援臨床交接",
+      "人工智能辅助临床交接"
+    ],
+    "summary": [
+      "An implemented simulation workflow for organising and communicating handover, distinct from the public Skills Lab and the reasoning chatbot pilot.",
+      "已於模擬教學實施的交接組織及溝通流程，與公開技能實驗室及推理聊天機械人試行分開。",
+      "已在模拟教学中实施的交接组织和沟通流程，与公开技能实验室及推理聊天机器人试点分开。"
+    ],
+    "href": "./research.html#handover-implementation",
+    "role": "designer",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./research.html#handover-implementation"
+  },
+  {
+    "id": "reasoning-chatbot",
+    "category": "research",
+    "title": [
+      "Clinical Reasoning Chatbot",
+      "臨床推理聊天機械人",
+      "临床推理聊天机器人"
+    ],
+    "summary": [
+      "A developing pilot prioritises safety screening, staged questioning, explanation and reflection before suggestions.",
+      "發展中的試行先重視安全篩查、分階段提問、解釋及反思，再提供建議。",
+      "开发中的试点先重视安全筛查、分阶段提问、解释和反思，再提供建议。"
+    ],
+    "href": "./research.html#reasoning-chatbot",
+    "role": "designer",
+    "status": "pilot",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./research.html#reasoning-chatbot"
+  },
+  {
+    "id": "skills-lab",
+    "category": "resources",
+    "title": [
+      "Open Skills Lab",
+      "公開技能實驗室",
+      "公开技能实验室"
+    ],
+    "summary": [
+      "Fifteen public formative activities support repeat practice and explanation, without an account requirement.",
+      "十五項公開形成性活動，支援重複練習及解釋，毋須帳戶。",
+      "十五项公开形成性活动支持重复练习与解释，无须账户。"
+    ],
+    "href": "./skills-lab.html",
+    "role": "designer",
+    "status": "available",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./skills-lab.html"
+  },
+  {
+    "id": "debrief",
+    "category": "resources",
+    "title": [
+      "Simulation debrief worksheet",
+      "模擬教學反思工作紙",
+      "模拟教学反思工作纸"
+    ],
+    "summary": [
+      "Adaptable prompts for observation, reasoning and planning the next attempt.",
+      "可調整的提示，支援觀察、推理及計劃下一次練習。",
+      "可调整的提示，支持观察、推理及计划下一次练习。"
+    ],
+    "href": "./simulation-debrief-guide.html",
+    "role": "designer",
+    "status": "available",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./simulation-debrief-guide.html"
+  },
+  {
+    "id": "tracking",
+    "category": "prototypes",
+    "title": [
+      "Movement-tracking prototypes",
+      "動作追蹤原型",
+      "动作追踪原型"
+    ],
+    "summary": [
+      "Physio Facilitation Lab and badminton movement analysis explore observation and feedback. Accuracy testing remains ongoing.",
+      "Physio Facilitation Lab 及羽毛球動作分析探索觀察與回饋，準確度測試仍在進行。",
+      "Physio Facilitation Lab 和羽毛球动作分析探索观察与反馈，准确度测试仍在进行。"
+    ],
+    "href": "./research.html#ai-ospe-tracking",
+    "role": "designer",
+    "status": "prototype",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./research.html#ai-ospe-tracking"
+  },
+  {
+    "id": "clinical-background",
+    "category": "learning",
+    "title": [
+      "Clinical experience and person-centred rehabilitation",
+      "臨床經驗與以人為本的康復",
+      "临床经验与以人为本的康复"
+    ],
+    "summary": [
+      "Clinical practice and supervision in South Africa inform teaching in Hong Kong and reflection on what matters to the person.",
+      "南非的臨床實務及督導經驗，支持香港的教學，並促進對個人重要事項的反思。",
+      "南非的临床实践和督导经验，为香港的教学及关注个人需求的反思提供基础。"
+    ],
+    "href": "./about.html#professional-background",
+    "role": "clinician",
+    "status": "completed",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./about.html#professional-background"
+  },
+  {
+    "id": "icf",
+    "category": "learning",
+    "title": [
+      "ICF and professional learning",
+      "ICF 與專業學習",
+      "ICF 与专业学习"
+    ],
+    "summary": [
+      "Attended the December 2026 ICF symposium as an invited guest and reflected on personal factors and meaningful participation.",
+      "以受邀嘉賓身分出席 2026 年 12 月的 ICF 研討會，反思個人因素及有意義的參與。",
+      "以受邀嘉宾身份出席 2026 年 12 月的 ICF 研讨会，反思个人因素及有意义的参与。"
+    ],
+    "href": "./posts/beyond-impairments-human-element-rehabilitation-age-of-ai.html",
+    "role": "participant",
+    "status": "completed",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/beyond-impairments-human-element-rehabilitation-age-of-ai.html"
+  },
+  {
+    "id": "ai-workflows",
+    "category": "learning",
+    "title": [
+      "AI-assisted app development and reflective workflows",
+      "人工智能輔助應用程式開發與反思工作流程",
+      "人工智能辅助应用程序开发与反思工作流程"
+    ],
+    "summary": [
+      "Vibe coding and assistant workflows help explore teaching ideas; professional judgement and review remain central.",
+      "以自然語言協作編程及助理工作流程探索教學想法，並保留專業判斷與覆核。",
+      "通过自然语言协作编程和助理工作流程探索教学想法，同时保留专业判断与审核。"
+    ],
+    "href": "./posts/my-journey-with-ai.html",
+    "role": "designer",
+    "status": "development",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/my-journey-with-ai.html"
+  },
+  {
+    "id": "research-supervision",
+    "category": "teaching",
+    "title": [
+      "Undergraduate research supervision",
+      "本科研究指導",
+      "本科研究指导"
+    ],
+    "summary": [
+      "Support students in developing research questions, examining evidence and explaining their decisions.",
+      "支援學生建立研究問題、檢視證據及解釋研究決定。",
+      "支持学生形成研究问题、审视证据并解释研究决定。"
+    ],
+    "href": "./teaching.html#subjects",
+    "role": "educator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./teaching.html#subjects"
+  },
+  {
+    "id": "simulation-environment",
+    "category": "leadership",
+    "title": [
+      "Simulation learning environments",
+      "模擬教學環境",
+      "模拟教学环境"
+    ],
+    "summary": [
+      "Contribute to preparation, scenarios, facilitation and debriefing, with educator oversight and attention to safety.",
+      "參與準備、情境設計、引導及反思討論，重視教師督導及安全。",
+      "参与准备、情境设计、引导和反思讨论，重视教师监督和安全。"
+    ],
+    "href": "./posts/a-simulation-room-is-only-the-beginning.html",
+    "role": "collaborator",
+    "status": "implemented",
+    "reviewedOn": "2026-12-06",
+    "evidenceHref": "./posts/a-simulation-room-is-only-the-beginning.html"
+  }
+]

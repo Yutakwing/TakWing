@@ -6,7 +6,7 @@ export function professionalBackground(l){
  [['December 2015–December 2023','2015年12月至2023年12月','2015年12月至2023年12月'],['Clinical Supervisor and Lecturer','臨床督導與講師','临床督导与讲师'],['University of the Western Cape, South Africa.','南非西開普大學。','南非西开普大学。']],
  [['2015–December 2023','2015年至2023年12月','2015年至2023年12月'],['Private practice owner and physiotherapist','私人診所創辦人及物理治療師','私人诊所创办人及物理治疗师'],['Yu Tak Wing Physiotherapist, South Africa. Community rehabilitation and patient education alongside teaching and clinical supervision.','南非 Yu Tak Wing Physiotherapist；在教學與臨床督導工作以外，提供社區復康及病人教育。','南非 Yu Tak Wing Physiotherapist；在教学与临床督导工作以外，提供社区康复及患者教育。']]
  ];
- return `<section class="section-block" id="professional-background"><h2>${t(l,'Professional background','專業經歷','专业经历')}</h2><p>${t(l,'Selected appointments and clinical experience, alongside the qualifications below.','精選任職及臨床經驗；學歷詳列於下方。','精选任职及临床经验；学历详列于下方。')}</p><ol class="background-timeline">${rows.map(([date,title,detail])=>`<li><p class="eyebrow">${t(l,...date)}</p><h3>${t(l,...title)}</h3><p>${t(l,...detail)}</p></li>`).join('')}</ol></section>`;
+ return `<section class="section-block" id="professional-background"><h2>${t(l,'Professional background','專業經歷','专业经历')}</h2><p>${t(l,'Selected appointments and clinical experience.','精選任職及臨床經驗。','精选任职及临床经验。')}</p><ol class="background-timeline">${rows.map(([date,title,detail])=>`<li><p class="eyebrow">${t(l,...date)}</p><h3>${t(l,...title)}</h3><p>${t(l,...detail)}</p></li>`).join('')}</ol></section>`;
 }
 export function debriefGuide(l){
  const prompts=[

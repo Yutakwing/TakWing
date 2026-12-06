@@ -3,7 +3,7 @@ const localeKey = ["zh-hant", "zh-hans"].includes(requestedLanguage) ? requested
 
 const copy = {
   en: {
-    lang: "en", back: "← Back to resources", eyebrow: "Physiotherapy Skills Mini-Game",
+    lang: "en", back: "← Back to Skills Lab", eyebrow: "Physiotherapy Skills Mini-Game",
     title: "Hip Goniometry Challenge", languageAria: "Language", progressAria: "Game progress",
     darkMode: "Dark mode", lightMode: "Light mode",
     intro: "Position the goniometer for hip flexion or extension using reliable anatomical landmarks.",
@@ -43,7 +43,7 @@ const copy = {
     hintsUsed: "Hints used", averageTime: "Average correct completion",
   },
   "zh-hant": {
-    lang: "zh-Hant", back: "← 返回資源", eyebrow: "物理治療技能小遊戲",
+    lang: "zh-Hant", back: "← 返回技能實驗室", eyebrow: "物理治療技能小遊戲",
     title: "髖關節量角器挑戰", languageAria: "語言", progressAria: "遊戲進度",
     darkMode: "深色模式", lightMode: "淺色模式",
     intro: "運用可靠的解剖標誌，放置量角器以量度髖關節屈曲或伸展。",
@@ -75,7 +75,7 @@ const copy = {
     views: "頁面瀏覽次數", plays: "遊玩次數", hintsUsed: "提示使用次數", averageTime: "平均正確完成時間",
   },
   "zh-hans": {
-    lang: "zh-Hans", back: "← 返回资源", eyebrow: "物理治疗技能小游戏",
+    lang: "zh-Hans", back: "← 返回技能实验室", eyebrow: "物理治疗技能小游戏",
     title: "髋关节量角器挑战", languageAria: "语言", progressAria: "游戏进度",
     darkMode: "深色模式", lightMode: "浅色模式",
     intro: "运用可靠的解剖标志，放置量角器以测量髋关节屈曲或伸展。",

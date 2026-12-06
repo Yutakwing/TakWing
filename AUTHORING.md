@@ -45,3 +45,13 @@ Source changes: `generate-site.mjs` and `experience-content.mjs`; new shared fil
 The two restored articles retain their complete existing Markdown in `article-sources/can-you-hear-the-song.md` and `article-sources/enough-about-catching-ai.md`. Their imported modules, `song-article-content.mjs` and `ai-learning-article-content.mjs`, render these files at build time. IDs 331 and 332 retain their existing draft slugs and dates. The current site provides full article bodies in Traditional and Simplified Chinese. Source frontmatter retains draft provenance; publication is controlled by the generator selection, not this frontmatter.
 
 Run `node tests/phase2-blog-publication.cjs` with a local `/TakWing/` preview and Playwright (`PLAYWRIGHT_MODULE` and `BLOG_BASE_URL` can be set). It checks both articles, discovery surfaces, reference links, images, metadata and pending-translation routes.
+
+## Portfolio structure update — December 2026
+
+The approved education-first structure is rendered by `portfolio-revamp.mjs`, using translated interface copy in `portfolio-revamp-content.mjs` and public records in `data/portfolio-contributions.json`. Each contribution needs a stable ID, category, three translated titles and summaries, role, status and a relevant evidence link. Keep private working-dossier material outside this public registry.
+
+The generator produces Contributions, Professional Learning and a real printable CV in all three languages, and builds their search entries and sitemap URLs. Existing article and project anchors remain stable. The Collaborate alias preserves query parameters and fragments when forwarding to Contact.
+
+Use `python3 preview.py` or `Start Preview.command` for a local review. The server is local-only, blocks external data submissions and adds a review banner. It never publishes the site.
+
+Checks: `node .codex-review/site-audit.mjs`, `node --test tests/portfolio-revamp.test.mjs`, and the existing regression suite. Browser checks are `tests/portfolio-revamp.browser.cjs`, `tests/portfolio-print.browser.cjs` and `tests/mini-game-review.browser.cjs`; set `PLAYWRIGHT_MODULE` if Playwright is not on the normal Node module path.

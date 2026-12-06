@@ -7,3 +7,7 @@ cloudflare/.env
 cloudflare/.dev.vars
 .codex-review/*.png
 .codex-review/scholarship-check.cjs
+
+# Local Python preview cache
+__pycache__/
+*.py[cod]

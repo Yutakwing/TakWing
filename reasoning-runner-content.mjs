@@ -47,7 +47,7 @@ export const reasoningRunnerContent = {
     whyText: "Artificial intelligence can support learning, but confident answers are not always correct. Safe clinical reasoning requires evidence, context, reflection and recognition of red flags.",
     privacyTitle: "Learning activity",
     privacyText: "This mini-game is for reflection and discussion. It is not a validated assessment, does not measure clinical competence and should not be used for grading or research. Your best score remains in this browser; only anonymous page views, starts, and completions are counted centrally.",
-    back: "Back to resources",
+    back: "Back to Skills Lab",
     canvasLabel: "A clinician runs through a virtual clinical environment, avoiding unsafe AI claims and collecting evidence.",
     questions: [
       {
@@ -129,7 +129,7 @@ export const reasoningRunnerContent = {
     whyText: "人工智能可以支援學習，但充滿信心的答案不一定正確。安全臨床推理需要證據、情境、反思，以及辨認紅旗。",
     privacyTitle: "學習活動",
     privacyText: "這個小遊戲只供反思與討論，並非經驗證的評估工具，不能量度臨床能力，也不應用於評分或研究。最佳分數只儲存在此瀏覽器；網站只會集中統計匿名頁面瀏覽、開始及完成次數。",
-    back: "返回資源",
+    back: "返回技能實驗室",
     canvasLabel: "一名臨床人員在虛擬臨床環境中奔跑，避開不安全的人工智能說法並收集證據。",
     questions: [
       { question: "一名腰痛病人出現原因不明的體重下降、夜間痛及日益疲倦。最安全的下一步是甚麼？", answers: ["繼續常規運動治療", "盡快安排進一步醫療評估", "向病人保證這屬正常現象"], correct: 1, explanation: "這組徵狀可能提示嚴重病理，需要盡快接受進一步醫療評估。" },
@@ -181,7 +181,7 @@ export const reasoningRunnerContent = {
     whyText: "人工智能可以支持学习，但充满信心的答案不一定正确。安全临床推理需要证据、情境、反思，以及识别红旗。",
     privacyTitle: "学习活动",
     privacyText: "这个小游戏只供反思与讨论，并非经过验证的评估工具，不能测量临床能力，也不应用于评分或研究。最佳分数只储存在此浏览器；网站只会集中统计匿名页面浏览、开始及完成次数。",
-    back: "返回资源",
+    back: "返回技能实验室",
     canvasLabel: "一名临床人员在虚拟临床环境中奔跑，避开不安全的人工智能说法并收集证据。",
     questions: [
       { question: "一名腰痛患者出现原因不明的体重下降、夜间痛及日益疲倦。最安全的下一步是什么？", answers: ["继续常规运动治疗", "尽快安排进一步医疗评估", "向患者保证这属于正常现象"], correct: 1, explanation: "这组症状可能提示严重病理，需要尽快接受进一步医疗评估。" },

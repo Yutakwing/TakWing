@@ -1,3 +1,5 @@
+import {revampBody,revampMeta,navLabel,revampSearchIndex,applyActivityNavigation} from './portfolio-revamp.mjs';
+import {copy as revampCopy,choose as revampChoose} from './portfolio-revamp-content.mjs';
 import {learningCases,learningMarkup} from './mini-game-learning-content.mjs';
 import {publishPublicGames} from './public-games.mjs';
 import {icfMeta, icfSlug} from "./icf-symposium-content.mjs";
@@ -21,7 +23,7 @@ import {developmentCopy, evidenceRoute, renderLeadership, renderImplementation} 
 import {portfolioUi, skillsCatalogueCopy} from "./portfolio-ui.mjs";
 import {renderTalks, talks, renderEducatorResources, academicCv, portfolioMetadata} from './academic-profile.mjs';
 import { renderTeachingPractice, teachingContext } from './teaching-practice.mjs';
-import { renderSiteAnalytics, privacyBody, privacyDescription } from "./site-analytics.mjs";
+import { renderSiteAnalytics, privacyBody, privacyDescription, analyticsConfig } from "./site-analytics.mjs";
 import { collections, writingMetadata, articleContents, freshnessMarkup, validateWritingMetadata, escapeHtml } from "./writing-architecture.mjs";
 import { mobilityLab } from "./mobility-lab-content.mjs";
 import { renderMovementFeature } from "./movement-feature.mjs";
@@ -51,7 +53,7 @@ import {
 } from "./portfolio-content.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const assetVersion = "20261202-content-cleanup";
+const assetVersion = "20261206-portfolio";
 const mascotAssetVersion = "20260909-contact-form";
 const aiLiteracyAssetVersion = "20260908-results";
 const reasoningRunnerAssetVersion = "20260908-results";
@@ -1225,10 +1227,10 @@ const categories = (post) => Object.keys(post.categories || {});
 const localizePersonalName = (value, localeKey) => {
   if (localeKey === "en") return String(value);
   // Preserve source names in structured data, bibliographic text and copied citations.
-  return String(value).split(/(<script type="application\/ld\+json">[\s\S]*?<\/script>|data-citation="[^"]*"|<p class="publication-citation">[\s\S]*?<\/p>)/g)
+  return String(value).replaceAll("Yu Tak Wing Physiotherapist","__PRACTICE_NAME__").split(/(<script type="application\/ld\+json">[\s\S]*?<\/script>|data-citation="[^"]*"|<p class="publication-citation">[\s\S]*?<\/p>)/g)
     .map(part => /^(?:<script|data-citation=|<p class="publication-citation">)/.test(part) ? part : part
       .replaceAll("Tak Wing Yu", locales[localeKey].displayName)
-      .replaceAll("Tak Wing", locales[localeKey].displayName)).join("");
+      .replaceAll("Tak Wing", locales[localeKey].displayName)).join("").replaceAll("__PRACTICE_NAME__","Yu Tak Wing Physiotherapist");
 };
 const categoryCount = posts.reduce((acc, post) => {
   for (const category of categories(post)) acc[category] = (acc[category] || 0) + 1;
@@ -1699,12 +1701,17 @@ const pageShell = ({
   if (localeKey === "en" && !post && portfolioMetadata[pageType]) {
     [title, descriptionText] = portfolioMetadata[pageType];
   }
+  if (!post) {
+    [title,descriptionText]=revampMeta(localeKey,pageType,title,descriptionText);
+    body=revampBody({localeKey,pageType,body,post,context:{
+      articles:posts.map(p=>({id:p.ID,title:titleFor(p,localeKey),href:postHref(p,localeKey),date:p.date.slice(0,10),dateLabel:formatDate(p.date,locale),summary:summaryFor(p,localeKey,170),collections:writingMetadata[p.ID].collections})),
+      publications:journalPublications(),citations:journalPublications().map(publicationCitationHtml),projects:experienceContent[localeKey].projectsData,
+      analyticsEnabled:analyticsConfig.enabled,education:educationHtml(localeKey),background:professionalBackground(localeKey),funding:renderImplementation(localeKey).slice(renderImplementation(localeKey).indexOf('<section class="section-block" id="funded-education"')),
+      profileLinks:profileConnections(profile,localeKey,"about"),readingList:renderReadingList(localeKey)
+    }});
+  }
   body = normaliseEditorialLanguages(translateEditorial(body, localeKey), localeKey);
-  const footerPurpose = localeKey === "en"
-    ? "A public academic laboratory for physiotherapy education, AI, VR, and simulation."
-    : localeKey === "zh-hant"
-      ? "探索物理治療教育、人工智能、虛擬實境與模擬教學的公開學術實驗室。"
-      : "探索物理治疗教育、人工智能、虚拟现实与模拟教学的公开学术实验室。";
+  const footerPurpose=revampChoose(localeKey,revampCopy.footer);
   const skillsLabLabel = localeKey === "en"
     ? "Student Skills Lab"
     : localeKey === "zh-hant"
@@ -1749,7 +1756,8 @@ const pageShell = ({
   const ogImage = post
     ? new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).toString()
     : socialPreviewAbsoluteUrl;
-  const nav = navItems(localeKey, isPost);
+  const nav = navItems(localeKey, isPost).sort((a,b)=>['home','about','teaching','research','skills-lab','writing','collaborate','media','resources'].indexOf(a.key)-['home','about','teaching','research','skills-lab','writing','collaborate','media','resources'].indexOf(b.key));
+  activeNavKey=['contributions','professional-learning'].includes(pageType)?'teaching':pageType==='cv'?'about':pageType==='contact'?'collaborate':activeNavKey;
   const analyticsMarkup = renderSiteAnalytics({prefix, pageType, isActivity: extraScripts.includes("progress-client.js")});
   const html = `<!DOCTYPE html>
 <html lang="${locale.lang}">
@@ -1789,6 +1797,7 @@ const pageShell = ({
 ${extraScripts.includes("progress-client.js") ? "" : `    <link rel="stylesheet" href="${prefix}/assets/css/takwing-mascot.css?v=${mascotAssetVersion}" />`}
 ${extraHead}
     <link rel="stylesheet" href="${prefix}/assets/css/professional.css?v=20261107-paths" />
+    <link rel="stylesheet" href="${prefix}/assets/css/portfolio-revamp.css?v=20261206" />
 ${structuredData ? `    ${structuredData}\n` : ""}  </head>
   <body data-search-index="${searchIndexPath}" data-site-prefix="${new URL(".", canonicalUrl).pathname}">
     <a class="skip-link" href="#main-content">${portfolioUi[localeKey].skip}</a>
@@ -1796,11 +1805,11 @@ ${structuredData ? `    ${structuredData}\n` : ""}  </head>
     <header class="site-header">
       <a class="site-mark" href="${homeHref}"${pageType === "home" ? ' aria-current="page"' : ""}>
         <span>${locale.displayName}</span>
-        <small>${locale.markSubtitle}</small>
+        <small>${revampChoose(localeKey,revampCopy.brand)}</small>
       </a>
       <nav class="top-nav" aria-label="${locale.navigationLabel}">
         <ul>
-          ${nav.filter((item) => !["home", "media", "resources"].includes(item.key)).map((item) => `<li><a href="${item.href}"${item.key === activeNavKey ? ' aria-current="page"' : ""}>${item.key === "skills-lab" ? portfolioUi[localeKey].lab : item.label}</a></li>`).join("")}
+          ${nav.filter((item) => !["home", "media", "resources"].includes(item.key)).map((item) => `<li><a href="${item.key === "collaborate" ? staticPageHref("contact",localeKey,localeKey,isPost) : item.href}"${item.key === activeNavKey ? ' aria-current="page"' : ""}>${navLabel(localeKey,item.key,item.key === "skills-lab" ? portfolioUi[localeKey].lab : item.label)}</a></li>`).join("")}
         </ul>
       </nav>
       <div class="header-actions">
@@ -1827,15 +1836,15 @@ ${languageSelector(localeKey, post, isPost, pageType)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
 ${languageSelector(localeKey, post, isPost, pageType)}
-        ${nav.map((item) => `<a href="${item.href}"${item.key === activeNavKey ? ' aria-current="page"' : ""}>${item.key === "skills-lab" ? portfolioUi[localeKey].lab : item.label}</a>`).join("")}
+        ${nav.filter(item=>!["home","media","resources"].includes(item.key)).map((item) => `<a href="${item.key === "collaborate" ? staticPageHref("contact",localeKey,localeKey,isPost) : item.href}"${item.key === activeNavKey ? ' aria-current="page"' : ""}>${navLabel(localeKey,item.key,item.key === "skills-lab" ? portfolioUi[localeKey].lab : item.label)}</a>`).join("")}
         <a class="student-login-link" href="${prefix}/student/login/">${portfolioUi[localeKey].login}</a>
       </div>
     </div>
     <div class="page academic-page">
       <main class="content" id="main-content" tabindex="-1">${body}</main>
       <footer class="site-footer">
-        <nav aria-label="${locale.footerLinksLabel}"><a href="${staticPageHref("collaborate", localeKey, localeKey, isPost)}">${experienceContent[localeKey].nav.collaborate}</a><a href="${staticPageHref("skills-lab", localeKey, localeKey, isPost)}">${skillsLabLabel}</a><a href="${prefix}/student/login/">${portfolioUi[localeKey].login}</a><a href="${staticPageHref("privacy", localeKey, localeKey, isPost)}">${portfolioUi[localeKey].privacy}</a></nav>
-        <nav class="footer-explore" aria-label="${pick(localeKey,'Explore the website','探索網站','探索网站')}">${['about','publications','media','resources','contact'].map(key=>`<a href="${staticPageHref(key,localeKey,localeKey,isPost)}"${key===activeNavKey?' aria-current="page"':''}>${key==='publications'?pick(localeKey,'Publications','學術出版','学术出版'):key==='contact'?pick(localeKey,'Contact','聯絡','联系'):experienceContent[localeKey].nav[key]}</a>`).join('')}</nav>
+        <nav aria-label="${locale.footerLinksLabel}"><a href="${staticPageHref("contact", localeKey, localeKey, isPost)}">${navLabel(localeKey,"contact",experienceContent[localeKey].nav.collaborate)}</a><a href="${staticPageHref("skills-lab", localeKey, localeKey, isPost)}">${skillsLabLabel}</a><a href="${prefix}/student/login/">${portfolioUi[localeKey].login}</a><a href="${staticPageHref("privacy", localeKey, localeKey, isPost)}">${portfolioUi[localeKey].privacy}</a></nav>
+        <nav class="footer-explore" aria-label="${pick(localeKey,'Explore the website','探索網站','探索网站')}">${['about','publications','media','resources','contributions','cv','professional-learning'].map(key=>`<a href="${staticPageHref(key,localeKey,localeKey,isPost)}"${key===activeNavKey?' aria-current="page"':''}>${key==='contributions'?pick(localeKey,'Contributions','貢獻紀錄','贡献记录'):key==='cv'?pick(localeKey,'CV','履歷','简历'):key==='professional-learning'?pick(localeKey,'Professional learning','專業學習','专业学习'):key==='media'?pick(localeKey,'Talks & media','演講與媒體','演讲与媒体'):key==='publications'?pick(localeKey,'Publications','學術出版','学术出版'):key==='contact'?pick(localeKey,'Contact','聯絡','联系'):experienceContent[localeKey].nav[key]}</a>`).join('')}</nav>
         ${renderFooterProfiles(localeKey)}
         <p class="footer-purpose">${footerPurpose}</p>
         <p>© <span data-current-year>2026</span> ${locale.displayName}. ${locale.copyright}</p>
@@ -1848,7 +1857,8 @@ ${languageSelector(localeKey, post, isPost, pageType)}
       </div>
     </div>
     <script src="${prefix}/script.js?v=${assetVersion}" defer></script>
-${extraScripts.includes("progress-client.js") ? "" : `    <script src="${prefix}/assets/js/takwing-mascot.js?v=${mascotAssetVersion}" defer></script>`}
+    <script src="${prefix}/assets/js/portfolio-revamp.js?v=20261206" defer></script>
+${["ai-literacy-check","reasoning-runner","clinical-readiness-lab"].includes(pageType) ? `    <script src="${prefix}/assets/js/takwing-mascot.js?v=${mascotAssetVersion}" defer></script>` : ""}
 ${extraScripts}${analyticsMarkup ? `
 ${analyticsMarkup}` : ""}
   </body>
@@ -2495,11 +2505,7 @@ const buildPublicationsPage = localeKey => {
  const schema={'@context':'https://schema.org','@graph':journalPublications().map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.split(', ').map(name=>({'@type':'Person',name})),datePublished:p.publicationDate || p.year,identifier:p.doi,url:p.journalUrl || p.url,isPartOf:{'@type':'Periodical',name:p.journal},...(p.openAccess?{isAccessibleForFree:true}:{})}))};
  return pageShell({localeKey,title:t('Publications','學術出版','学术出版')+' | Tak Wing Yu',descriptionText:t('Journal articles and verified scholarly outputs by Tak Wing Yu.','庾德榮的期刊論文及已核實學術成果。','庾德荣的期刊论文及已核实学术成果。'),pageType:'publications',body,structuredData:`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`});
 };
-const buildPublicCv = localeKey => {
- const target = './about.html#professional-background';
- const title = pick(localeKey,'Professional background','專業經歷','专业经历');
- return `<!doctype html><html lang="${locales[localeKey].lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="description" content="${title}"><meta http-equiv="refresh" content="0;url=${target}"><title>${title} | Tak Wing Yu</title><link rel="canonical" href="${absoluteUrlFor(localeKey,{pageType:'about',pageName:'about'})}">${Object.keys(locales).map(key=>`<link rel="alternate" hreflang="${locales[key].lang}" href="${absoluteUrlFor(key,{pageType:'about',pageName:'about'})}">`).join('')}<link rel="alternate" hreflang="x-default" href="${absoluteUrlFor('en',{pageType:'about',pageName:'about'})}"></head><body><main><h1>${title}</h1><p><a href="${target}">${pick(localeKey,'Continue to About','前往關於頁面','前往关于页面')}</a></p></main></body></html>`;
-};
+const buildPublicCv = localeKey => pageShell({localeKey,title:"CV",descriptionText:"",body:"",pageType:"cv"});
 
 const buildTeachingPage = (localeKey) => {
   const locale = locales[localeKey];
@@ -3116,31 +3122,9 @@ const buildMediaPage = (localeKey) => {
   return pageShell({ localeKey, title: `${experienceContent[localeKey].nav.media} | ${locale.siteName}`, descriptionText: showcase.intro, body, pageType: "media", extraHead: `<link rel="stylesheet" href="${rootPrefixFor(localeKey, false)}/assets/css/media-showcase.css?v=20261004">` });
 };
 
-const buildMergedCollaboratePage = (localeKey) => {
-  const locale = locales[localeKey];
-  const pilot = experienceContent[localeKey];
-  const content = pilot.collaborate;
-  const academic = academicPageContent[localeKey];
-  const descriptions = {
-    en: ["Designing AI-supported learning that makes reasoning visible while preserving learner accountability.", "Aligning immersive experiences with curriculum outcomes, implementation realities, and meaningful evaluation.", "Developing rehearsal, role-rotation, feedback, and debriefing approaches that prepare learners for clinical complexity.", "Using design-based and applied educational research to study what works, for whom, and under what conditions."],
-    "zh-hant": ["設計能呈現推理過程，同時保留學習者問責的人工智能輔助學習。", "把沉浸體驗與課程成果、實施現實及有意義的評估配合。", "發展預演、角色輪換、回饋及反思方法，協助學習者準備面對臨床複雜情境。", "運用設計為本及應用教育研究，探討甚麼方法有效、對誰有效，以及在甚麼條件下有效。"],
-    "zh-hans": ["设计能呈现推理过程，同时保留学习者问责的人工智能辅助学习。", "把沉浸体验与课程成果、实施现实及有意义的评估衔接。", "发展预演、角色轮换、反馈及反思方法，帮助学习者准备面对临床复杂情境。", "运用设计型及应用教育研究，探讨什么方法有效、对谁有效，以及在什么条件下有效。"],
-  }[localeKey];
-  const body = `<article class="portfolio-subpage pilot-collaborate-page">
-    <section class="pilot-page-hero"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.intro}</p></section>
-    <section class="section-block collaboration-areas"><div class="section-heading"><p class="eyebrow">${content.interestsTitle}</p><div><h2>${content.interestsTitle}</h2><p>${content.invitation}</p></div></div><div class="collaboration-area-grid">${content.interests.map((title, index) => `<article><span>0${index + 1}</span><h3>${title}</h3><p>${descriptions[index]}</p></article>`).join("")}</div></section>
-    <section class="section-block speaking-topics" lang="en">
-      ${localeKey !== "en" ? '' : ""}
-      <h2>Invite me to speak</h2>
-      <p>I am available for invited talks, academic development workshops, conference panels and collaborative teaching sessions.</p>
-      <div class="scholarship-grid">${speakingTopics.map(([title, description]) => `<article><h3>${title}</h3><p>${description}</p><a class="secondary-link" href="${staticPageHref("contact", localeKey, localeKey, false)}?subject=${encodeURIComponent(title)}#contact-form">Discuss this topic</a></article>`).join("")}</div>
-    </section>
-    <section class="collaborate-layout">
-      <figure><img src="${rootPrefixFor(localeKey, false)}/assets/contact-page-vr-portrait.webp" alt="${academic.contact.imageAlt}" width="1078" height="1438" /></figure>
-      <div class="collaborate-copy"><h2>${content.ctaTitle}</h2><div class="collaboration-actions">${content.actions.map((label) => `<a href="${staticPageHref("contact", localeKey, localeKey, false)}?subject=${encodeURIComponent(label)}#contact-form"><span>${label}</span><b aria-hidden="true">→</b></a>`).join("")}</div><article><span>${content.details}</span><p><strong>${locale.displayName}</strong><br>${academic.profile.appointment}<br>${academic.profile.school}<br>${academic.profile.institution}</p>${renderEmailLinks(localeKey)}</article></div>
-    </section>
-  </article>`;
-  return pageShell({ localeKey, title: `${content.title} | ${locale.siteName}`, descriptionText: content.intro, body, pageType: "collaborate" });
+const buildMergedCollaboratePage = localeKey => {
+ const label=revampChoose(localeKey,revampCopy.contact);
+ return `<!doctype html><html lang="${locales[localeKey].lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>${label}</title><meta name="description" content="${label}"><meta http-equiv="refresh" content="0;url=./contact.html"><link rel="canonical" href="${absoluteUrlFor(localeKey,{pageType:'contact',pageName:'contact'})}">${Object.keys(locales).map(key=>`<link rel="alternate" hreflang="${locales[key].lang}" href="${absoluteUrlFor(key,{pageType:'contact',pageName:'contact'})}">`).join('')}<link rel="alternate" hreflang="x-default" href="${absoluteUrlFor('en',{pageType:'contact',pageName:'contact'})}"></head><body><main><h1>${label}</h1><p><a href="./contact.html">${label}</a></p></main><script>location.replace('./contact.html'+location.search+location.hash)</script></body></html>`;
 };
 
 const buildMergedRedirectPage = (localeKey, title, message, destination, action) => {
@@ -3593,6 +3577,7 @@ for (const [localeKey, locale] of Object.entries(locales)) {
   writeHtml(path.join(localeRoot, "publications.html"), buildPublicationsPage(localeKey));
   writeHtml(path.join(localeRoot, "cv.html"), buildPublicCv(localeKey));
   writeHtml(path.join(localeRoot, "contact.html"), buildContactPage(localeKey));
+  for(const pageType of ['contributions','professional-learning'])writeHtml(path.join(localeRoot,pageType+'.html'),pageShell({localeKey,pageType,title:pageType,descriptionText:'',body:''}));
 
   for (const post of posts) {
     writeHtml(path.join(postsDir, `${slugify(post)}.html`), buildPost(post, localeKey));
@@ -3608,7 +3593,7 @@ for (const [localeKey, locale] of Object.entries(locales)) {
 ${posts.map((post) => `<item><title>${xmlEscape(stripHtml(titleFor(post, localeKey)))}</title><link>${absoluteUrlFor(localeKey, { post })}</link><guid isPermaLink="true">${absoluteUrlFor(localeKey, { post })}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate><description>${xmlEscape(summaryFor(post, localeKey, 220))}</description><category>${xmlEscape(categoryFor(post, locale))}</category></item>`).join("\n")}
 </channel></rss>`;
   fs.writeFileSync(path.join(localeRoot, "feed.xml"), feed);
-  const searchIndex = buildSearchEntries(localeKey);
+  const searchIndex = revampSearchIndex(buildSearchEntries(localeKey),localeKey,localeRoot);
   const localizedSearchIndex = localizePersonalName(JSON.stringify(searchIndex, null, 2), localeKey);
   fs.writeFileSync(path.join(localeRoot, "search-index.json"), `${localizedSearchIndex}\n`);
   const inlineSearchIndex = localizePersonalName(JSON.stringify(searchIndex), localeKey)
@@ -3620,6 +3605,7 @@ ${posts.map((post) => `<item><title>${xmlEscape(stripHtml(titleFor(post, localeK
 
 fs.writeFileSync(path.join(root, ".nojekyll"), "");
 const sitemapEntries = [
+  ...Object.keys(locales).flatMap(localeKey=>["cv","contributions","professional-learning"].map(pageName=>absoluteUrlFor(localeKey,{pageType:pageName,pageName}))),
   ...Object.keys(locales).map(localeKey => absoluteUrlFor(localeKey, {pageType:"contact", pageName:"contact"})),
   new URL("cardiorespiratory/breath-sounds/index.html", siteBase).href,
   ...Object.keys(locales).map(localeKey=>absoluteUrlFor(localeKey,{pageType:'simulation-debrief-guide',pageName:'simulation-debrief-guide'})),
@@ -3701,3 +3687,5 @@ for(const entry of learningCases){
   fs.writeFileSync(file,html);
  }
 }
+
+applyActivityNavigation(root);
