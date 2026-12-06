@@ -3686,6 +3686,8 @@ for(const entry of learningCases){
   const prefix=path.relative(path.dirname(file),root).split(path.sep).join('/')||'.';
   if(!html.includes('mini-game-learning.css'))html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}/assets/css/mini-game-learning.css?v=20261206"></head>`);
   if(!html.includes('mini-game-learning.js'))html=html.replace('</body>',`<script src="${prefix}/assets/js/mini-game-learning.js?v=20261206" defer></script></body>`);
+  html=html.replace(/<script[^>]*src="[^"]*skills-game-ui\.js[^>]*><\/script>/g,'');
+  html=html.replace('</body>',`<script src="${prefix}/assets/js/skills-game-ui.js?v=20261206-design" defer></script></body>`);
   html=html.replace('</main>',learningMarkup(entry,locale)+'</main>');
   fs.writeFileSync(file,html);
  }
@@ -3694,8 +3696,8 @@ for(const entry of learningCases){
 for(const entry of learningCases){
  for(const locale of !entry[0].includes('/')?['','zh-hant/','zh-hans/']:['']){
   const file=path.join(root,locale+entry[0]);let html=fs.readFileSync(file,'utf8');
-  html=html.replace(/(src="[^"?]*(?:game|common|reasoning-runner|clinical-readiness-lab|ai-literacy-check|goniometry-keyboard)\.js)(?:\?[^" ]*)?"/g,'$1?v=20261206-learning"');
-  html=html.replace(/(href="[^"?]*\.css)(?:\?[^" ]*)?"/g,'$1?v=20261206-learning"');
+  html=html.replace(/(src="[^"?]*(?:game|common|reasoning-runner|clinical-readiness-lab|ai-literacy-check|goniometry-keyboard)\.js)(?:\?[^" ]*)?"/g,'$1?v=20261206-design"');
+  html=html.replace(/(href="[^"?]*\.css)(?:\?[^" ]*)?"/g,'$1?v=20261206-design"');
   fs.writeFileSync(file,html);
  }
 }

@@ -230,6 +230,7 @@
   }
 
   function answerQuestion(station, selectedIndex, selectedButton) {
+    window.SkillsAudio?.cue(selectedIndex===station.correct?'success':'retry');
     if (!state.done[station.id]) state.answerAttempts += 1;
     if(!(station.id in state.firstResponses))state.firstResponses[station.id]=selectedIndex===station.correct;
     if (selectedIndex !== station.correct) window.PhysioSkillsProgress?.recordFeedback('clinical-readiness-lab',{result:'incorrect',error_type:'incorrect-station-answer'});
@@ -337,7 +338,7 @@
   }
 
   function drawFurniture() {
-    furniture.forEach((object) => {
+    furniture.forEach((object,index) => {
       ctx.fillStyle = "#24415f";
       ctx.fillRect(object.x, object.y, object.w, object.h);
       ctx.strokeStyle = "#54799d";
@@ -346,7 +347,12 @@
       ctx.font = "700 11px system-ui";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(object.label, object.x + object.w / 2, object.y + object.h / 2);
+      // Equipment silhouettes remain inside the original collision footprints.
+      ctx.save();ctx.translate(object.x+12,object.y+object.h/2);ctx.strokeStyle='#d4e6ef';ctx.lineWidth=2;ctx.fillStyle='#142a3c';
+      if(index===0||index===3){ctx.fillRect(-6,-10,18,14);ctx.strokeRect(-6,-10,18,14);ctx.beginPath();ctx.moveTo(3,4);ctx.lineTo(3,10);ctx.moveTo(-4,10);ctx.lineTo(10,10);ctx.stroke();}
+      else if(index===4){ctx.strokeRect(-7,-8,24,15);ctx.beginPath();ctx.arc(0,0,3,0,Math.PI*2);ctx.moveTo(13,0);ctx.arc(10,0,3,0,Math.PI*2);ctx.stroke();}
+      else{ctx.fillStyle='#8caebd';ctx.fillRect(-5,-10,20,20);ctx.strokeRect(-5,-10,20,20);ctx.strokeStyle='#29475a';ctx.beginPath();ctx.moveTo(-1,-3);ctx.lineTo(11,-3);ctx.moveTo(-1,3);ctx.lineTo(11,3);ctx.stroke();}
+      ctx.restore();ctx.fillStyle=C.text;ctx.font='700 10px system-ui';ctx.fillText(object.label, object.x + object.w / 2+10, object.y + object.h / 2,object.w-34);
     });
   }
 

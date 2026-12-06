@@ -216,25 +216,8 @@
   }
 
   function playCompletionChime() {
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
-      const context = new AudioContext();
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.frequency.setValueAtTime(523.25, context.currentTime);
-      oscillator.frequency.linearRampToValueAtTime(659.25, context.currentTime + 0.18);
-      gain.gain.setValueAtTime(0.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.06, context.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.32);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start();
-      oscillator.stop(context.currentTime + 0.34);
-      oscillator.addEventListener("ended", () => context.close());
-    } catch {
-      // Sound is optional; the assessment remains fully functional without it.
-    }
-  }
+ window.SkillsAudio?.cue('success');
+}
 
   function finishTest() {
     if (finished || startedAt == null || elapsedMs() < TEST_DURATION_MS) return;

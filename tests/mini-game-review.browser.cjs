@@ -21,10 +21,36 @@ const server=http.createServer((req,res)=>{try{let file=path.resolve(root,'.'+de
   if(width===390&&['hip-goniometry/','cardiorespiratory/breath-sounds/','reasoning-runner.html'].includes(route))await page.screenshot({path:path.join(out,route.replaceAll('/','-')+'mobile.png'),fullPage:true});
   routes++;
  }
+
+ for(const width of [375,390,1280])for(const route of ['reasoning-runner.html','clinical-readiness-lab.html']){
+  await page.setViewportSize({width,height:667});await page.goto(origin+'/TakWing/'+route);
+  const card=page.locator(route.startsWith('reasoning')?'#startOverlay .overlay-card':'#readinessStart .lab-card');
+  assert(await card.evaluate(el=>{const p=el.parentElement,box=el.getBoundingClientRect(),outer=p.getBoundingClientRect();return box.top>=outer.top-2&&box.bottom<=outer.bottom+2}),route+' card clipped '+width);
+  if(route.startsWith('reasoning'))assert.equal(await page.locator('.runner-controls #modeSwitchButton').count(),0);
+ }
+ await page.goto(origin+'/TakWing/elbow-goniometry/');
+ await page.locator('.skills-preferences summary').click();
+ const mute=page.locator('.skills-preferences input[type=checkbox]').first();await mute.check();await page.reload();
+ assert.equal(await page.evaluate(()=>window.SkillsAudio.muted),true);
+ await page.locator('.skills-preferences summary').click();await page.locator('.skills-preferences input[type=checkbox]').first().uncheck();
+
+ for(const route of ['reasoning-runner.html','clinical-readiness-lab.html']){
+  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/TakWing/'+route);await page.evaluate(()=>document.documentElement.dataset.theme='dark');
+  await page.locator('.skills-preferences summary').click();
+  assert(await page.locator('.skills-preferences').evaluate(el=>{const c=getComputedStyle(el);return c.color!==c.backgroundColor}));
+  await page.screenshot({path:path.join(out,route.replace('.html','')+'-dark-mobile.png'),fullPage:true});
+ }
+ console.log('PASS question card bounds, separate mode control and persisted audio mute');
  console.log('PASS layout, translated explanations and feedback:',routes,'route/viewport combinations');
  await page.setViewportSize({width:1280,height:900});
  for(const route of gon){
   await page.goto(origin+'/TakWing/'+route);
+  await page.locator('#hint-button').click();
+  assert(await page.locator('#game-board circle[stroke="#b36c0f"]').count(),route+' guided axis halo');
+  await page.locator('#restart-button').click();
+  assert.equal(await page.locator('#game-board circle[stroke="#b36c0f"]').count(),0);
+  const padBeforeActions=await page.locator('.goniometry-adjust').evaluate(el=>Boolean(el.nextElementSibling?.querySelector('#check-button'))||el.nextElementSibling?.id==='check-button');
+  assert(padBeforeActions,route+' adjustment pad should precede action bar');
   await page.evaluate(()=>{const target=typeof setup==='function'?setup():correct;state.x=target.axis.x;state.y=target.axis.y;render();});await page.locator('#check-button').click();
   await page.evaluate(()=>{const target=typeof setup==='function'?setup():correct;state.stationaryAngle=target.stationaryAngle;render();});await page.locator('#check-button').click();
   await page.evaluate(()=>{const target=typeof setup==='function'?setup():correct;state.stationaryAngle=target.stationaryAngle+30;state.movingAngle=target.movingAngle;render();});await page.locator('#check-button').click();
@@ -54,7 +80,7 @@ const server=http.createServer((req,res)=>{try{let file=path.resolve(root,'.'+de
  await page.locator('[data-exp]').fill(String(expiration));await page.locator('[data-check]').click();assert(await page.locator('[data-completion]').isVisible());
  console.log('PASS chest calculation revalidates previously entered measurements');
  for(const route of ['reasoning-runner.html','clinical-readiness-lab.html']){
-  await page.goto(origin+'/TakWing/'+route);await page.locator('.search-button:visible').click();const search=page.locator('input[type=search]');await search.pressSequentially('wasd e space');assert.equal(await search.inputValue(),'wasd e space');await page.keyboard.press('Escape');
+  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/TakWing/'+route);await page.locator('.search-button:visible').click();const search=page.locator('input[type=search]');await search.pressSequentially('wasd e space');assert.equal(await search.inputValue(),'wasd e space');await page.keyboard.press('Escape');
  }
  await page.goto(origin+'/TakWing/reasoning-runner.html');await page.locator('#studyButton').click();const seen=new Set();
  for(let index=0;index<6;index++){
@@ -86,6 +112,11 @@ const server=http.createServer((req,res)=>{try{let file=path.resolve(root,'.'+de
  const typing=await context.newPage();await typing.clock.install();await typing.goto(origin+'/TakWing/typing-test/');await typing.locator('#start-button').click();
  const partial=(await typing.locator('.word.is-current').innerText()).slice(0,2);await typing.locator('input[type=text]').fill(partial);await typing.clock.fastForward(60001);assert(await typing.locator('#results-panel').isVisible());assert.equal(await typing.locator('#correct-keys').innerText(),String(partial.length));await typing.close();
  const audio=await context.newPage();await audio.addInitScript(()=>{Math.random=()=>0;});await audio.goto(origin+'/TakWing/cardiorespiratory/breath-sounds/?test=1&case=vesicular');
+ await audio.locator('[data-play]').click();
+ await audio.locator('[data-volume]').evaluate(el=>{el.value='0';el.dispatchEvent(new Event('input',{bubbles:true}))});
+ await audio.waitForTimeout(1450);await audio.locator('[data-answer="vesicular"]').click();await audio.locator('[data-check]').click();
+ assert.match(await audio.locator('[data-feedback]').innerText(),/complete sample/);assert.equal(await audio.locator('[data-phase-progress]').evaluate(el=>el.value),0);
+ await audio.locator('[data-volume]').evaluate(el=>{el.value='70';el.dispatchEvent(new Event('input',{bubbles:true}))});
  // Listening credit survives a stopped replay; a pending replay cannot lock the next round.
  await audio.locator('[data-play]').click();await audio.waitForTimeout(1450);
  await audio.locator('[data-play]').click();await audio.waitForTimeout(50);await audio.locator('[data-stop]').click();
@@ -93,6 +124,7 @@ const server=http.createServer((req,res)=>{try{let file=path.resolve(root,'.'+de
  await audio.locator('[data-play]').click();await audio.locator('[data-answer="vesicular"]').click();await audio.locator('[data-check]').click();assert.match(await audio.locator('[data-feedback]').innerText(),/Correct/);await audio.locator('[data-check]').click();
  await audio.evaluate(()=>{AudioContext.prototype.resume=window.originalResume;window.releaseResume();});
  await audio.waitForTimeout(100);assert(!await audio.locator('[data-play]').isDisabled());
+ assert.equal(await audio.locator('[data-phase-progress]').evaluate(el=>el.value),0);
  for(const name of ['bronchial','wheeze','fine-crackles','coarse-crackles']){
   await audio.locator('[data-play]').click();await audio.waitForTimeout(1450);await audio.locator('[data-answer="'+name+'"]').click();await audio.locator('[data-check]').click();assert.match(await audio.locator('[data-feedback]').innerText(),/Correct/);await audio.locator('[data-check]').click();
  }

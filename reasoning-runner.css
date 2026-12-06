@@ -466,3 +466,17 @@
 .runner-game .game-card:has(.overlay:not(.hidden)){min-height:36rem}
 .runner-game .overlay{overflow-anchor:none;scroll-behavior:auto}
 .runner-game .answer-button:hover{transform:none}
+
+/* Content determines the card height on all screen sizes. */
+.runner-game .game-card:has(.overlay:not(.hidden)){min-height:0;overflow:visible}
+.runner-game .game-card:has(.overlay:not(.hidden)) > canvas{display:none}
+.runner-game .overlay{position:relative;inset:auto;z-index:2;align-items:start;padding:clamp(.75rem,3vw,1.5rem);overflow-anchor:none}
+.runner-game .overlay-card{max-height:none;overflow:visible;margin:auto;width:100%;box-sizing:border-box}
+
+.runner-game .score-panel strong{color:var(--runner-text,#edf8f3)}
+.runner-game .runner-controls{position:static}
+.runner-game #modeSwitchButton{margin:.75rem 0;min-height:44px;border:1px solid var(--runner-border);border-radius:8px;background:var(--runner-panel);color:var(--runner-text);padding:.6rem 1rem}
+
+.runner-game #startOverlay .primary-button{display:block;width:100%;margin:.75rem 0 0}
+
+.runner-game .runner-question-review{text-align:left;margin:1rem 0;border:1px solid var(--runner-border);border-radius:8px;padding:1rem}.runner-question-review summary{cursor:pointer;min-height:44px;align-content:center}.runner-question-review article{padding:1rem 0;border-bottom:1px solid #ffffff22}.runner-question-review p{font-size:.95rem}

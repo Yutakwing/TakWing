@@ -106,3 +106,9 @@
  .readiness-lab .lab-overlay{position:absolute;z-index:2;padding:1rem;align-items:center}
  .readiness-lab .lab-card{max-height:none}
 }
+
+/* Content determines the card height on all screen sizes. */
+.readiness-lab .lab-game-wrap:has(.lab-overlay:not(.hidden)){min-height:0;overflow:visible}
+.readiness-lab .lab-game-wrap:has(.lab-overlay:not(.hidden)) > canvas{display:none}
+.readiness-lab .lab-overlay{position:relative;inset:auto;z-index:2;align-items:start;padding:clamp(.75rem,3vw,1.5rem);overflow-anchor:none}
+.readiness-lab .lab-card{max-height:none;overflow:visible;margin:auto;width:100%;box-sizing:border-box}

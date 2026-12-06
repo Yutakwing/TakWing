@@ -371,26 +371,7 @@ svg.addEventListener("pointerup", endDrag);
 svg.addEventListener("pointercancel", endDrag);
 
 function playCorrectChime() {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) return;
-
-  const ctx = new AudioContextClass();
-  const now = ctx.currentTime;
-  const gain = ctx.createGain();
-  gain.connect(ctx.destination);
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-
-  [659.25, 783.109, 987.77].forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now + i * 0.08);
-    osc.connect(gain);
-    osc.start(now + i * 0.08);
-    osc.stop(now + 0.45 + i * 0.08);
-  });
-  window.setTimeout(() => ctx.close(), 900);
+ window.SkillsAudio?.cue('success');
 }
 
 function checkPlacement() {
@@ -591,4 +572,4 @@ resetTimer();
 render();
 window.setTimeout(loadSiteStats, 400);
 
-window.GoniometryKeyboard.install({svg, getState: () => state, render, startTimer, locale: localeKey});
+window.GoniometryKeyboard.install({svg, getState: () => state, getTarget: () => typeof setup === "function" ? setup() : correct, render, startTimer, locale: localeKey});

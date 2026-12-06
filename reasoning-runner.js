@@ -58,6 +58,7 @@
       score: 0,
       answers: 0,
       correctAnswers: 0,
+      review: [],
       evidence: 0,
       speed: 360,
       spawnTimer: 1.5,
@@ -360,6 +361,8 @@
   }
 
   function handleAnswer(question, selectedIndex, selectedButton) {
+    window.SkillsAudio?.cue(selectedIndex===question.correct?'success':'retry');
+    state.review.push({question,selectedIndex});
     state.answers += 1;
     if (selectedIndex === question.correct) state.correctAnswers += 1;
     else window.PhysioSkillsProgress?.recordFeedback('reasoning-runner',{result:'incorrect',error_type:'incorrect-reasoning-answer'});
@@ -384,6 +387,19 @@
     continueButton.focus();
   }
 
+  function renderQuestionReview(){
+    document.getElementById('runnerQuestionReview')?.remove();
+    if(!state.review.length)return;
+    const details=document.createElement('details');details.id='runnerQuestionReview';details.className='runner-question-review';
+    const summary=document.createElement('summary');summary.textContent=content.answerSummary;details.append(summary);
+    for(const {question,selectedIndex} of state.review){
+      const item=document.createElement('article'),title=document.createElement('strong'),answer=document.createElement('p'),why=document.createElement('p');
+      title.textContent=question.question;answer.textContent=(selectedIndex===question.correct?content.correctPrefix:content.incorrectPrefix)+' '+question.answers[selectedIndex];
+      why.textContent=question.answers[question.correct]+' — '+question.explanation;item.append(title,answer,why);details.append(item);
+    }
+    finalMessage.after(details);
+  }
+
   function continueFromQuestion() {
     if(studyMode){
       studyIndex+=1;
@@ -392,6 +408,7 @@
       gameOverTitle.textContent=content.studyComplete;
       finalScoreElement.textContent=`${state.correctAnswers} / ${questions.length}`;
       finalMessage.textContent=content.studySummary;
+      renderQuestionReview();
       gameOverOverlay.classList.remove("hidden");
       analytics?.complete();
       restartButton.focus();
@@ -439,6 +456,7 @@
     }
 
     finalMessage.textContent += ` ${content.answerSummary}: ${state.correctAnswers} / ${state.answers}.`;
+    renderQuestionReview();
     gameStatus.textContent = content.statusEnded;
     gameOverOverlay.classList.remove("hidden");
     restartButton.focus();

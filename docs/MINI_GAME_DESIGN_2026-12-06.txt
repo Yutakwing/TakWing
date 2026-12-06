@@ -1,0 +1,29 @@
+Mini-game interface and feedback update — 6 December 2026
+
+Changes implemented from the Codex and AG design reviews:
+- Shared themed learning controls, reference links and feedback surfaces across 15 activities.
+- Persisted master audio mute, opt-in gentle feedback tones with volume control.
+- No chimes in the breath-sound activity. Muted playback cannot begin a listening attempt.
+- Content-sized Runner and Readiness Lab question cards; visible HUD values; separate mode control; no sticky game-control collision.
+- Goniometry fine adjustments docked beneath the board; readable numerical position/angle output; collapsible explanatory notes and visitor totals.
+- Dashed target guidance on explicit goniometry hints, removed on adjustment.
+- Optional approximate lung/rib orientation layers for anterior placement practice, explicit hint target halos, unscaled tape ticks.
+- Per-question Runner recap lists selected answers, best answers and explanations.
+- New schematic airway/thorax and synthetic respiratory-cycle guide, separately labelled from frequency energy bars.
+- Readiness station symbols and in-map equipment silhouettes, preserving collision geometry and direct station shortcuts.
+
+Verification:
+- 30 Node regression tests.
+- 66 route/viewport combinations with translated reasoning prompts.
+- Additional 375/390/1280 px question-card bounds and saved mute checks.
+- Complete activity paths, previous-alignment checks, score integrity, typing, all five listening classes, audio-unavailable path and playback races.
+- Site audit: 251 HTML files and three search indexes; 56 posts in each language.
+- Writing architecture checks: 168 article routes.
+
+Evidence boundaries and remaining asset work:
+- Anatomy overlays and movement demos remain schematic, not clinical measurement tools.
+- No licensed, clinician-reviewed patient audio library is available in this repository. Synthetic examples remain explicitly labelled and are not a validated listening assessment.
+- Existing goniometry photography has not been replaced with unverified generated anatomy. Consistent clinician-reviewed positioning artwork/photography remains further work, particularly the shoulder-rotation viewing plane and composite movement frames.
+- Browser tests verify playback logic and layout, not diagnostic validity or real-world clinical competence.
+
+AG implementation follow-up: reviewed through the Gemini app. Addressed Traditional Chinese locale case matching, zero-volume mid-playback credit, phase reset, anterior-only anatomy context, keyboard hint dismissal, optional sound parity, normalized angle readouts and mobile focus clearance. Artwork and clinical audio library limitations remain explicit.

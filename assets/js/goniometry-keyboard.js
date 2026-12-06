@@ -6,11 +6,25 @@
     "zh-hans": ["键盘操作：按 Tab 选择控制点，用方向键移动中心或转动量角器臂；按住 Shift 可增大步幅。完成各阶段后，会解锁相应控制点。", "量角器中心", "固定臂", "移动臂", "度", "位置"]
   };
   window.GoniometryKeyboard = {
-    install({svg, getState, render, startTimer, locale}) {
+    install({svg, getState, getTarget, render, startTimer, locale}) {
       const labels = copy[locale] || copy.en;
       const help = document.createElement("p");
       help.id = "goniometry-keyboard-help"; help.className = "goniometry-keyboard-help"; help.textContent = labels[0];
-      (document.getElementById("game-intro") || svg).after(help);
+      help.classList.add("skills-sr-only");(document.getElementById("game-intro") || svg).after(help);
+      const ns='http://www.w3.org/2000/svg',ghost=document.createElementNS(ns,'g');
+      ghost.setAttribute('pointer-events','none');ghost.setAttribute('aria-hidden','true');svg.append(ghost);
+      const hideGhost=()=>ghost.replaceChildren();svg.addEventListener('pointerdown',hideGhost);svg.addEventListener('keydown',hideGhost);
+      document.getElementById('restart-button')?.addEventListener('click',hideGhost);
+      document.getElementById('hint-button')?.addEventListener('click',()=>{
+        if(!getTarget||document.getElementById('hint-button').disabled)return;
+        const target=getTarget(),stage=getState().stage;hideGhost();
+        const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',target.axis.x);circle.setAttribute('cy',target.axis.y);circle.setAttribute('r','23');
+        circle.setAttribute('fill','none');circle.setAttribute('stroke','#b36c0f');circle.setAttribute('stroke-width','4');circle.setAttribute('stroke-dasharray','6 5');ghost.append(circle);
+        for(const key of stage>=3?['stationaryAngle','movingAngle']:stage===2?['stationaryAngle']:[]){
+          const a=target[key]*Math.PI/180,line=document.createElementNS(ns,'line');
+          for(const [k,v] of Object.entries({x1:target.axis.x,y1:target.axis.y,x2:target.axis.x+Math.cos(a)*180,y2:target.axis.y+Math.sin(a)*180,stroke:'#b36c0f','stroke-width':4,'stroke-dasharray':'8 7'}))line.setAttribute(k,v);ghost.append(line);
+        }
+      });
       const handles = ["axis", "stationary", "moving"].map((mode, index) => {
         const handle = document.getElementById(mode + "-handle");
         handle.setAttribute("tabindex", "0");
@@ -54,17 +68,22 @@
         const button=document.createElement('button');button.type='button';button.textContent=labels[index+1];
         button.addEventListener('click',()=>{activeMode=mode;refreshPad();});modes.append(button);return {mode,button};
       });
+      const landmarkKey=document.createElement('p');landmarkKey.className='skills-landmark-key';pad.append(landmarkKey);
+      const readout=document.createElement('output');readout.className='skills-adjust-readout';pad.append(readout);
       const directions=document.createElement('div');directions.className='adjust-directions';pad.append(directions);
       for(const [key,label] of [['ArrowLeft','←'],['ArrowRight','→'],['ArrowUp','↑'],['ArrowDown','↓']]){
         const button=document.createElement('button');button.type='button';button.textContent=label;
-        button.addEventListener('click',()=>handles.find(item=>item.mode===activeMode).handle.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true})));
+        button.addEventListener('click',()=>{hideGhost();handles.find(item=>item.mode===activeMode).handle.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));});
         directions.append(button);
       }
       const toggle=document.createElement('label'),checkbox=document.createElement('input');checkbox.type='checkbox';
       checkbox.id='unmarked-practice';toggle.append(checkbox,document.createTextNode(' '+controlCopy[1]));pad.append(toggle);
       checkbox.addEventListener('change',()=>document.body.classList.toggle('unmarked-practice',checkbox.checked));
       for(const text of controlCopy.slice(2)){const p=document.createElement('p');p.textContent=text;pad.append(p);}
-      svg.parentElement.after(pad);
+      svg.after(pad);
+      const notes=document.createElement('details'),summary=document.createElement('summary');summary.textContent=labels[0].split(':')[0];
+      for(const p of [...pad.querySelectorAll('p:not(.skills-landmark-key)')])notes.append(p);
+      notes.prepend(summary);pad.append(notes);
       function refreshPad(){
         const state=getState();
         for(const {mode,button} of modeButtons){
@@ -79,6 +98,8 @@
       const sync = () => {
         refreshPad();
         const state = getState();
+        landmarkKey.textContent=[...svg.querySelectorAll('.anatomy-label')].filter(el=>!el.closest('[hidden]')).map(el=>el.textContent).join(' · ');
+        readout.textContent=labels[1]+': '+Math.round(state.x)+', '+Math.round(state.y)+' · '+labels[2]+': '+Math.round(((state.stationaryAngle%360)+360)%360)+'° · '+labels[3]+': '+Math.round(((state.movingAngle%360)+360)%360)+'°';
         for (const {mode, handle} of handles) {
           const enabled = !document.getElementById("check-button")?.disabled && (mode === "axis" ? state.stage === 1 : state.stage >= (mode === "stationary" ? 2 : 3));
           handle.setAttribute("tabindex", enabled ? "0" : "-1");
@@ -91,6 +112,13 @@
         }
       };
       new MutationObserver(sync).observe(document.getElementById("goniometer"), {attributes: true, attributeFilter: ["transform"]});
+      let previousStage=getState().stage;
+      document.getElementById('check-button')?.addEventListener('click',()=>{
+        if(!location.pathname.includes('/elbow-goniometry/'))window.SkillsAudio?.cue(getState().stage>previousStage||document.getElementById('check-button').disabled?'success':'retry');
+        previousStage=getState().stage;
+      });
+      document.getElementById('restart-button')?.addEventListener('click',()=>previousStage=getState().stage);
+      document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{previousStage=getState().stage;hideGhost();}));
       sync();
     }
   };

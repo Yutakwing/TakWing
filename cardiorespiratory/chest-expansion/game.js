@@ -17,11 +17,15 @@ function measurements() {
   const svg = C.qs("[data-board]");
   const tape = C.qs("[data-tape]");
   const tapeHalfLength = 105;
+  const ruler=document.createElementNS('http://www.w3.org/2000/svg','g');ruler.setAttribute('pointer-events','none');ruler.setAttribute('aria-hidden','true');
+  ruler.innerHTML=Array.from({length:21},(_,i)=>'<line x1="'+(-100+i*10)+'" x2="'+(-100+i*10)+'" y1="-5" y2="'+(i%5===0?8:3)+'" stroke="#183b31" stroke-width="1.5"/>').join('');
+  tape.after(ruler);
+
 
   C.initialiseTheme();
   C.qs("[data-torso]").innerHTML = C.anteriorTorso() + '<g aria-hidden="true"><line x1="235" y1="350" x2="485" y2="350" stroke="#718b80" stroke-width="3" stroke-dasharray="8 6"/><text x="490" y="345" fill="currentColor" font-size="13">Illustrative level</text></g>';
   const scopeNote=document.createElement('p');scopeNote.className='preparation-note';
-  scopeNote.textContent='Use the marked reference level for this diagram. Clinical measurements require a defined anatomical level and a consistent local protocol. The supplied values practise recording and subtraction, not reading a calibrated tape scale.';svg.before(scopeNote);
+  scopeNote.textContent='Use the marked reference level for this diagram. Clinical measurements require a defined anatomical level and a consistent local protocol. The supplied values practise recording and subtraction, not reading a calibrated tape scale. Tape ticks are an unscaled visual guide.';svg.before(scopeNote);
   if (C.DEBUG_LANDMARKS) document.body.classList.add("debug-landmarks");
 
   const state = {
@@ -43,6 +47,7 @@ function measurements() {
   ];
 
   function render() {
+    ruler.setAttribute("transform",`translate(${state.tape.x} ${state.tape.y})`);
     tape.setAttribute("x1", state.tape.x - tapeHalfLength);
     tape.setAttribute("y1", state.tape.y);
     tape.setAttribute("x2", state.tape.x + tapeHalfLength);

@@ -528,4 +528,4 @@ resetTimer();
 render();
 window.setTimeout(loadSiteStats, 400);
 
-window.GoniometryKeyboard.install({svg, getState: () => state, render, startTimer, locale: localeKey});
+window.GoniometryKeyboard.install({svg, getState: () => state, getTarget: () => typeof setup === "function" ? setup() : correct, render, startTimer, locale: localeKey});

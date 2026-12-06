@@ -177,6 +177,14 @@
       C.qsa('[data-waveform] span').forEach((bar,i)=>bar.style.setProperty('--bar-height',(4+levels[i%levels.length]/255*52)+'px'));
     }
     const elapsed = Math.min(soundDuration, (performance.now() - playbackStartedAt) / 1000);
+    const phaseProgress=document.querySelector('[data-phase-progress]');
+    if(phaseProgress){
+      const unit=elapsed/soundDuration*6;
+      const pauseEnd=currentSound().id==='bronchial'?3.05:2.55;
+      phaseProgress.value=elapsed/soundDuration;
+      C.setText('[data-phase-label]',unit<2.2?'Inspiration':unit<pauseEnd?'Transition / pause':'Expiration');
+    }
+
     const total = Math.ceil(soundDuration);
     C.setText("[data-playback-time]", `0:${String(Math.floor(elapsed)).padStart(2,"0")} / 0:${String(total).padStart(2,"0")}`);
   }
@@ -194,6 +202,8 @@
     }
     if(epoch!==playbackEpoch)return;
     visual.classList.remove("is-playing");
+    const phase=document.querySelector('[data-phase-progress]');if(phase)phase.value=message.startsWith('Sample complete')?1:0;
+    C.setText('[data-phase-label]',message.startsWith('Sample complete')?'Cycle complete':'Ready');
     playButton.disabled = Boolean(state&&state.stage>=SOUNDS.length);
     stopButton.disabled = true;
     C.setText("[data-listening-status]", message);
@@ -201,6 +211,7 @@
 
   async function playSound() {
     if(playButton.disabled||!state||state.stage>=SOUNDS.length)return;
+    if(window.SkillsAudio?.muted||Number(C.qs('[data-volume]').value)===0){C.setText('[data-feedback]','Unmute activity audio and raise sample volume before starting a listening attempt.');return;}
     const roundState=state,roundStage=state.stage;
     playButton.disabled=true;
     await stopSound("Preparing sound");
@@ -217,7 +228,7 @@
     try {
       context=new AudioContextClass();
       activeContext=context;
-      masterGain=context.createGain();masterGain.gain.value=Number(C.qs('[data-volume]').value)/70;
+      masterGain=context.createGain();masterGain.gain.value=(window.SkillsAudio?.muted?0:Number(C.qs('[data-volume]').value)/100);
       analyser=context.createAnalyser();analyser.fftSize=128;
       masterGain.connect(analyser);analyser.connect(context.destination);
       await context.resume();
@@ -389,7 +400,8 @@
 
   C.initialiseTheme();
   buildWaveform();
-  C.qs('[data-volume]').addEventListener('input',()=>{if(masterGain&&activeContext)masterGain.gain.setTargetAtTime(Number(C.qs('[data-volume]').value)/70,activeContext.currentTime,.01);});
+  window.addEventListener('skills-audio-change',()=>{if(window.SkillsAudio?.muted&&activeContext){stopSound('Playback muted. Replay to complete listening.');return;}if(masterGain&&activeContext)masterGain.gain.setTargetAtTime(window.SkillsAudio?.muted?0:Number(C.qs('[data-volume]').value)/100,activeContext.currentTime,.015);});
+  C.qs('[data-volume]').addEventListener('input',()=>{if(Number(C.qs('[data-volume]').value)===0&&activeContext){stopSound('Volume set to zero. Replay to complete listening.');return;}if(masterGain&&activeContext)masterGain.gain.setTargetAtTime((window.SkillsAudio?.muted?0:Number(C.qs('[data-volume]').value)/100),activeContext.currentTime,.01);});
   playButton.addEventListener("click", playSound);
   stopButton.addEventListener("click", () => stopSound());
   choices.forEach(button => button.addEventListener("click", () => selectChoice(button)));
