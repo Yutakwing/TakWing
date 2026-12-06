@@ -1,9 +1,9 @@
-// Owner-approved reflection. No implementation details or future applications disclosed.
+// Historical owner-approved reflection; article-content.mjs appends a dated public follow-up.
 export const trackingPostSlug='building-a-low-budget-ai-tracking-prototype-without-an-it-background';
 export const trackingPostMeta={
- en:{title:'I Built an AI Tracking Prototype. I Have No IT Background.',summary:'A personal milestone with a basic setup: AI helped me bridge a technical skills gap and made an idea affordable enough to try. The next step stays under wraps.',alt:'Tak Wing Yu testing a movement-tracking prototype, with coloured body, hand and face overlays visible on his image.',caption:'An early experiment with my low-budget tracking prototype. An overlay is a demonstration, not evidence of measurement accuracy.'},
- 'zh-hant':{title:'沒有 IT 背景，我也做出了人工智能追蹤原型',summary:'一個基本配置帶來的個人里程碑：人工智能協助我跨越技術技能的缺口，讓一個想法變得負擔得起，也值得親自嘗試。下一步，暫時保密。',alt:'庾德榮測試動作追蹤原型，畫面可見身體、手部及臉部的彩色追蹤標記。',caption:'我的低成本追蹤原型的一次早期嘗試。畫面疊圖只屬示範，並非量度準確性的證據。'},
- 'zh-hans':{title:'没有 IT 背景，我也做出了人工智能追踪原型',summary:'一个基本配置带来的个人里程碑：人工智能协助我跨越技术技能的缺口，让一个想法变得负担得起，也值得亲自尝试。下一步，暂时保密。',alt:'庾德荣测试动作追踪原型，画面可见身体、手部及面部的彩色追踪标记。',caption:'我的低成本追踪原型的一次早期尝试。画面叠图只属演示，并非测量准确性的证据。'}
+ en:{title:'I Built an AI Tracking Prototype. I Have No IT Background.',summary:'How AI helped me build a low-budget tracking prototype without an IT background, with a December follow-up on student-training and badminton prototypes.',alt:'Tak Wing Yu testing a movement-tracking prototype, with coloured body, hand and face overlays visible on his image.',caption:'An early experiment with my low-budget tracking prototype. An overlay is a demonstration, not evidence of measurement accuracy.'},
+ 'zh-hant':{title:'沒有 IT 背景，我也做出了人工智能追蹤原型',summary:'沒有 IT 背景，人工智能仍協助我做出低成本追蹤原型。12 月的後續更新，介紹學生訓練及羽毛球動作原型的發展方向。',alt:'庾德榮測試動作追蹤原型，畫面可見身體、手部及臉部的彩色追蹤標記。',caption:'我的低成本追蹤原型的一次早期嘗試。畫面疊圖只屬示範，並非量度準確性的證據。'},
+ 'zh-hans':{title:'没有 IT 背景，我也做出了人工智能追踪原型',summary:'没有 IT 背景，人工智能仍协助我做出低成本追踪原型。12 月的后续更新，介绍学生训练及羽毛球动作原型的发展方向。',alt:'庾德荣测试动作追踪原型，画面可见身体、手部及面部的彩色追踪标记。',caption:'我的低成本追踪原型的一次早期尝试。画面叠图只属演示，并非测量准确性的证据。'}
 };
 const second={
  en:['Tak Wing Yu holding up an open hand while coloured hand, arm and face tracking overlays appear on screen.','Another moment from testing: seeing an idea respond to my own movement.'],

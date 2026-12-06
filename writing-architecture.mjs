@@ -1,4 +1,5 @@
 // Editorial discovery metadata only. Titles, bodies, dates and slugs remain in their existing sources.
+import {progressUpdateDate, progressUpdateIds} from './blog-progress-updates.mjs';
 export const collections = [
   {id: 'ai-learning-assessment', title: 'AI, Learning & Assessment', intro: 'How AI changes learning, assessment and the responsibility to think for ourselves.'},
   {id: 'clinical-reasoning', title: 'Clinical Reasoning & Practice Readiness', intro: 'Making reasoning visible and connecting classroom learning with the uncertainty of practice.'},
@@ -14,7 +15,7 @@ export const writingMetadata = {
   341: entry([V,E], "PRACTICE NOTE", "Classroom reflection on shared VR exploration, safety roles and the distinction between identification and explanation."),
   340: entry([C,E,V], "ESSAY", "Personal reflection on actor training, emotional intelligence and clinical readiness; workshop observations are not a formal effectiveness evaluation.", {sourceReviewDate:"2026-11-06"}),
   339: entry([A,E], "ESSAY", "Personal handwriting reflection alongside evidence on writing to learn and AI-supported performance; distinguishes associations, experiments and proposed teaching routines.", {sourceReviewDate:"2026-11-04"}),
-  338: entry([A,E], "PROJECT UPDATE", "Owner reflection on accessible prototyping with AI; no implementation details or intended applications disclosed.", {sourceReviewDate:"2026-10-29"}),
+  338: entry([A,E], "PROJECT UPDATE", "Owner reflection on accessible AI prototyping, with a dated follow-up linking public student-training and badminton prototypes; validation remains outstanding.", {sourceReviewDate:"2026-10-29"}),
   337: entry([A,C,V], 'PRACTICE NOTE', 'First-person Cardio II teaching reflection on AI-assisted consolidation after human debriefing; educational benefits remain unevaluated.', {sourceReviewDate:'2026-10-15'}),
   336: entry([A,E], 'ESSAY', 'Personal reflection on eight principles presented at the World Physiotherapy AI summit closing ceremony; applications are proposed, not evaluated outcomes.', {sourceReviewDate:'2026-10-13'}),
   137: entry([E], 'ESSAY', 'Doctoral learning through supervision and challenged assumptions.'),
@@ -66,6 +67,7 @@ export const writingMetadata = {
   334: entry([A,C], 'TEACHING DESIGN', 'AI-supported collaboration with a structured randomised group viva, individual accountability and human judgement.', {practiceLinks:[{page:'teaching',title:'Teaching and assessment design',text:'Explore the structured randomised viva within the Movement Science teaching design.'}],sourceReviewDate:'2026-10-19'}),
 };
 export const contentTypes = ['ESSAY', 'PRACTICE NOTE', 'TEACHING DESIGN', 'PROJECT UPDATE', 'GUIDE'];
+for (const id of progressUpdateIds) writingMetadata[id].editorialUpdated = progressUpdateDate;
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const plainHeading = html => html.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;/g,' ').trim();
 

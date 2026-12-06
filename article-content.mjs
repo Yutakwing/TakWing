@@ -1,4 +1,5 @@
 import {icfBodies} from "./icf-symposium-content.mjs";
+import {progressUpdateIds, progressUpdateHtml} from "./blog-progress-updates.mjs";
 import {journeyBodies} from "./ai-journey-content.mjs";
 import {retainedBodies} from "./retained-learning-content.mjs";
 import {vrCellBodies} from "./vr-cell-content.mjs";
@@ -4072,3 +4073,7 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][342] = 
 for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][343] = journeyBodies[locale];
 
 for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][344] = icfBodies[locale];
+
+for (const locale of ['en', 'zh-hant', 'zh-hans']) {
+  for (const id of progressUpdateIds) articleBodies[locale][id] += progressUpdateHtml(locale, id);
+}
