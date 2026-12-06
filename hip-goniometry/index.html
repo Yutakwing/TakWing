@@ -31,9 +31,9 @@
       document.documentElement.dataset.theme = storedTheme || systemTheme;
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20260909-results">
-  <link rel="stylesheet" href="../assets/css/goniometry-keyboard.css">
-<style>[data-tracked-session],.tracked-only{display:none!important}</style></head>
+  <link rel="stylesheet" href="style.css?v=20261206-learning">
+  <link rel="stylesheet" href="../assets/css/goniometry-keyboard.css?v=20261206-learning">
+<style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style><link rel="stylesheet" href="../assets/css/mini-game-learning.css?v=20261206-learning"><style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style></head>
 <body>
   <main class="game-shell">
     <header class="game-header">
@@ -78,7 +78,7 @@
 
     <section class="instruction-panel" aria-live="polite">
       <h2 id="instruction">Stage 1: Place the axis</h2>
-      <p id="feedback">Drag the blue centre onto the lateral aspect of the humeral head.</p>
+      <p id="feedback">Drag the blue centre onto the greater trochanter.</p>
     </section>
 
     <section class="game-board-wrap">
@@ -106,12 +106,12 @@
         </g>
 
         <g id="movement-demo" class="demo-only" hidden>
-          <image id="demo-base" href="hip-flexion-neutral.jpg" x="60" y="70" width="780" height="520" preserveAspectRatio="xMidYMid meet" class="demo-background demo-base"/>
+          <g id="demo-base"><rect x="0" y="0" width="900" height="620" fill="var(--card,#f6f7f4)"/><path id="schematic-trunk" fill="none" stroke="#768781" stroke-width="25" stroke-linecap="round"/></g>
           <g id="demo-leg" transform="rotate(92 415 354)">
-            <image href="hip-flexion-articulated-leg-v2.png" x="375" y="124" width="475" height="269" preserveAspectRatio="xMinYMin meet" class="moving-human-leg"/>
+            <path d="M415 354 L434 175 L564 190" fill="none" stroke="#ae7657" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
           <g id="demo-extension-leg" hidden transform="rotate(9 431 329)">
-            <image href="hip-extension-articulated-leg-v2.png" x="420" y="278" width="377" height="103" preserveAspectRatio="xMinYMin meet" class="moving-human-leg"/>
+            <path d="M431 329 L611 335 L731 339" fill="none" stroke="#ae7657" stroke-width="25" stroke-linecap="round"/>
           </g>
         </g>
 
@@ -179,13 +179,13 @@
       </ol>
       <p id="clinical-note"><strong>Practice note:</strong> stabilise the pelvis and avoid lumbar or pelvic compensation. Flex the knee during hip-flexion measurement and keep the knee extended during hip-extension measurement.</p>
     </section>
-  </main>
+  <details class="learning-check" lang="en"><summary>Explain your decision</summary><form data-learning-check><fieldset><legend>The pelvis begins to tilt during hip flexion. How should the learner respond?</legend><label><input type="radio" name="transfer" value="0"><span>Include the extra movement as hip range</span></label><label><input type="radio" name="transfer" value="1"><span>Push farther to match the animation</span></label><label><input type="radio" name="transfer" value="2"><span>Recognise the compensation and maintain the defined test position</span></label></fieldset><button type="submit" hidden>Check explanation</button><p data-learning-feedback role="status" aria-live="polite"></p></form><p>Try applying this: explain your choice to a peer, then repeat the activity without the hint.</p><p class="learning-limit">This is formative practice. Game points and diagram tolerances do not establish clinical competence.</p><a href="https://at.uwa.edu/gon/hip.htm" target="_blank" rel="noopener noreferrer">Teaching reference</a><script type="application/json" data-learning-data>{"correct":2,"why":"Pelvic motion changes the reference for hip measurement. Stabilisation and a consistent protocol matter more than reproducing an illustrative target angle.","ui":["Explain your decision","Check explanation","Choose an answer first.","Review your reasoning: ","That is the best answer. ","Try applying this: explain your choice to a peer, then repeat the activity without the hint.","Teaching reference","This is formative practice. Game points and diagram tolerances do not establish clinical competence."],"translations":[["The pelvis begins to tilt during hip flexion. How should the learner respond?",["Include the extra movement as hip range","Push farther to match the animation","Recognise the compensation and maintain the defined test position"],2,"Pelvic motion changes the reference for hip measurement. Stabilisation and a consistent protocol matter more than reproducing an illustrative target angle."],["髖屈曲時骨盆開始傾斜，應怎樣做？",["把額外活動算作髖關節幅度","推得更遠以配合動畫","辨認代償並維持指定測試姿勢"],2,"骨盆移動會改變髖關節量度的參考。穩定及一致的程序，比重現示意目標角度更重要。"],["髋屈曲时骨盆开始倾斜，应怎样做？",["把额外活动算作髋关节幅度","推得更远以配合动画","辨认代偿并维持指定测试姿势"],2,"骨盆移动会改变髋关节测量的参考。稳定及一致的程序，比重现示意目标角度更重要。"]],"uiLocales":{"en":["Explain your decision","Check explanation","Choose an answer first.","Review your reasoning: ","That is the best answer. ","Try applying this: explain your choice to a peer, then repeat the activity without the hint.","Teaching reference","This is formative practice. Game points and diagram tolerances do not establish clinical competence."],"zh-hant":["解釋你的決定","檢視解釋","請先選擇答案。","重新想想理由：","這是較合適的答案。","試着應用：向同學解釋選擇，再不靠提示重做活動。","教學參考","本活動只供形成性練習。遊戲分數及圖像容差不能證明臨床能力。"],"zh-hans":["解释你的决定","查看解释","请先选择答案。","重新想想理由：","这是较合适的答案。","试着应用：向同学解释选择，再不靠提示重做活动。","教学参考","本活动只供形成性练习。游戏分数及图像容差不能证明临床能力。"]}}</script><noscript><p>Pelvic motion changes the reference for hip measurement. Stabilisation and a consistent protocol matter more than reproducing an illustrative target angle.</p></noscript></details></main>
 
   <script src="../game-analytics.js?v=20260730-analytics-v2" defer></script>
   
   
-  <script src="../assets/js/goniometry-keyboard.js" defer></script>
-  <script src="game.js?v=20260908-results" defer></script>
+  <script src="../assets/js/goniometry-keyboard.js?v=20261206-learning" defer></script>
+  <script src="game.js?v=20261206-learning" defer></script>
 <script src="../student/assets/skills-tutor-context.js?v=20260908" defer></script>
-</body>
+<script src="../assets/js/mini-game-learning.js?v=20261206" defer></script></body>
 </html>

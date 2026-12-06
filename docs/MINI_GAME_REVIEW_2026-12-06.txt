@@ -1,0 +1,61 @@
+Mini-game review and educational improvements — 6 December 2026
+
+Scope and process
+All 15 playable activities were reviewed with AG through the Gemini app. AG inspected source and supplied per-game findings and transfer-question ideas. Codex independently checked the findings, cross-checked teaching references, implemented changes and ran browser tests. AG's final source review identified replay and mode-switch edge cases; those were corrected and added to regression coverage. AG did not publish or modify files.
+
+Published improvements by activity
+1. Elbow goniometry: starting angle and extension endpoint now agree with drawing geometry (109 degrees to 0). Final checks revalidate the stationary arm. Retry points, bounded dragging, larger adjustment controls, unmarked practice, locked completion controls, a compensation question and dark-mode cover fix.
+2. Shoulder flexion/extension: final revalidation, retry points, bounded dragging, adjustment controls, unmarked practice, corrected Traditional/Simplified Chinese feedback and a trunk-compensation question. The task explicitly checks the common starting alignment; animations illustrate different movements.
+3. Shoulder rotation: the same mechanical/control improvements, a visible vertical reference instead of a bony-looking reference dot, and a question distinguishing reference direction from anatomical landmarks.
+4. Hip goniometry: the same mechanical/control improvements. The problematic moving photographic cutout was replaced with a labelled schematic movement illustration. Static placement images remain. Pelvic-compensation reasoning is added.
+5. Knee goniometry: the same mechanical/control improvements, corrected prone-position hub description and a question about documenting/comparing test positions.
+6. Ankle goniometry: the same mechanical/control improvements, angle readout derived consistently from the model (16 degrees plantarflexion to 20 dorsiflexion), and a question about knee/foot position and repeatability.
+7. Anterior auscultation: first-check matches replace the artificial 60-percent accuracy floor; hints are reported separately. Bone-region feedback, torso-boundary checks, inset lateral projections and accessible orientation/context are added. A side-to-side comparison question explains the purpose.
+8. Posterior auscultation: the same truthful scoring, torso-boundary checks, region/sequence feedback and back-view orientation. A question connects site selection with avoiding bone and recognises the task's limits.
+9. Chest percussion: the same scoring/region improvements and a distinct question about technique, resonance/dullness and context, beyond merely selecting sites.
+10. Chest expansion: accepted setup and previous measurements are revalidated, blank/non-finite values are rejected, first-check scoring replaces the 60-percent floor, hints no longer display a raw y coordinate, and the illustrative reference level is marked explicitly. A repeated-measurement question tests comparability. This is supplied-value recording/subtraction practice, not a calibrated tape-reading or diagnostic test.
+11. Breath sounds: a complete successful sample is required before checking. Failed/unsupported audio earns no listening credit; completed credit survives replay, and stale async resumes cannot lock the next round. A master volume control works during playback; waveform bars use the actual synthesised signal. Inconsistent decorative lung cycling was removed. Crackles use brief filtered-noise bursts rather than musical tones. A context question distinguishes sound labels from clinical interpretation. The examples remain synthetic teaching approximations, not patient recordings or a validated listening assessment.
+12. Typing: omitted letters count as errors, unfinished typed characters count when the timer ends, mobile/IME space submission works, target words are announced in the input label and the word-drill scoring method is explained. A reasoning prompt separates speed from accurate documentation. This English word drill excludes spaces from WPM and is not a standard passage-typing benchmark.
+13. AI literacy: five sets of implausible distractors were replaced with more credible misconceptions; option order is shuffled without changing answer keys. Demographic fields are optional, with no local result stored when no role is supplied. Sticky-progress positioning is corrected. A reference-versus-claim check adds a realistic verification task.
+14. Reasoning Runner: untimed question practice visits every question once without motor obstacles. Study responses are separate from arcade points; arcade records use a new storage key and are hidden in study mode. A visible mode switch allows returning to the menu. Floating obstacles require ducking, hazard labels have wider boxes, site-search typing is protected and inflated clinical-competence praise is removed.
+15. Clinical Readiness Lab: three distinct applied scenarios now cover handover verification, VR understanding beyond rapid identification and caregiver teach-back/return demonstration. The completion summary distinguishes first responses from review after feedback. The result is a learning-station review, not a clinical-readiness profile. Search typing and mobile page access are fixed. Direct station shortcuts remain for keyboard and motor accessibility.
+
+Across all activities
+Each activity has an explanation/transfer question, rationale, a prompt to explain the choice to a peer and repeat practice, and a formative-scope statement. New prompts are available in English, Traditional Chinese and Simplified Chinese where those activity interfaces are available; the cardiorespiratory core games remain English-language activities. Clinical teaching references are linked where relevant. No login is required, and no new account or answer-upload system was added.
+
+Verification
+- 66 route/viewport combinations: 390px and 1280px, all 15 activities and available language routes.
+- All six goniometry final-placement and retry checks; unmarked controls.
+- All three chest site-selection completions after wrong checks, with genuine zero first-check results rather than a 60-percent floor.
+- Chest calculation rechecks previous measurements.
+- All untimed reasoning questions, mode switching and editable site search.
+- All 15 AI-literacy answers without demographic fields.
+- All three revised clinical learning stations, including feedback-assisted review.
+- Mobile typing submission, omission errors and unfinished characters at timeout.
+- All five sound classes, full listening, replay credit, delayed-resume cleanup and unavailable audio.
+- Node checks for elbow/ankle geometry, runner collision behaviour, typing omissions and three-language prompt integrity.
+- Existing 25 regression tests, 168 article-route contracts, generated-site link/structure audit and whitespace checks.
+These are software and content-consistency checks, not a clinical effectiveness or competency-validation study.
+
+Clinical/educational reference checks
+University of West Alabama goniometry teaching protocols:
+https://at.uwa.edu/gon/elru.htm
+https://at.uwa.edu/gon/gh.htm
+https://at.uwa.edu/gon/hip.htm
+https://at.uwa.edu/gon/knee.htm
+https://at.uwa.edu/gon/talocrural.htm
+CDC range-of-motion measurement methods and conventions:
+https://stacks.cdc.gov/view/cdc/153156/cdc_153156_DS1.pdf
+Stanford Medicine 25 pulmonary examination teaching:
+https://stanfordmedicine25.stanford.edu/the25/pulmonary.html
+Merck Manual professional pulmonary examination:
+https://www.merckmanuals.com/professional/pulmonary-disorders/approach-to-the-pulmonary-patient/evaluation-of-the-patient-with-pulmonary-issues
+NICE NG59 assessment and alternative diagnoses:
+https://www.nice.org.uk/guidance/ng59/chapter/Recommendations
+NHS chest-pain information:
+https://www.nhs.uk/symptoms/chest-pain/
+WHO ethics and governance of AI for health:
+https://www.who.int/publications/i/item/9789240029200
+
+Limits and subsequent development
+Existing diagram tolerances are interface settings, not newly endorsed clinical or OSPE standards. Patient positions and local examination protocols must be specified when using these ideas in class. Illustrations cannot establish palpation accuracy or real handling skill. Recorded patient audio, additional poses and any proposed competency scores would require appropriate permissions and clinical/educational validation. No claim of improved learner or patient outcomes is made.

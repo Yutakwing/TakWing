@@ -31,9 +31,9 @@
       document.documentElement.dataset.theme = storedTheme || systemTheme;
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20260909-results">
-  <link rel="stylesheet" href="../assets/css/goniometry-keyboard.css">
-<style>[data-tracked-session],.tracked-only{display:none!important}</style></head>
+  <link rel="stylesheet" href="style.css?v=20261206-learning">
+  <link rel="stylesheet" href="../assets/css/goniometry-keyboard.css?v=20261206-learning">
+<style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style><link rel="stylesheet" href="../assets/css/mini-game-learning.css?v=20261206-learning"><style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style><style>[data-tracked-session],.tracked-only{display:none!important}</style></head>
 <body>
   <main class="game-shell">
     <header class="game-header">
@@ -90,7 +90,7 @@
         <image id="moving-forearm" class="demo-only moving-forearm" hidden
                href="human-elbow-pose-cutout.png" x="0" y="0" width="900" height="620"
                preserveAspectRatio="xMidYMid slice" clip-path="url(#forearm-clip)"/>
-        <text id="board-label" x="870" y="42" text-anchor="end" class="board-label">Starting position: approximately 99° elbow flexion</text>
+        <text id="board-label" x="870" y="42" text-anchor="end" class="board-label">Starting position: approximately 109° elbow flexion</text>
 
         <!-- Anatomical landmarks calibrated to the illustrated pose. -->
         <circle cx="266" cy="230" r="15" class="landmark acromion"/>
@@ -114,7 +114,7 @@
           <rect x="650" y="82" width="220" height="82" rx="8"/>
           <text id="demo-title" x="668" y="110" class="demo-title">Movement demonstration</text>
           <text id="angle-label" x="668" y="142" class="angle-label">Elbow flexion</text>
-          <text id="angle-value" x="848" y="142" class="angle-value" text-anchor="end">99°</text>
+          <text id="angle-value" x="848" y="142" class="angle-value" text-anchor="end">109°</text>
         </g>
 
         <!-- Goniometer -->
@@ -189,13 +189,13 @@
         <li id="how-moving">Drag the dark moving-arm handle towards the radial styloid.</li>
       </ol>
     </section>
-  </main>
+  <details class="learning-check" lang="en"><summary>Explain your decision</summary><form data-learning-check><fieldset><legend>The learner lifts the upper arm to obtain a larger elbow reading. What should happen?</legend><label><input type="radio" name="transfer" value="0"><span>Accept the larger number</span></label><label><input type="radio" name="transfer" value="1"><span>Restore and stabilise the test position before measuring</span></label><label><input type="radio" name="transfer" value="2"><span>Move the axis to the wrist</span></label></fieldset><button type="submit" hidden>Check explanation</button><p data-learning-feedback role="status" aria-live="polite"></p></form><p>Try applying this: explain your choice to a peer, then repeat the activity without the hint.</p><p class="learning-limit">This is formative practice. Game points and diagram tolerances do not establish clinical competence.</p><a href="https://at.uwa.edu/gon/elru.htm" target="_blank" rel="noopener noreferrer">Teaching reference</a><script type="application/json" data-learning-data>{"correct":1,"why":"Shoulder movement can change the setup. Keep the humerus stable, locate the elbow axis and align both arms with their reference segments.","ui":["Explain your decision","Check explanation","Choose an answer first.","Review your reasoning: ","That is the best answer. ","Try applying this: explain your choice to a peer, then repeat the activity without the hint.","Teaching reference","This is formative practice. Game points and diagram tolerances do not establish clinical competence."],"translations":[["The learner lifts the upper arm to obtain a larger elbow reading. What should happen?",["Accept the larger number","Restore and stabilise the test position before measuring","Move the axis to the wrist"],1,"Shoulder movement can change the setup. Keep the humerus stable, locate the elbow axis and align both arms with their reference segments."],["學習者抬起上臂以取得較大的肘關節讀數，應怎樣做？",["接受較大的數值","恢復並穩定測試姿勢後再量度","把中心軸移到手腕"],1,"肩部移動會改變測試設定。應穩定肱骨、找出肘關節中心軸，並把兩臂對準各自的參考部位。"],["学习者抬起上臂以取得较大的肘关节读数，应怎样做？",["接受较大的数值","恢复并稳定测试姿势后再测量","把中心轴移到手腕"],1,"肩部移动会改变测试设置。应稳定肱骨、找出肘关节中心轴，并把两臂对准各自的参考部位。"]],"uiLocales":{"en":["Explain your decision","Check explanation","Choose an answer first.","Review your reasoning: ","That is the best answer. ","Try applying this: explain your choice to a peer, then repeat the activity without the hint.","Teaching reference","This is formative practice. Game points and diagram tolerances do not establish clinical competence."],"zh-hant":["解釋你的決定","檢視解釋","請先選擇答案。","重新想想理由：","這是較合適的答案。","試着應用：向同學解釋選擇，再不靠提示重做活動。","教學參考","本活動只供形成性練習。遊戲分數及圖像容差不能證明臨床能力。"],"zh-hans":["解释你的决定","查看解释","请先选择答案。","重新想想理由：","这是较合适的答案。","试着应用：向同学解释选择，再不靠提示重做活动。","教学参考","本活动只供形成性练习。游戏分数及图像容差不能证明临床能力。"]}}</script><noscript><p>Shoulder movement can change the setup. Keep the humerus stable, locate the elbow axis and align both arms with their reference segments.</p></noscript></details></main>
 
   <script src="../game-analytics.js?v=20260730-analytics-v2" defer></script>
   
   
-  <script src="../assets/js/goniometry-keyboard.js" defer></script>
-  <script src="game.js?v=20260908-results" defer></script>
+  <script src="../assets/js/goniometry-keyboard.js?v=20261206-learning" defer></script>
+  <script src="game.js?v=20261206-learning" defer></script>
 <script src="../student/assets/skills-tutor-context.js?v=20260908" defer></script>
-</body>
+<script src="../assets/js/mini-game-learning.js?v=20261206" defer></script></body>
 </html>

@@ -52,6 +52,16 @@ const simplifiedChineseQuestions = [
   ["负责任使用", "什么情况下应避免使用人工智能？", ["任务超过一页时", "当使用方式违反政策、隐私、同意、安全或学习目的时", "进行小组工作时", "只在考试期间"], 1, "决定时应考虑规则、隐私、同意、安全，以及人工智能是否削弱学习目标。"],
 ];
 
+// Plausible misconceptions require a reasoned choice, rather than joke distractors.
+const revisedOptions=[
+ [0,['A database that returns only verified facts','A system that generates content from patterns learned during training','A search system that verifies every generated claim','A calculator that guarantees the same correct answer each time'],['只傳回已核實事實的資料庫','根據訓練中學到的模式產生內容的系統','核實每項生成說法的搜尋系統','每次保證得出同一正確答案的計算器'],['只返回已核实事实的数据库','根据训练中学到的模式产生内容的系统','核实每项生成说法的搜索系统','每次保证得出同一正确答案的计算器']],
+ [2,['An accurate quotation that challenges your opinion','A plausible output that is false or unsupported','A supported finding that two studies interpret differently','A response that is shorter than requested'],['準確但與你意見不同的引文','看似可信但虛假或缺乏支持的輸出','兩項研究有不同解讀的有支持發現','比要求更短的回應'],['准确但与你意见不同的引文','看似可信但虚假或缺乏支持的输出','两项研究有不同解读的有支持发现','比要求更短的回应']],
+ [8,['Whether colleagues use the same tool','Whether removing the name is sufficient','Institutional policy, consent and data-handling requirements','Whether the tool has a privacy setting, without checking institutional approval'],['同事是否使用相同工具','刪除姓名是否足夠','機構政策、同意及資料處理要求','只檢查工具有沒有私隱設定，不核對機構批准'],['同事是否使用相同工具','删除姓名是否足够','机构政策、同意及资料处理要求','只检查工具有没有隐私设置，不核对机构批准']],
+ [10,['Whether hidden assumptions or demographic bias affected the outputs','Whether both outputs use the same headings','Whether repeating the prompt makes them agree','Which response sounds more confident'],['隱藏假設或人口特徵偏見有否影響輸出','兩項輸出是否使用相同標題','重複提示詞能否令兩者一致','哪個回應語氣更肯定'],['隐藏假设或人口特征偏见是否影响输出','两项输出是否使用相同标题','重复提示词能否令两者一致','哪个回应语气更肯定']],
+ [13,['Only the tool provider, because it generated the recommendation','The person or professional making and approving the decision','Nobody, provided AI use was disclosed','Responsibility transfers to the tool when its answer is copied'],['只有工具供應者，因建議由工具生成','作出及批准決定的人或專業人員','只要披露人工智能使用便沒有人需要負責','複製答案後，責任便轉移給工具'],['只有工具提供者，因建议由工具生成','作出及批准决定的人或专业人员','只要披露人工智能使用便没有人需要负责','复制答案后，责任便转移给工具']]
+];
+for(const [index,en,hant,hans] of revisedOptions){englishQuestions[index][2]=en;traditionalChineseQuestions[index][2]=hant;simplifiedChineseQuestions[index][2]=hans;}
+
 const language = document.documentElement.lang;
 const questions = language === "zh-Hant" ? traditionalChineseQuestions : language === "zh-Hans" ? simplifiedChineseQuestions : englishQuestions;
 const ui = {
@@ -95,7 +105,7 @@ questions.forEach((q, index) => {
   }
   const fieldset = document.createElement("fieldset");
   fieldset.className = "question-card";
-  fieldset.innerHTML = `<legend><span class="question-number">${index + 1}.</span>${q[1]}</legend>${q[2].map((answer, answerIndex) => `<label class="answer-option"><input type="radio" name="q${index}" value="${answerIndex}"><span>${answer}</span></label>`).join("")}`;
+  fieldset.innerHTML = `<legend><span class="question-number">${index + 1}.</span>${q[1]}</legend>${q[2].map((answer, answerIndex) => ({answer, answerIndex})).map(item => ({...item, order:Math.random()})).sort((a,b)=>a.order-b.order).map(({answer, answerIndex}) => `<label class="answer-option"><input type="radio" name="q${index}" value="${answerIndex}"><span>${answer}</span></label>`).join("")}`;
   container.append(fieldset);
 });
 
@@ -157,11 +167,7 @@ form.addEventListener("click", (event) => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!roleField.value || !ageField.value) {
-    warning.textContent = ui.profileWarning;
-    document.querySelector(".quiz-profile").scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
+
   const unanswered = questions.map((_, i) => i).filter((i) => !form.querySelector(`input[name="q${i}"]:checked`));
   if (unanswered.length) {
     warning.textContent = ui.remaining(unanswered.length);
@@ -186,8 +192,9 @@ form.addEventListener("submit", (event) => {
   const percent = Math.round(score / questions.length * 100);
   window.PhysioSkillsProgress?.submitCompletion({game_id:'ai-literacy-check',score:percent,attempts:1});
   const level = score >= 13 ? ui.levels[3] : score >= 10 ? ui.levels[2] : score >= 7 ? ui.levels[1] : ui.levels[0];
-  const resultSaved = saveResult({ role: roleField.value, ageGroup: ageField.value, score, total: questions.length, completedAt: new Date().toISOString() });
-  const storageMessage = resultSaved
+  const resultSaved = Boolean(roleField.value) && saveResult({ role: roleField.value, ageGroup: ageField.value || "Not provided", score, total: questions.length, completedAt: new Date().toISOString() });
+  const optionalMessage=language==='en'?'Feedback is available without demographic details. Results are saved locally only when a role is selected.':language==='zh-Hant'?'毋須提供背景資料也可查看回饋。只有選擇身分後，才會在本機儲存結果。':'无须提供背景资料也可查看反馈。只有选择身份后，才会在本机保存结果。';
+  const storageMessage = !roleField.value ? optionalMessage : resultSaved
     ? ui.localSaved(roleField.value)
     : ui.notSaved;
   result.innerHTML = `<div class="result-summary"><div class="score-ring" style="--score:${percent * 3.6}deg"><span>${score}/${questions.length}</span></div><div><p class="eyebrow">${ui.result}</p><h2>${level}</h2><p>${ui.score(percent, storageMessage)}</p></div></div><div class="domain-results">${Object.entries(domains).map(([name, value]) => `<div class="domain-result"><strong>${name}</strong><span>${ui.domainCorrect(value.score, value.total)}</span></div>`).join("")}</div><h3>${ui.reviewAnswers}</h3><div class="review-list">${review.join("")}</div>`;

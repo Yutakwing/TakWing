@@ -29,14 +29,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css?v=20261202-content-cleanup" />
-    <link rel="stylesheet" href="../academic.css?v=20261202-content-cleanup" />
-    <link rel="stylesheet" href="../assets/css/skills-lab.css?v=20260918" />
-    <link rel="stylesheet" href="../assets/css/scholarship.css?v=20260905" />
+    <link rel="stylesheet" href="../styles.css?v=20261206-learning" />
+    <link rel="stylesheet" href="../academic.css?v=20261206-learning" />
+    <link rel="stylesheet" href="../assets/css/skills-lab.css?v=20261206-learning" />
+    <link rel="stylesheet" href="../assets/css/scholarship.css?v=20261206-learning" />
 
-    <link rel="stylesheet" href="../ai-literacy-check.css?v=20260908-results" />
-    <link rel="stylesheet" href="../assets/css/professional.css?v=20261107-paths" />
-  </head>
+    <link rel="stylesheet" href="../ai-literacy-check.css?v=20261206-learning" />
+    <link rel="stylesheet" href="../assets/css/professional.css?v=20261206-learning" />
+  <link rel="stylesheet" href="../assets/css/mini-game-learning.css?v=20261206-learning"></head>
   <body data-search-index="./search-index.json" data-site-prefix="/TakWing/zh-hans/">
     <a class="skip-link" href="#main-content">跳至主要内容</a>
     <div class="navigation-progress" aria-hidden="true"></div>
@@ -89,13 +89,13 @@
     <section class="quiz-hero"><p class="eyebrow">互动学习工具</p><h1>你的人工智能素养如何？</h1><p>这项简短的知识检查适合健康专业学生、教师及其他学习者，帮助你检视自己能否以批判、安全和负责任的方式使用人工智能。</p><div class="quiz-meta"><span>15 题</span><span>约 6 分钟</span><span>即时反馈</span><span>个人结果只储存在此设备</span></div></section>
     <aside class="quiz-intro"><strong>这是一项学习活动，并非经过验证的评估工具。</strong> 内容参考常见的人工智能素养主题并加以简化。你的身份、年龄组别、答案及分数只会储存在此浏览器，以便显示本地的分组平均结果；网站只会集中统计匿名页面浏览、开始及完成次数。</aside>
     <form id="literacy-quiz" novalidate>
-      <section class="quiz-profile" aria-labelledby="profile-title"><p class="eyebrow">开始之前</p><h2 id="profile-title">关于你</h2><div class="profile-grid"><label><span>以下哪一项最能描述你的身份？</span><select id="participant-role" required><option value="">请选择</option><option value="Student">学生</option><option value="Lecturer">教师</option><option value="Other">其他</option></select></label><label><span>年龄组别</span><select id="participant-age" required><option value="">请选择</option><option value="Under 18">18 岁以下</option><option value="18–24">18–24 岁</option><option value="25–34">25–34 岁</option><option value="35–44">35–44 岁</option><option value="45–54">45–54 岁</option><option value="55–64">55–64 岁</option><option value="65+">65 岁或以上</option><option value="Prefer not to say">不愿透露</option></select></label></div><p class="privacy-note profile-privacy">若你不想提供年龄组别，请选择“不愿透露”。这些资料只会保留在此设备。</p></section>
+      <section class="quiz-profile" aria-labelledby="profile-title"><p class="eyebrow">开始之前</p><h2 id="profile-title">关于你 （选填）</h2><div class="profile-grid"><label><span>以下哪一项最能描述你的身份？</span><select id="participant-role"><option value="">请选择</option><option value="Student">学生</option><option value="Lecturer">教师</option><option value="Other">其他</option></select></label><label><span>年龄组别</span><select id="participant-age"><option value="">请选择</option><option value="Under 18">18 岁以下</option><option value="18–24">18–24 岁</option><option value="25–34">25–34 岁</option><option value="35–44">35–44 岁</option><option value="45–54">45–54 岁</option><option value="55–64">55–64 岁</option><option value="65+">65 岁或以上</option><option value="Prefer not to say">不愿透露</option></select></label></div><p class="privacy-note profile-privacy">若你不想提供年龄组别，请选择“不愿透露”。这些资料只会保留在此设备。</p></section>
       <div class="quiz-progress-wrap"><div class="quiz-progress-label"><strong>作答进度</strong><span id="quiz-progress-text"></span></div><div class="quiz-progress" id="quiz-progress" role="progressbar" aria-label="作答进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="quiz-progress-bar"></span></div></div><div id="quiz-questions"></div><p id="quiz-warning" class="quiz-warning" role="alert"></p><div class="quiz-actions"><button class="quiz-button" type="submit">查看结果</button><button class="quiz-button secondary" id="quiz-reset" type="button">重新开始</button></div>
     </form>
     <section id="quiz-result" class="quiz-result" aria-live="polite" hidden></section>
     <section class="aggregate-results" aria-labelledby="aggregate-title"><p class="eyebrow">储存在此设备的结果</p><h2 id="aggregate-title">分组结果</h2><p id="aggregate-summary">完成检查后，此处会开始显示本地结果摘要。</p><div id="aggregate-groups" class="aggregate-grid"></div><div class="quiz-actions"><button class="quiz-button danger" id="quiz-clear-results" type="button">清除本地结果</button></div><p class="privacy-note">这些摘要只包括在此浏览器完成的作答，不会在不同设备之间共享，也不适合作研究或正式比较。</p></section>
     <p class="quiz-disclaimer">本工具旨在促进健康专业教育中的反思与讨论。它不会衡量临床能力，也不应在未经验证及适当伦理审查的情况下用于评分、甄选、员工评核或研究。</p>
-  </div></main>
+  </div><details class="learning-check" lang="zh-Hans"><summary>解释你的决定</summary><form data-learning-check><fieldset><legend>人工智能提供了真实 DOI，但论文不支持其说法，应怎样做？</legend><label><input type="radio" name="transfer" value="0"><span>因 DOI 存在而相信说法</span></label><label><input type="radio" name="transfer" value="1"><span>请同一工具以更肯定的语气回答</span></label><label><input type="radio" name="transfer" value="2"><span>阅读相关证据，修正或拒绝该说法</span></label></fieldset><button type="submit" hidden>查看解释</button><p data-learning-feedback role="status" aria-live="polite"></p></form><p>试着应用：向同学解释选择，再不靠提示重做活动。</p><p class="learning-limit">本活动只供形成性练习。游戏分数及图像容差不能证明临床能力。</p><script type="application/json" data-learning-data>{"correct":2,"why":"确认文献存在只是第一步。还要核对来源在其情境中，是否真的支持那项具体说法。","ui":["解释你的决定","查看解释","请先选择答案。","重新想想理由：","这是较合适的答案。","试着应用：向同学解释选择，再不靠提示重做活动。","教学参考","本活动只供形成性练习。游戏分数及图像容差不能证明临床能力。"],"translations":[["An AI gives a real DOI, but the paper does not support its claim. What should you do?",["Trust the claim because the DOI exists","Ask the same AI to sound more certain","Read the relevant evidence and correct or reject the claim"],2,"Checking that a reference exists is only the first step. Check whether the source actually supports the specific claim, in its context."],["人工智能提供了真實 DOI，但論文不支持其說法，應怎樣做？",["因 DOI 存在而相信說法","請同一工具以更肯定的語氣回答","閱讀相關證據，修正或拒絕該說法"],2,"確認文獻存在只是第一步。還要核對來源在其情境中，是否真的支持那項具體說法。"],["人工智能提供了真实 DOI，但论文不支持其说法，应怎样做？",["因 DOI 存在而相信说法","请同一工具以更肯定的语气回答","阅读相关证据，修正或拒绝该说法"],2,"确认文献存在只是第一步。还要核对来源在其情境中，是否真的支持那项具体说法。"]],"uiLocales":{"en":["Explain your decision","Check explanation","Choose an answer first.","Review your reasoning: ","That is the best answer. ","Try applying this: explain your choice to a peer, then repeat the activity without the hint.","Teaching reference","This is formative practice. Game points and diagram tolerances do not establish clinical competence."],"zh-hant":["解釋你的決定","檢視解釋","請先選擇答案。","重新想想理由：","這是較合適的答案。","試着應用：向同學解釋選擇，再不靠提示重做活動。","教學參考","本活動只供形成性練習。遊戲分數及圖像容差不能證明臨床能力。"],"zh-hans":["解释你的决定","查看解释","请先选择答案。","重新想想理由：","这是较合适的答案。","试着应用：向同学解释选择，再不靠提示重做活动。","教学参考","本活动只供形成性练习。游戏分数及图像容差不能证明临床能力。"]}}</script><noscript><p>确认文献存在只是第一步。还要核对来源在其情境中，是否真的支持那项具体说法。</p></noscript></details></main>
       <footer class="site-footer">
         <nav aria-label="页尾链接"><a href="../zh-hans/collaborate.html">与我合作</a><a href="../zh-hans/skills-lab.html">学生技能实验室</a><a href="../zh-hans/privacy.html">隐私</a></nav>
         <nav class="footer-explore" aria-label="探索网站"><a href="../zh-hans/about.html">关于</a><a href="../zh-hans/publications.html">学术出版</a><a href="../zh-hans/media.html">媒体</a><a href="../zh-hans/resources.html" aria-current="page">资源</a><a href="../zh-hans/contact.html">联系</a></nav>
@@ -115,6 +115,6 @@
     
     
     <script src="../game-analytics.js?v=20260730-analytics-v2"></script>
-    <script src="../ai-literacy-check.js?v=20260908-results"></script>
-  </body>
+    <script src="../ai-literacy-check.js?v=20261206-learning"></script>
+  <script src="../assets/js/mini-game-learning.js?v=20261206" defer></script></body>
 </html>

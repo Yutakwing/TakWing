@@ -24,4 +24,4 @@ export const skillsLabGroups = [
     ["Typing Speed Test", "typing-test/index.html"],
   ]},
 ];
-export const skillsLabDescription = "Explore existing physiotherapy, clinical reasoning, AI and digital skills activities, or log in to track your student practice.";
+export const skillsLabDescription = "Explore public physiotherapy, clinical reasoning, AI and digital skills practice activities. No account is needed.";

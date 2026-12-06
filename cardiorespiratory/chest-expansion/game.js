@@ -19,7 +19,9 @@ function measurements() {
   const tapeHalfLength = 105;
 
   C.initialiseTheme();
-  C.qs("[data-torso]").innerHTML = C.anteriorTorso();
+  C.qs("[data-torso]").innerHTML = C.anteriorTorso() + '<g aria-hidden="true"><line x1="235" y1="350" x2="485" y2="350" stroke="#718b80" stroke-width="3" stroke-dasharray="8 6"/><text x="490" y="345" fill="currentColor" font-size="13">Illustrative level</text></g>';
+  const scopeNote=document.createElement('p');scopeNote.className='preparation-note';
+  scopeNote.textContent='Use the marked reference level for this diagram. Clinical measurements require a defined anatomical level and a consistent local protocol. The supplied values practise recording and subtraction, not reading a calibrated tape scale.';svg.before(scopeNote);
   if (C.DEBUG_LANDMARKS) document.body.classList.add("debug-landmarks");
 
   const state = {
@@ -33,10 +35,10 @@ function measurements() {
     ...measurements(),
   };
   const tasks = [
-    "Position the tape at the taught measurement level.",
+    "Position the tape at the marked diagram reference level.",
     "Centre the rigid tape symmetrically across the chest.",
-    "Record the end-expiration measurement.",
-    "Record the maximal-inspiration measurement.",
+    "Record the supplied simulated end-expiration value.",
+    "Record the supplied simulated maximal-inspiration value.",
     "Calculate chest expansion (inspiration - expiration).",
   ];
 
@@ -99,21 +101,25 @@ function measurements() {
     moveTape(state.tape.x + dx, state.tape.y + dy);
   }));
 
-  function correct() {
-    if (state.stage === 0) {
-      return Math.abs(state.tape.y - CHEST_EXPANSION_CONFIG.measurementY) <= CHEST_EXPANSION_CONFIG.yTolerance;
-    }
-    if (state.stage === 1) {
-      return Math.abs(state.tape.x - 360) <= CHEST_EXPANSION_CONFIG.centreTolerance;
-    }
-    if (state.stage === 2) {
-      return Math.abs(Number(C.qs("[data-exp]").value) - state.expirationCm) <= 0.1;
-    }
-    if (state.stage === 3) {
-      return Math.abs(Number(C.qs("[data-insp]").value) - state.inspirationCm) <= 0.1;
-    }
-    return Math.abs(Number(C.qs("[data-calc]").value) - (state.inspirationCm - state.expirationCm)) <= 0.11;
+  function numberAt(selector) {
+    const value=C.qs(selector).value.trim();
+    return value !== "" && Number.isFinite(Number(value)) ? Number(value) : NaN;
   }
+  function placementValid() {
+    return Math.abs(state.tape.y-CHEST_EXPANSION_CONFIG.measurementY)<=CHEST_EXPANSION_CONFIG.yTolerance
+      && Math.abs(state.tape.x-360)<=CHEST_EXPANSION_CONFIG.centreTolerance;
+  }
+  function correct() {
+    if(state.stage===0)return Math.abs(state.tape.y-CHEST_EXPANSION_CONFIG.measurementY)<=CHEST_EXPANSION_CONFIG.yTolerance;
+    if(!placementValid())return false;
+    if(state.stage===1)return true;
+    if(Math.abs(numberAt("[data-exp]")-state.expirationCm)>0.1 || !Number.isFinite(numberAt("[data-exp]")))return false;
+    if(state.stage===2)return true;
+    if(Math.abs(numberAt("[data-insp]")-state.inspirationCm)>0.1 || !Number.isFinite(numberAt("[data-insp]")))return false;
+    if(state.stage===3)return true;
+    return Math.abs(numberAt("[data-calc]")-(state.inspirationCm-state.expirationCm))<=0.11;
+  }
+  let stageChecks=0,firstCheckMatches=0,hintCount=0;
 
   C.qs("[data-check]").addEventListener("click", () => {
     if (state.stage >= tasks.length) return;
@@ -125,9 +131,12 @@ function measurements() {
       : Math.abs(Number(C.qs("[data-calc]").value) - (state.inspirationCm - state.expirationCm));
     C.startClock(state, tasks.length);
     state.attempts += 1;
+    stageChecks += 1;
     if (correct()) {
+      if(stageChecks===1)firstCheckMatches+=1;
+      stageChecks=0;
       state.stage += 1;
-      state.score = Math.max(60, 100 - (state.attempts - state.stage) * 6);
+      state.score = Math.round(100*firstCheckMatches/tasks.length);
       C.playCorrectChime();
       C.setText(
         "[data-feedback]",
@@ -143,7 +152,7 @@ function measurements() {
         C.setText("[data-stars]", C.stars(state.score));
         C.setText(
           "[data-completion-message]",
-          `Score: ${state.score} - Attempts: ${state.attempts} - Expansion: ${(state.inspirationCm - state.expirationCm).toFixed(1)} cm`,
+          `First-check matches: ${firstCheckMatches}/${tasks.length} (${state.score}%) - Checks: ${state.attempts} - Hints: ${hintCount} - Expansion: ${(state.inspirationCm - state.expirationCm).toFixed(1)} cm`,
         );
         C.submit(CHEST_EXPANSION_CONFIG, state, state.score);
       }
@@ -153,7 +162,7 @@ function measurements() {
         "[data-feedback]",
         state.stage < 2
           ? "Not quite. Move the whole tape and check its level and symmetry."
-          : "Check the displayed simulated reading and your subtraction.",
+          : !placementValid() ? "Restore the tape level and centring before recording measurements." : "Check both recorded measurements and subtract expiration from inspiration. Blank values are not measurements.",
       );
     }
     const result = state.stage > tutorStage ? "correct" : "incorrect";
@@ -169,8 +178,10 @@ function measurements() {
   });
 
   C.qs("[data-hint]").addEventListener("click", () => {
+    if(state.stage>=tasks.length)return;
+    hintCount+=1;
     const hint = state.stage === 0
-      ? `Move the whole rigid tape to the taught level at y=${CHEST_EXPANSION_CONFIG.measurementY}.`
+      ? `Move the tape to the illustrated lower-chest reference level; keep it horizontal. The diagram position is not a clinical measurement.`
       : state.stage === 1
         ? "Keep the tape centred across the chest; its two ends move together."
         : state.stage === 4
@@ -181,6 +192,7 @@ function measurements() {
 
   function reset() {
     C.stopClock(state);
+    stageChecks=0;firstCheckMatches=0;hintCount=0;
     Object.assign(state, {
       stage: 0,
       score: 0,
@@ -191,7 +203,7 @@ function measurements() {
       dragging: false,
       ...measurements(),
     });
-    C.qsa("input").forEach(input => { input.value = ""; });
+    C.qsa("[data-exp], [data-insp], [data-calc]").forEach(input => { input.value = ""; });
     C.qs("[data-completion]").hidden = true;
     C.setText("[data-feedback]", "Begin by positioning the rigid tape.");
     window.PhysioSkillsProgress?.resetCompletion();

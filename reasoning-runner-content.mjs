@@ -24,8 +24,8 @@ export const reasoningRunnerContent = {
     checkpoint: "Clinical checkpoint",
     simulationComplete: "Simulation complete",
     finalScore: "Final score",
-    newRecord: "New clinical-reasoning record",
-    interrupted: "Clinical reasoning interrupted",
+    newRecord: "New arcade record",
+    interrupted: "Arcade run finished",
     correctPrefix: "Correct.",
     incorrectPrefix: "Not quite.",
     paused: "Paused",
@@ -34,9 +34,9 @@ export const reasoningRunnerContent = {
     statusQuestion: "Clinical checkpoint. Choose the safest answer.",
     statusEnded: "The simulation has ended.",
     finalMessages: {
-      high: "Excellent work. You combined evidence checking with safe clinical judgement.",
-      medium: "Strong attempt. You recognised several hazards, but an unsafe claim still found a gap.",
-      low: "The AI sounded confident, but confidence is not evidence. Review the clues and try again.",
+      high: "High arcade score. Review your question answers separately; running points do not measure clinical reasoning.",
+      medium: "Arcade run complete. Use the question feedback to review your reasoning.",
+      low: "Review the question explanations, or try the untimed question practice.",
     },
     legend: [
       ["E", "Evidence token", "Collect for bonus points."],
@@ -110,8 +110,8 @@ export const reasoningRunnerContent = {
     checkpoint: "臨床檢查點",
     simulationComplete: "模擬完成",
     finalScore: "最終分數",
-    newRecord: "新的臨床推理紀錄",
-    interrupted: "臨床推理中斷",
+    newRecord: "新的跑酷紀錄",
+    interrupted: "跑酷已結束",
     correctPrefix: "答對了。",
     incorrectPrefix: "未完全正確。",
     paused: "已暫停",
@@ -163,7 +163,7 @@ export const reasoningRunnerContent = {
     simulationComplete: "模拟完成",
     finalScore: "最终分数",
     newRecord: "新的临床推理记录",
-    interrupted: "临床推理中断",
+    interrupted: "跑酷已结束",
     correctPrefix: "答对了。",
     incorrectPrefix: "未完全正确。",
     paused: "已暂停",
@@ -194,3 +194,23 @@ export const reasoningRunnerContent = {
     hazards: ["没有来源", "百分百肯定", "忽略红旗", "一体适用", "虚构研究", "跳过评估"],
   },
 };
+
+const studyUi={
+ en:{studyStart:'Practise all questions — no timer or obstacles',studyComplete:'Question practice complete',studySummary:'These answers support reflection and do not establish clinical competence.',answerSummary:'Question answers correct'},
+ 'zh-hant':{studyStart:'練習所有題目：沒有計時或障礙',studyComplete:'題目練習完成',studySummary:'這些作答只供反思，不能證明臨床能力。',answerSummary:'答對題數'},
+ 'zh-hans':{studyStart:'练习所有题目：没有计时或障碍',studyComplete:'题目练习完成',studySummary:'这些作答只供反思，不能证明临床能力。',answerSummary:'答对题数'}
+};
+for(const [locale,ui] of Object.entries(studyUi)){
+ Object.assign(reasoningRunnerContent[locale],ui);
+ if(locale!=='en'){
+  reasoningRunnerContent[locale].newRecord=locale==='zh-hant'?'新的跑酷紀錄':'新的跑酷纪录';
+  reasoningRunnerContent[locale].interrupted=locale==='zh-hant'?'跑酷已結束':'跑酷已结束';
+  for(const key of ['high','medium','low'])reasoningRunnerContent[locale].finalMessages[key]=locale==='zh-hant'?'跑酷分數反映遊戲表現。請另外檢視題目回饋；它不能量度臨床推理能力。':'跑酷分数反映游戏表现。请另外查看题目反馈；它不能测量临床推理能力。';
+ }
+}
+
+for(const [locale,c] of Object.entries(reasoningRunnerContent)){
+ c.modeMenu=locale==='en'?'Choose game mode':locale==='zh-hant'?'選擇遊戲模式':'选择游戏模式';
+ c.score=locale==='en'?'Arcade points':locale==='zh-hant'?'跑酷分數':'跑酷分数';
+ c.best=locale==='en'?'Arcade best':locale==='zh-hant'?'最高跑酷分數':'最高跑酷分数';
+}

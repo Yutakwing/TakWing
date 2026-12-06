@@ -456,3 +456,13 @@
     transition: none !important;
   }
 }
+
+/* Keep the learning activity inside its card so mobile navigation stays usable. */
+@media(max-width:760px){
+ .runner-game .game-card:has(.overlay:not(.hidden)){min-height:36rem}
+ .runner-game .overlay{position:absolute;z-index:2;padding:1rem;align-items:center}
+ .runner-game .overlay-card{max-height:none}
+}
+.runner-game .game-card:has(.overlay:not(.hidden)){min-height:36rem}
+.runner-game .overlay{overflow-anchor:none;scroll-behavior:auto}
+.runner-game .answer-button:hover{transform:none}

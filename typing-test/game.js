@@ -24,24 +24,24 @@
       back: "← Back to resources", themeDark: "Dark mode", themeLight: "Light mode", tracked: "Tracked student mode",
       startKicker: "One focused minute", startTitle: "You will have 60 seconds.", startCopy: "Type the highlighted word and press Space to continue. The timer begins when you start the test.", start: "Start test",
       testHeading: "Active typing test", time: "Time", wpm: "WPM", accuracy: "Accuracy", typingLabel: "Type the highlighted word", inputHelp: "Press Space to submit each word.", wordArea: "Typing words",
-      resultsKicker: "Assessment complete", resultsTitle: "Typing Test Complete", correctWords: "Correct words", incorrectWords: "Incorrect words", correctKeys: "Correct keystrokes", incorrectKeys: "Incorrect keystrokes", totalKeys: "Total keystrokes", performance: "Performance score",
-      retry: "Try again", returnDashboard: "Return to Skills Lab", returnPortfolio: "Return to portfolio", methodTitle: "How results are calculated", methodCopy: "WPM uses correctly typed characters ÷ 5 ÷ elapsed minutes. Accuracy uses correct keystrokes ÷ total keystrokes.", seconds: "seconds remaining"
+      resultsKicker: "Assessment complete", resultsTitle: "Typing Test Complete", correctWords: "Correct words", incorrectWords: "Incorrect words", correctKeys: "Correct characters", incorrectKeys: "Character errors (including omissions)", totalKeys: "Characters checked", performance: "Performance score",
+      retry: "Try again", returnDashboard: "Return to Skills Lab", returnPortfolio: "Return to portfolio", methodTitle: "How results are calculated", methodCopy: "WPM uses correctly typed characters ÷ 5 ÷ elapsed minutes. Spaces are excluded from this word-drill WPM, so it is not a standard passage-typing benchmark. Accuracy uses matching characters ÷ checked character positions in submitted words; omitted letters in a submitted word count as errors. Characters in the unfinished word count when time expires. Corrected keystrokes are not separately logged.", seconds: "seconds remaining"
     },
     "zh-hant": {
       htmlLang: "zh-Hant", title: "打字速度測試", intro: "你能打得多快、多準確？", eyebrow: "人工智能與數碼素養",
       back: "← 返回資源", themeDark: "深色模式", themeLight: "淺色模式", tracked: "學生進度記錄模式",
       startKicker: "專注一分鐘", startTitle: "你有 60 秒。", startCopy: "輸入反白顯示的英文單字，然後按空格鍵繼續。測試開始後才會計時。", start: "開始測試",
       testHeading: "進行中的打字測試", time: "時間", wpm: "每分鐘字數", accuracy: "準確率", typingLabel: "輸入反白顯示的英文單字", inputHelp: "按空格鍵提交每個單字。", wordArea: "英文打字單字",
-      resultsKicker: "評估完成", resultsTitle: "打字測試完成", correctWords: "正確單字", incorrectWords: "錯誤單字", correctKeys: "正確按鍵", incorrectKeys: "錯誤按鍵", totalKeys: "總按鍵數", performance: "表現分數",
-      retry: "再試一次", returnDashboard: "返回技能實驗室", returnPortfolio: "返回作品集", methodTitle: "結果計算方法", methodCopy: "每分鐘字數以正確字元數 ÷ 5 ÷ 經過分鐘計算；準確率以正確按鍵數 ÷ 總按鍵數計算。", seconds: "秒剩餘"
+      resultsKicker: "評估完成", resultsTitle: "打字測試完成", correctWords: "正確單字", incorrectWords: "錯誤單字", correctKeys: "正確字元", incorrectKeys: "錯誤字元（包括漏字）", totalKeys: "已核對字元數", performance: "表現分數",
+      retry: "再試一次", returnDashboard: "返回技能實驗室", returnPortfolio: "返回作品集", methodTitle: "結果計算方法", methodCopy: "每分鐘字數以正確字元數 ÷ 5 ÷ 經過分鐘計算，不計空格，不能直接跟一般段落打字測試比較；準確率按已提交單字的相符字元 ÷ 已核對字元位置計算；漏字也算錯誤，不會另外記錄已修正的按鍵。", seconds: "秒剩餘"
     },
     "zh-hans": {
       htmlLang: "zh-Hans", title: "打字速度测试", intro: "你能打得多快、多准确？", eyebrow: "人工智能与数字素养",
       back: "← 返回资源", themeDark: "深色模式", themeLight: "浅色模式", tracked: "学生进度记录模式",
       startKicker: "专注一分钟", startTitle: "你有 60 秒。", startCopy: "输入高亮显示的英文单词，然后按空格键继续。测试开始后才会计时。", start: "开始测试",
       testHeading: "进行中的打字测试", time: "时间", wpm: "每分钟字数", accuracy: "准确率", typingLabel: "输入高亮显示的英文单词", inputHelp: "按空格键提交每个单词。", wordArea: "英文打字单词",
-      resultsKicker: "评估完成", resultsTitle: "打字测试完成", correctWords: "正确单词", incorrectWords: "错误单词", correctKeys: "正确按键", incorrectKeys: "错误按键", totalKeys: "总按键数", performance: "表现分数",
-      retry: "再试一次", returnDashboard: "返回技能实验室", returnPortfolio: "返回作品集", methodTitle: "结果计算方法", methodCopy: "每分钟字数以正确字符数 ÷ 5 ÷ 经过分钟计算；准确率以正确按键数 ÷ 总按键数计算。", seconds: "秒剩余"
+      resultsKicker: "评估完成", resultsTitle: "打字测试完成", correctWords: "正确单词", incorrectWords: "错误单词", correctKeys: "正确字符", incorrectKeys: "错误字符（包括漏字）", totalKeys: "已核对字符数", performance: "表现分数",
+      retry: "再试一次", returnDashboard: "返回技能实验室", returnPortfolio: "返回作品集", methodTitle: "结果计算方法", methodCopy: "每分钟字数以正确字符数 ÷ 5 ÷ 经过分钟计算，不计空格，不能直接跟一般段落打字测试比较；准确率按已提交单词的匹配字符 ÷ 已核对字符位置计算；漏字也算错误，不会另外记录已修正的按键。", seconds: "秒剩余"
     }
   };
 
@@ -91,9 +91,12 @@
 
   function metrics() {
     const minutes = elapsedMs() / 60_000;
-    const total = correctKeystrokes + incorrectKeystrokes;
-    const wpm = minutes > 0 ? (correctKeystrokes / 5) / minutes : 0;
-    const accuracy = total > 0 ? (correctKeystrokes / total) * 100 : 100;
+    const typed=elements.input.value.trim();
+    const partial=compareWord(typed,(sequence[currentIndex]||'').slice(0,typed.length));
+    const matching=correctKeystrokes+partial.matching;
+    const total=matching+incorrectKeystrokes+partial.incorrect;
+    const wpm=minutes>0?(matching/5)/minutes:0;
+    const accuracy=total>0?(matching/total)*100:100;
     return { wpm, accuracy, total, performanceScore: wpm * (accuracy / 100) };
   }
 
@@ -161,6 +164,7 @@
     sequence.slice(viewStart, viewStart + WORDS_PER_VIEW).forEach((word, offset) => fragment.append(renderWord(word, viewStart + offset), " "));
     elements.wordArea.replaceChildren(fragment);
     const current = elements.wordArea.querySelector(".is-current");
+    if(current)elements.input.setAttribute("aria-label",copy.typingLabel+": "+sequence[currentIndex]);
     current?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
@@ -189,7 +193,7 @@
   function compareWord(typed, target) {
     let matching = 0;
     [...typed].forEach((character, index) => { if (character === target[index]) matching += 1; });
-    return { correct: typed === target, matching, incorrect: typed.length - matching };
+    return { correct: typed === target, matching, incorrect: Math.max([...typed].length, [...target].length) - matching };
   }
 
   function submitWord() {
@@ -234,6 +238,13 @@
 
   function finishTest() {
     if (finished || startedAt == null || elapsedMs() < TEST_DURATION_MS) return;
+    const typed=elements.input.value.trim();
+    if(typed){
+      const partial=compareWord(typed,(sequence[currentIndex]||'').slice(0,typed.length));
+      correctKeystrokes+=partial.matching;incorrectKeystrokes+=partial.incorrect;
+      if(typed===sequence[currentIndex])correctWords+=1;
+      elements.input.value='';
+    }
     finished = true;
     window.clearInterval(timerId);
     timerId = null;
@@ -298,9 +309,16 @@
 
   elements.startButton.addEventListener("click", () => prepareAttempt({ beginImmediately: true }));
   elements.retry.addEventListener("click", () => prepareAttempt({ beginImmediately: false }));
-  elements.input.addEventListener("input", () => { startTimer(); renderWords(); });
+  const handleTextInput = event => {
+    if(event.isComposing)return;
+    startTimer();
+    if(/\s$/.test(elements.input.value)){submitWord();return;}
+    renderWords();
+  };
+  elements.input.addEventListener("input",handleTextInput);
+  elements.input.addEventListener("compositionend",()=>handleTextInput({isComposing:false}));
   elements.input.addEventListener("keydown", event => {
-    if (event.key !== " ") return;
+    if (event.isComposing || event.key !== " ") return;
     event.preventDefault();
     submitWord();
   });

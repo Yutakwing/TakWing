@@ -25,6 +25,7 @@
           if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
           event.preventDefault();
           const state = getState();
+          if(document.getElementById("check-button")?.disabled)return;
           if (mode === "axis" ? state.stage !== 1 : state.stage < (mode === "stationary" ? 2 : 3)) return;
           startTimer();
           const step = event.shiftKey ? 5 : 1;
@@ -40,10 +41,46 @@
         });
         return {mode, handle};
       });
+      const controlCopy={
+        en:['Fine adjustments','Practise without labelled landmarks','The task checks starting alignment. Movement demos are illustrations, not measurements of a patient or universal normal ranges.','Practice points: up to 120 for placement, minus 5 for each extra check after the first three. Hints are available; this is not an examination.'],
+        'zh-hant':['微調控制','不顯示解剖標記的練習','本活動檢查起始對位。動作示範只屬示意，並非病人量度或所有人的正常幅度。','練習分數：對位最高 120 分，超過三次後每次檢查扣 5 分。可使用提示；這並非考試。'],
+        'zh-hans':['微调控制','不显示解剖标记的练习','本活动检查起始对位。动作演示只属示意，并非患者测量或所有人的正常幅度。','练习分数：对位最高 120 分，超过三次后每次检查扣 5 分。可使用提示；这并非考试。']
+      }[locale]||[];
+      const pad=document.createElement('fieldset');pad.className='goniometry-adjust';
+      const legend=document.createElement('legend');legend.textContent=controlCopy[0]||'Fine adjustments';pad.append(legend);
+      const modes=document.createElement('div');modes.className='adjust-modes';pad.append(modes);
+      let activeMode='axis';
+      const modeButtons=handles.map(({mode},index)=>{
+        const button=document.createElement('button');button.type='button';button.textContent=labels[index+1];
+        button.addEventListener('click',()=>{activeMode=mode;refreshPad();});modes.append(button);return {mode,button};
+      });
+      const directions=document.createElement('div');directions.className='adjust-directions';pad.append(directions);
+      for(const [key,label] of [['ArrowLeft','←'],['ArrowRight','→'],['ArrowUp','↑'],['ArrowDown','↓']]){
+        const button=document.createElement('button');button.type='button';button.textContent=label;
+        button.addEventListener('click',()=>handles.find(item=>item.mode===activeMode).handle.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true})));
+        directions.append(button);
+      }
+      const toggle=document.createElement('label'),checkbox=document.createElement('input');checkbox.type='checkbox';
+      checkbox.id='unmarked-practice';toggle.append(checkbox,document.createTextNode(' '+controlCopy[1]));pad.append(toggle);
+      checkbox.addEventListener('change',()=>document.body.classList.toggle('unmarked-practice',checkbox.checked));
+      for(const text of controlCopy.slice(2)){const p=document.createElement('p');p.textContent=text;pad.append(p);}
+      svg.parentElement.after(pad);
+      function refreshPad(){
+        const state=getState();
+        for(const {mode,button} of modeButtons){
+          const enabled=mode==='axis'?state.stage===1:state.stage>=(mode==='stationary'?2:3);
+          button.disabled=!enabled||document.getElementById('check-button')?.disabled;
+          button.setAttribute('aria-pressed',String(mode===activeMode));
+        }
+        if(modeButtons.find(item=>item.mode===activeMode)?.button.disabled){const next=modeButtons.find(item=>!item.button.disabled);if(next)activeMode=next.mode;}
+        for(const {mode,button} of modeButtons)button.setAttribute('aria-pressed',String(mode===activeMode));
+        for(const button of directions.querySelectorAll('button'))button.disabled=modeButtons.every(item=>item.button.disabled);
+      }
       const sync = () => {
+        refreshPad();
         const state = getState();
         for (const {mode, handle} of handles) {
-          const enabled = mode === "axis" ? state.stage === 1 : state.stage >= (mode === "stationary" ? 2 : 3);
+          const enabled = !document.getElementById("check-button")?.disabled && (mode === "axis" ? state.stage === 1 : state.stage >= (mode === "stationary" ? 2 : 3));
           handle.setAttribute("tabindex", enabled ? "0" : "-1");
           handle.setAttribute("aria-disabled", String(!enabled));
           if (mode !== "axis") {

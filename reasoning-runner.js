@@ -35,12 +35,13 @@
   const questions = content.questions;
   const hallucinationLabels = content.hazards;
 
+  let studyMode=false,studyOrder=[],studyIndex=0;
   let state = createInitialState();
   let animationFrame = null;
   let lastTime = 0;
   let storedBest = 0;
   try {
-    storedBest = Number(window.localStorage?.getItem("reasoningRunnerBest") || 0);
+    storedBest = Number(window.localStorage?.getItem("reasoningRunnerArcadeBestV2") || 0);
   } catch (error) {
     storedBest = 0;
   }
@@ -80,6 +81,10 @@
   }
 
   function resetGame() {
+    studyMode=false;
+    scoreElement.previousElementSibling.textContent=content.score;
+    evidenceElement.parentElement.hidden=false;bestScoreElement.parentElement.hidden=false;
+    bestScoreElement.textContent=storedBest;
     window.PhysioSkillsProgress?.resetCompletion();
     state = createInitialState();
     scoreElement.textContent = "0";
@@ -169,12 +174,12 @@
 
   function spawnObstacle() {
     const isFloating = Math.random() < 0.3 && state.elapsed > 8;
-    const width = 60 + Math.random() * 42;
+    const width = 130 + Math.random() * 30;
     const height = isFloating ? 48 : 45 + Math.random() * 48;
 
     state.obstacles.push({
       x: WIDTH + 40,
-      y: isFloating ? GROUND_Y - 112 : GROUND_Y - height,
+      y: isFloating ? GROUND_Y - 98 : GROUND_Y - height,
       width,
       height,
       floating: isFloating,
@@ -186,7 +191,7 @@
   }
 
   function spawnEvidenceToken() {
-    const heights = [GROUND_Y - 52, GROUND_Y - 112, GROUND_Y - 170];
+    const heights = [GROUND_Y - 52, GROUND_Y - 98, GROUND_Y - 170];
     state.tokens.push({
       x: WIDTH + 30,
       y: heights[Math.floor(Math.random() * heights.length)],
@@ -325,7 +330,8 @@
     answerButtons.replaceChildren();
 
     let questionIndex;
-    do {
+    if(studyMode)questionIndex=studyOrder[studyIndex];
+    else do {
       questionIndex = Math.floor(Math.random() * questions.length);
     } while (
       questions.length > 1 &&
@@ -337,11 +343,12 @@
     questionText.textContent = question.question;
     gameStatus.textContent = content.statusQuestion;
 
-    question.answers.forEach((answer, index) => {
+    question.answers.map((answer,index)=>({answer,index,order:Math.random()})).sort((a,b)=>a.order-b.order).forEach(({answer,index}) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "answer-button";
       button.textContent = answer;
+      button.dataset.answerIndex=String(index);
       button.addEventListener("click", () =>
         handleAnswer(question, index, button)
       );
@@ -349,6 +356,7 @@
     });
 
     questionOverlay.classList.remove("hidden");
+    answerButtons.querySelector("button")?.focus();
   }
 
   function handleAnswer(question, selectedIndex, selectedButton) {
@@ -362,21 +370,33 @@
 
     if (selectedIndex === question.correct) {
       selectedButton.classList.add("correct");
-      state.score += 150;
+
       feedbackText.textContent = `${content.correctPrefix} ${question.explanation}`;
     } else {
       selectedButton.classList.add("incorrect");
-      buttons[question.correct].classList.add("correct");
-      state.score = Math.max(0, state.score - 75);
+      buttons.find(button=>Number(button.dataset.answerIndex)===question.correct).classList.add("correct");
+
       feedbackText.textContent = `${content.incorrectPrefix} ${question.explanation}`;
     }
 
-    scoreElement.textContent = Math.floor(state.score);
+    scoreElement.textContent = studyMode?`${state.correctAnswers} / ${state.answers}`:Math.floor(state.score);
     continueButton.hidden = false;
     continueButton.focus();
   }
 
   function continueFromQuestion() {
+    if(studyMode){
+      studyIndex+=1;
+      if(studyIndex<studyOrder.length){showQuestion();return;}
+      questionOverlay.classList.add("hidden");
+      gameOverTitle.textContent=content.studyComplete;
+      finalScoreElement.textContent=`${state.correctAnswers} / ${questions.length}`;
+      finalMessage.textContent=content.studySummary;
+      gameOverOverlay.classList.remove("hidden");
+      analytics?.complete();
+      restartButton.focus();
+      return;
+    }
     questionOverlay.classList.add("hidden");
     state.askingQuestion = false;
     lastTime = performance.now();
@@ -384,6 +404,7 @@
   }
 
   function endGame() {
+    if(studyMode)return;
     window.PhysioSkillsProgress?.submitCompletion({game_id:'reasoning-runner',
       score:state.answers ? Math.round(100*state.correctAnswers/state.answers) : 0,
       attempts:Math.max(1,state.answers)});
@@ -399,7 +420,7 @@
     if (finalScore > storedBest) {
       storedBest = finalScore;
       try {
-        window.localStorage.setItem("reasoningRunnerBest", String(storedBest));
+        window.localStorage.setItem("reasoningRunnerArcadeBestV2", String(storedBest));
       } catch (error) {
         // Local storage may be blocked; the game still works without it.
       }
@@ -417,6 +438,7 @@
       finalMessage.textContent = content.finalMessages.low;
     }
 
+    finalMessage.textContent += ` ${content.answerSummary}: ${state.correctAnswers} / ${state.answers}.`;
     gameStatus.textContent = content.statusEnded;
     gameOverOverlay.classList.remove("hidden");
     restartButton.focus();
@@ -644,6 +666,7 @@
   }
 
   document.addEventListener("keydown", (event) => {
+    if(event.target.closest?.('input,textarea,select,button,a,[contenteditable="true"],[role="dialog"]'))return;
     if (event.code === "Space" || event.code === "ArrowUp") {
       event.preventDefault();
       jump();
@@ -673,6 +696,30 @@
 
   canvas.addEventListener("pointerdown", jump);
   pauseButton.addEventListener("click", togglePause);
+  function startStudy(){
+    cancelAnimationFrame(animationFrame);
+    state=createInitialState();
+    studyMode=true;studyIndex=0;
+    studyOrder=questions.map((_,index)=>({index,order:Math.random()})).sort((a,b)=>a.order-b.order).map(item=>item.index);
+    startOverlay.classList.add("hidden");gameOverOverlay.classList.add("hidden");
+    scoreElement.textContent="0 / 0";evidenceElement.textContent="0";
+    scoreElement.previousElementSibling.textContent=content.answerSummary;
+    evidenceElement.parentElement.hidden=true;bestScoreElement.parentElement.hidden=true;
+    analytics?.start();showQuestion();
+  }
+  const studyButton=document.createElement("button");
+  studyButton.type="button";studyButton.className=startButton.className;
+  studyButton.id="studyButton";studyButton.textContent=content.studyStart;
+  studyButton.addEventListener("click",startStudy);startButton.after(studyButton);
+  const modeButton=document.createElement('button');modeButton.type='button';
+  modeButton.id='modeSwitchButton';modeButton.textContent=content.modeMenu;
+  modeButton.addEventListener('click',()=>{
+    cancelAnimationFrame(animationFrame);state.running=false;studyMode=false;
+    questionOverlay.classList.add('hidden');gameOverOverlay.classList.add('hidden');startOverlay.classList.remove('hidden');
+    scoreElement.previousElementSibling.textContent=content.score;scoreElement.textContent='0';
+    evidenceElement.parentElement.hidden=false;bestScoreElement.parentElement.hidden=false;bestScoreElement.textContent=storedBest;
+    startButton.focus();
+  });pauseButton.after(modeButton);
   continueButton.addEventListener("click", continueFromQuestion);
 
   startButton.addEventListener("click", () => {
@@ -683,8 +730,8 @@
 
   restartButton.addEventListener("click", () => {
     analytics?.restart();
-    resetGame();
-    canvas.focus();
+    if(studyMode){startStudy();return;}
+    resetGame();canvas.focus();
   });
 
   document.addEventListener("visibilitychange", () => {

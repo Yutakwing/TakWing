@@ -42,6 +42,8 @@
   ];
 
   let activeContext = null;
+  let playbackEpoch=0;
+  let masterGain=null,analyser=null;
   let playbackTimer = null;
   let playbackTimeout = null;
   let playbackStartedAt = 0;
@@ -101,8 +103,8 @@
     highpass.frequency.value = low;
     lowpass.type = "lowpass";
     lowpass.frequency.value = high;
-    source.connect(highpass).connect(lowpass).connect(level).connect(activeContext.destination);
-    envelope(level, envelopePoints, gain * Number(C.qs("[data-volume]").value) / 70);
+    source.connect(highpass).connect(lowpass).connect(level).connect(masterGain);
+    envelope(level, envelopePoints, gain);
     source.start();
     source.stop(activeContext.currentTime + soundDuration);
   }
@@ -112,14 +114,14 @@
     const modulator = activeContext.createOscillator();
     const modulationGain = activeContext.createGain();
     const gain = activeContext.createGain();
-    const scale = Number(C.qs("[data-volume]").value) / 70;
+    const scale = 1;
     const unit = soundDuration / 6;
     oscillator.type = "sine";
     oscillator.frequency.value = frequency;
     modulator.frequency.value = vibrato;
     modulationGain.gain.value = frequency * .018;
     modulator.connect(modulationGain).connect(oscillator.frequency);
-    oscillator.connect(gain).connect(activeContext.destination);
+    oscillator.connect(gain).connect(masterGain);
     gain.gain.setValueAtTime(.0001, activeContext.currentTime + start * unit);
     gain.gain.linearRampToValueAtTime(amount * scale, activeContext.currentTime + (start + .18) * unit);
     gain.gain.linearRampToValueAtTime(.0001, activeContext.currentTime + end * unit);
@@ -129,19 +131,18 @@
     modulator.stop(activeContext.currentTime + end * unit);
   }
 
-  function addCrackle(time, frequency, amount, length) {
-    const oscillator = activeContext.createOscillator();
-    const gain = activeContext.createGain();
-    const unit = soundDuration / 6;
-    const start = activeContext.currentTime + time * unit;
-    const scale = Number(C.qs("[data-volume]").value) / 70;
-    oscillator.type = "triangle";
-    oscillator.frequency.value = frequency;
-    oscillator.connect(gain).connect(activeContext.destination);
-    gain.gain.setValueAtTime(amount * scale, start);
-    gain.gain.exponentialRampToValueAtTime(.0001, start + length * unit);
-    oscillator.start(start);
-    oscillator.stop(start + length * unit);
+  function addCrackle(time,frequency,amount,length){
+    // Short filtered noise bursts are non-musical; these remain teaching approximations.
+    const duration=length<.05?.012:.018;
+    const source=activeContext.createBufferSource(),filter=activeContext.createBiquadFilter(),gain=activeContext.createGain();
+    source.buffer=makeNoiseBuffer(activeContext,duration);
+    filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=.7;
+    source.connect(filter).connect(gain).connect(masterGain);
+    const start=activeContext.currentTime+time*(soundDuration/6);
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.linearRampToValueAtTime(amount,start+.001);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+    source.start(start);source.stop(start+duration);
   }
 
   function synthesise(id) {
@@ -171,12 +172,17 @@
   }
 
   function updatePlayback() {
+    if(analyser){
+      const levels=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(levels);
+      C.qsa('[data-waveform] span').forEach((bar,i)=>bar.style.setProperty('--bar-height',(4+levels[i%levels.length]/255*52)+'px'));
+    }
     const elapsed = Math.min(soundDuration, (performance.now() - playbackStartedAt) / 1000);
     const total = Math.ceil(soundDuration);
     C.setText("[data-playback-time]", `0:${String(Math.floor(elapsed)).padStart(2,"0")} / 0:${String(total).padStart(2,"0")}`);
   }
 
   async function stopSound(message = "Playback stopped") {
+    const epoch=++playbackEpoch;
     clearInterval(playbackTimer);
     clearTimeout(playbackTimeout);
     playbackTimer = null;
@@ -186,36 +192,60 @@
       activeContext = null;
       try { await context.close(); } catch {}
     }
+    if(epoch!==playbackEpoch)return;
     visual.classList.remove("is-playing");
-    playButton.disabled = false;
+    playButton.disabled = Boolean(state&&state.stage>=SOUNDS.length);
     stopButton.disabled = true;
     C.setText("[data-listening-status]", message);
   }
 
   async function playSound() {
+    if(playButton.disabled||!state||state.stage>=SOUNDS.length)return;
+    const roundState=state,roundStage=state.stage;
+    playButton.disabled=true;
     await stopSound("Preparing sound");
-    C.startClock(state, SOUNDS.length);
-    analytics?.start();
-    state.hasListened = true;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      C.setText("[data-feedback]", "This browser does not support the audio feature required for this activity.");
+    if(state!==roundState||state.stage!==roundStage)return;
+    const epoch=playbackEpoch;
+    playButton.disabled=true;
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass){
+      playButton.disabled=false;
+      C.setText("[data-feedback]","Audio is unavailable. Try a browser with Web Audio support; no listening attempt has been recorded.");
       return;
     }
-    activeContext = new AudioContextClass();
-    await activeContext.resume();
-    synthesise(currentSound().id);
-    playbackStartedAt = performance.now();
-    playButton.disabled = true;
-    stopButton.disabled = false;
-    visual.classList.add("is-playing");
-    C.setText("[data-listening-status]", "Playing representative sound");
-    updatePlayback();
-    playbackTimer = setInterval(updatePlayback, 100);
-    playbackTimeout = setTimeout(() => {
-      if (!activeContext) return;
-      stopSound("Sound complete");
-    }, soundDuration * 1000 + 80);
+    let context;
+    try {
+      context=new AudioContextClass();
+      activeContext=context;
+      masterGain=context.createGain();masterGain.gain.value=Number(C.qs('[data-volume]').value)/70;
+      analyser=context.createAnalyser();analyser.fftSize=128;
+      masterGain.connect(analyser);analyser.connect(context.destination);
+      await context.resume();
+      if(epoch!==playbackEpoch||state!==roundState||state.stage!==roundStage||activeContext!==context){
+        if(activeContext===context){activeContext=null;playButton.disabled=false;stopButton.disabled=true;}
+        try{await context.close();}catch{}
+        return;
+      }
+      synthesise(currentSound().id);
+      C.startClock(state,SOUNDS.length);
+      analytics?.start();
+      playbackStartedAt=performance.now();
+      stopButton.disabled=false;
+      visual.classList.add("is-playing");
+      C.setText("[data-listening-status]","Playing synthesised teaching sound");
+      updatePlayback();
+      playbackTimer=setInterval(updatePlayback,100);
+      playbackTimeout=setTimeout(()=>{
+        if(activeContext!==context||state!==roundState||state.stage!==roundStage)return;
+        roundState.hasListened=true;
+        stopSound("Sample complete. You can now check your answer.");
+      },soundDuration*1000+80);
+    } catch {
+      if(epoch!==playbackEpoch||state!==roundState||state.stage!==roundStage)return;
+      if(activeContext===context)await stopSound("Audio could not play. Try again.");
+      playButton.disabled=false;
+      C.setText("[data-feedback]","Audio could not play. Check your browser audio settings and try again; no listening attempt has been recorded.");
+    }
   }
 
   function selectChoice(button) {
@@ -225,6 +255,8 @@
   }
 
   function showRound() {
+    stopSound("Ready to listen");
+    playButton.disabled=false;stopButton.disabled=true;
     state.choice = null;
     state.hasListened = false;
     state.roundComplete = false;
@@ -236,7 +268,7 @@
     checkButton.textContent = "Check answer";
     hintButton.disabled = false;
     C.setText("[data-instruction]", `Listen to sound ${state.stage + 1} and identify it.`);
-    C.setText("[data-feedback]", "Play the sound at least once before checking your answer.");
+    C.setText("[data-feedback]", "Listen to one complete sample before checking your answer.");
     C.setText("[data-listening-status]", "Ready to listen");
     C.setText("[data-playback-time]", `0:00 / 0:${String(Math.ceil(soundDuration)).padStart(2,"0")}`);
     C.updateStatus(state, SOUNDS.length);
@@ -260,7 +292,7 @@
       review.append(item);
     });
     analytics?.complete();
-    C.submit({ gameId: "cardio-breath-sounds" }, state, state.technicalScore);
+    C.submit({ gameId: "cardio-breath-sounds" }, state, state.score);
     reportTutor("correct", "none", true);
   }
 
@@ -279,7 +311,7 @@
     }
     if (!state.hasListened) {
       reportTutor("incomplete", "listen-first");
-      C.setText("[data-feedback]", "Play the sound before checking your answer.");
+      C.setText("[data-feedback]", "Listen to one complete sample before checking your answer. Stopping early does not count as listening.");
       return;
     }
     if (!state.choice) {
@@ -357,6 +389,7 @@
 
   C.initialiseTheme();
   buildWaveform();
+  C.qs('[data-volume]').addEventListener('input',()=>{if(masterGain&&activeContext)masterGain.gain.setTargetAtTime(Number(C.qs('[data-volume]').value)/70,activeContext.currentTime,.01);});
   playButton.addEventListener("click", playSound);
   stopButton.addEventListener("click", () => stopSound());
   choices.forEach(button => button.addEventListener("click", () => selectChoice(button)));

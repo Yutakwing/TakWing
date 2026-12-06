@@ -100,3 +100,9 @@
 @media (prefers-reduced-motion: reduce) {
   .readiness-lab *, .readiness-lab *::before, .readiness-lab *::after { transition: none !important; }
 }
+
+@media(max-width:700px){
+ .readiness-lab .lab-game-wrap:has(.lab-overlay:not(.hidden)){min-height:36rem}
+ .readiness-lab .lab-overlay{position:absolute;z-index:2;padding:1rem;align-items:center}
+ .readiness-lab .lab-card{max-height:none}
+}

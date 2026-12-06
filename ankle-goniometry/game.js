@@ -316,11 +316,12 @@ function render() {
   positionArmLabel(stationaryArmLabel, state.stationaryAngle, -22);
   positionArmLabel(movingArmLabel, state.movingAngle, 22);
   stageValue.textContent = `${state.stage} / 3`;
-  scoreValue.textContent = state.score;
+  scoreValue.textContent = checkButton.disabled ? state.score : Math.max(0, state.score - Math.max(0,state.attempts-(state.stage-1))*5);
   attemptValue.textContent = state.attempts;
 }
 
 function beginDrag(event, mode) {
+  if(checkButton.disabled)return;
   event.preventDefault();
   startTimer();
   dragMode = mode;
@@ -345,8 +346,8 @@ svg.addEventListener("pointermove", event => {
   if (!dragMode) return;
   const point = svgPoint(event);
   if (dragMode === "axis" && state.stage === 1) {
-    state.x = point.x - dragOffset.x;
-    state.y = point.y - dragOffset.y;
+    state.x = Math.max(24, Math.min(svg.viewBox.baseVal.width-24, point.x - dragOffset.x));
+    state.y = Math.max(24, Math.min(svg.viewBox.baseVal.height-24, point.y - dragOffset.y));
   } else if (dragMode === "stationary" && state.stage >= 2) {
     state.stationaryAngle = angleFromCentre(point);
   } else if (dragMode === "moving" && state.stage >= 3) {
@@ -365,9 +366,20 @@ svg.addEventListener("pointerup", endDrag);
 svg.addEventListener("pointercancel", endDrag);
 
 function checkPlacement() {
+  if (checkButton.disabled) return;
   const tutorBefore = { ...state };
   const tutorTarget = { ...correct, axis: { ...correct.axis } };
   state.attempts += 1;
+  // Completion requires the previously aligned arm to remain aligned.
+  // Do not move the stage back or award its points a second time.
+  if (state.stage === 3) {
+    const stationaryError = angleDifference(state.stationaryAngle, correct.stationaryAngle);
+    if (stationaryError > tolerance.angleError) {
+      feedback.textContent = text.stationaryFar(Math.round(stationaryError));
+      render();
+      return;
+    }
+  }
   if (state.stage === 1) {
     const distance = Math.hypot(state.x - correct.axis.x, state.y - correct.axis.y);
     if (distance <= tolerance.axisDistance) {
@@ -422,10 +434,11 @@ function setMovementDemoVisible(visible) {
 
 function setMovementProgress(progress) {
   const clamped = Math.min(1, Math.max(0, progress));
-  const footRotation = 34 * clamped;
+  const startPlantarAngle=angleDifference(correct.stationaryAngle,correct.movingAngle)-90;
+  const footRotation = (startPlantarAngle+20) * clamped;
   footGroup.setAttribute("transform", `rotate(${footRotation} ${correct.axis.x} ${correct.axis.y})`);
   state.movingAngle = correct.movingAngle + footRotation;
-  const signedAngle = 14 - 34 * clamped;
+  const signedAngle = startPlantarAngle - footRotation;
   if (Math.abs(signedAngle) < 0.5) {
     angleLabel.textContent = text.neutral;
     angleValue.textContent = "0°";
@@ -468,6 +481,7 @@ function playMovementDemo() {
 }
 
 function showCompletion() {
+  state.score=Math.max(0,state.score-Math.max(0,state.attempts-3)*5);
   stopTimer();
   if (!completionRecorded) {
     completionRecorded = true;

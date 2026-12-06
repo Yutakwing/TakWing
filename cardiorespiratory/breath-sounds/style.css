@@ -236,3 +236,7 @@
   .is-playing .waveform span { animation: none; }
   .lung { transition: none; }
 }
+
+/* The lungs are decorative; waveform bars reflect the actual synthesised signal. */
+.is-playing .lung-left,.is-playing .lung-right,.is-playing .waveform span{animation:none}
+.waveform span{height:var(--bar-height,8px);transition:height .08s linear}

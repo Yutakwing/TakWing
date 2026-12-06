@@ -1,3 +1,4 @@
+import {learningCases,learningMarkup} from './mini-game-learning-content.mjs';
 import {publishPublicGames} from './public-games.mjs';
 import {icfMeta, icfSlug} from "./icf-symposium-content.mjs";
 import {journeyMeta, journeySlug} from "./ai-journey-content.mjs";
@@ -2072,7 +2073,7 @@ const buildSearchEntries = (localeKey) => {
       href: "./skills-lab.html",
       description: skillsLabDescription,
       category: "Skills Lab",
-      content: searchText(skillsLabDescription, skillsLabGroups.flatMap(g => [g.title, g.intro, ...g.activities.map(a => a[0])]), "Mobility & Assistive Devices — In development", trackingUi[localeKey].title, trackingProjects[localeKey].flatMap(p => [p.title, p.short, p.status]), "Student Login"),
+      content: searchText(skillsLabDescription, skillsLabGroups.flatMap(g => [g.title, g.intro, ...g.activities.map(a => a[0])]), "Mobility & Assistive Devices — In development", trackingUi[localeKey].title, trackingProjects[localeKey].flatMap(p => [p.title, p.short, p.status]), "Public practice activities"),
     },
     {
       title: content.nav.resources,
@@ -3336,7 +3337,7 @@ const buildAiLiteracyPage = (localeKey) => {
     <section class="quiz-hero"><p class="eyebrow">${ui.eyebrow}</p><h1>${ui.heading}</h1><p>${ui.lede}</p><div class="quiz-meta">${ui.meta.map((item) => `<span>${item}</span>`).join("")}</div></section>
     <aside class="quiz-intro"><strong>${ui.noticeTitle}</strong> ${ui.notice}</aside>
     <form id="literacy-quiz" novalidate>
-      <section class="quiz-profile" aria-labelledby="profile-title"><p class="eyebrow">${ui.before}</p><h2 id="profile-title">${ui.about}</h2><div class="profile-grid"><label><span>${ui.role}</span><select id="participant-role" required><option value="">${ui.select}</option>${selectOptions(ui.roles)}</select></label><label><span>${ui.age}</span><select id="participant-age" required><option value="">${ui.select}</option>${selectOptions(ui.ages)}</select></label></div><p class="privacy-note profile-privacy">${ui.privacy}</p></section>
+      <section class="quiz-profile" aria-labelledby="profile-title"><p class="eyebrow">${ui.before}</p><h2 id="profile-title">${ui.about} ${localeKey === "en" ? "(optional)" : localeKey === "zh-hant" ? "（選填）" : "（选填）"}</h2><div class="profile-grid"><label><span>${ui.role}</span><select id="participant-role"><option value="">${ui.select}</option>${selectOptions(ui.roles)}</select></label><label><span>${ui.age}</span><select id="participant-age"><option value="">${ui.select}</option>${selectOptions(ui.ages)}</select></label></div><p class="privacy-note profile-privacy">${ui.privacy}</p></section>
       <div class="quiz-progress-wrap"><div class="quiz-progress-label"><strong>${ui.progress}</strong><span id="quiz-progress-text"></span></div><div class="quiz-progress" id="quiz-progress" role="progressbar" aria-label="${ui.progress}" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="quiz-progress-bar"></span></div></div><div id="quiz-questions"></div><p id="quiz-warning" class="quiz-warning" role="alert"></p><div class="quiz-actions"><button class="quiz-button" type="submit">${ui.result}</button><button class="quiz-button secondary" id="quiz-reset" type="button">${ui.reset}</button></div>
     </form>
     <section id="quiz-result" class="quiz-result" aria-live="polite" hidden></section>
@@ -3674,3 +3675,27 @@ fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\nSitema
 console.log(`Generated merged local site with ${posts.length} posts in ${Object.keys(locales).length} languages`);
 
 publishPublicGames(root);
+
+// Append a translated reasoning prompt to each playable activity after generation.
+for(const entry of learningCases){
+ const translated=!entry[0].includes('/');
+ for(const locale of translated?['en','zh-hant','zh-hans']:['en']){
+  const file=path.join(root,locale==='en'?'':locale,entry[0]);
+  let html=fs.readFileSync(file,'utf8');
+  html=html.replace(/<details class="learning-check"[\s\S]*?<\/details>/g,'');
+  const prefix=path.relative(path.dirname(file),root).split(path.sep).join('/')||'.';
+  if(!html.includes('mini-game-learning.css'))html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}/assets/css/mini-game-learning.css?v=20261206"></head>`);
+  if(!html.includes('mini-game-learning.js'))html=html.replace('</body>',`<script src="${prefix}/assets/js/mini-game-learning.js?v=20261206" defer></script></body>`);
+  html=html.replace('</main>',learningMarkup(entry,locale)+'</main>');
+  fs.writeFileSync(file,html);
+ }
+}
+
+for(const entry of learningCases){
+ for(const locale of !entry[0].includes('/')?['','zh-hant/','zh-hans/']:['']){
+  const file=path.join(root,locale+entry[0]);let html=fs.readFileSync(file,'utf8');
+  html=html.replace(/(src="[^"?]*(?:game|common|reasoning-runner|clinical-readiness-lab|ai-literacy-check|goniometry-keyboard)\.js)(?:\?[^" ]*)?"/g,'$1?v=20261206-learning"');
+  html=html.replace(/(href="[^"?]*\.css)(?:\?[^" ]*)?"/g,'$1?v=20261206-learning"');
+  fs.writeFileSync(file,html);
+ }
+}

@@ -63,7 +63,7 @@ const copy = {
     completeTitle: "挑戰完成", startFeedback: "把藍色中心拖到肱骨頭外側。",
     axisCorrect: "正確。把綠色固定臂平行對準腋中線。", axisFar: distance => `中心軸距離肱骨頭外側約 ${distance} 像素。`,
     stationaryCorrect: "正確。把深色移動臂沿肱骨外側中線對準。",
-    stationaryFar: error => `固定臂與腋中線相差約 ${error}°。`, movingCorrect: "量角器已正确对准。",
+    stationaryFar: error => `固定臂與腋中線相差約 ${error}°。`, movingCorrect: "量角器已正確對準。",
     movingFar: error => `移動臂與肱骨外側中線相差約 ${error}°。`,
     result: (stars, score) => `${stars} 最終分數：${score}`,
     checks: (attempts, duration) => `完成時共檢查 ${attempts} 次，用時 ${duration}。`,
@@ -95,7 +95,7 @@ const copy = {
     completeTitle: "挑战完成", startFeedback: "把蓝色中心拖到肱骨头外侧。",
     axisCorrect: "正确。把绿色固定臂平行对准腋中线。", axisFar: distance => `中心轴距离肱骨头外侧约 ${distance} 像素。`,
     stationaryCorrect: "正确。把深色移动臂沿肱骨外侧中线对准。",
-    stationaryFar: error => `固定臂与腋中线相差约 ${error}°。`, movingCorrect: "量角器已正確對準。",
+    stationaryFar: error => `固定臂与腋中线相差约 ${error}°。`, movingCorrect: "量角器已正确对准。",
     movingFar: error => `移动臂与肱骨外侧中线相差约 ${error}°。`,
     result: (stars, score) => `${stars} 最终分数：${score}`,
     checks: (attempts, duration) => `完成时共检查 ${attempts} 次，用时 ${duration}。`,
@@ -328,11 +328,12 @@ function render() {
   positionArmLabel(stationaryArmLabel, state.stationaryAngle, -22);
   positionArmLabel(movingArmLabel, state.movingAngle, 22);
   stageValue.textContent = `${state.stage} / 3`;
-  scoreValue.textContent = state.score;
+  scoreValue.textContent = checkButton.disabled ? state.score : Math.max(0, state.score - Math.max(0,state.attempts-(state.stage-1))*5);
   attemptValue.textContent = state.attempts;
 }
 
 function beginDrag(event, mode) {
+  if(checkButton.disabled)return;
   event.preventDefault();
   startTimer();
   dragMode = mode;
@@ -353,8 +354,8 @@ svg.addEventListener("pointermove", event => {
   if (!dragMode) return;
   const point = svgPoint(event);
   if (dragMode === "axis" && state.stage === 1) {
-    state.x = point.x - dragOffset.x;
-    state.y = point.y - dragOffset.y;
+    state.x = Math.max(24, Math.min(svg.viewBox.baseVal.width-24, point.x - dragOffset.x));
+    state.y = Math.max(24, Math.min(svg.viewBox.baseVal.height-24, point.y - dragOffset.y));
   } else if (dragMode === "stationary" && state.stage >= 2) {
     state.stationaryAngle = angleFromCentre(point);
   } else if (dragMode === "moving" && state.stage >= 3) {
@@ -373,9 +374,20 @@ svg.addEventListener("pointerup", endDrag);
 svg.addEventListener("pointercancel", endDrag);
 
 function checkPlacement() {
+  if (checkButton.disabled) return;
   const tutorBefore = { ...state };
   const tutorTarget = { ...correct, axis: { ...correct.axis } };
   state.attempts += 1;
+  // Completion requires the previously aligned arm to remain aligned.
+  // Do not move the stage back or award its points a second time.
+  if (state.stage === 3) {
+    const stationaryError = angleDifference(state.stationaryAngle, correct.stationaryAngle);
+    if (stationaryError > tolerance.angleError) {
+      feedback.textContent = text.stationaryFar(Math.round(stationaryError));
+      render();
+      return;
+    }
+  }
   if (state.stage === 1) {
     const distance = Math.hypot(state.x - correct.axis.x, state.y - correct.axis.y);
     if (distance <= tolerance.axisDistance) {
@@ -457,6 +469,7 @@ function playMovementDemo() {
 }
 
 function showCompletion() {
+  state.score=Math.max(0,state.score-Math.max(0,state.attempts-3)*5);
   stopTimer();
   if (!completionRecorded) {
     completionRecorded = true;

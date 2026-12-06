@@ -53,6 +53,7 @@
     near: null,
     activeStation: null,
     done: { ai: false, vr: false, simulation: false },
+    firstResponses:{},
     player: { x: 452, y: 535, w: 28, h: 34, speed: 190, dir: "up" },
   };
 
@@ -89,6 +90,7 @@
     window.PhysioSkillsProgress?.resetCompletion();
     window.PhysioSkillsProgress?.startActivity();
     state.answerAttempts=0;
+    state.firstResponses={};
     state.running = true;
     state.modal = false;
     state.keys.clear();
@@ -229,6 +231,7 @@
 
   function answerQuestion(station, selectedIndex, selectedButton) {
     if (!state.done[station.id]) state.answerAttempts += 1;
+    if(!(station.id in state.firstResponses))state.firstResponses[station.id]=selectedIndex===station.correct;
     if (selectedIndex !== station.correct) window.PhysioSkillsProgress?.recordFeedback('clinical-readiness-lab',{result:'incorrect',error_type:'incorrect-station-answer'});
     const buttons = [...ui.quizAnswers.querySelectorAll("button")];
     buttons.forEach((button) => { button.disabled = true; });
@@ -271,6 +274,8 @@
     window.reactToAssistantEvent?.("success");
     state.modal = true;
     ui.complete.classList.remove("hidden");
+    const labels=document.documentElement.lang==='en'?['Correct on first response','Reviewed after feedback']:document.documentElement.lang==='zh-Hant'?['首次答對','回饋後完成回顧']:['首次答对','反馈后完成回顾'];
+    ui.complete.querySelectorAll('.lab-completion-list strong').forEach((el,index)=>{el.textContent=labels[state.firstResponses[['ai','vr','simulation'][index]]?0:1];});
   }
 
   function closeAll() {
@@ -430,6 +435,7 @@
 
   const movementKeys = ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
   document.addEventListener("keydown", (event) => {
+    if(event.target.closest?.('input,textarea,select,button,a,[contenteditable="true"],[role="dialog"]'))return;
     if (movementKeys.includes(event.code)) { event.preventDefault(); state.keys.add(event.code); }
     if (event.code === "KeyE") { event.preventDefault(); interact(); }
     if (event.code === "Escape" && state.modal) { closeDialogue(); closeQuiz(); ui.complete.classList.add("hidden"); }

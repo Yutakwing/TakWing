@@ -64,3 +64,5 @@ button:disabled{opacity:.55;cursor:not-allowed}.completion-panel,.learning-note{
 
 /* Keep controls below the SVG so they cannot intercept a goniometer drag. */
 .game-board-wrap .button-row { position: relative; left: auto; bottom: auto; transform: none; margin: 12px auto; }
+
+:root[data-theme="dark"] .forearm-cover { fill:#202a29; }

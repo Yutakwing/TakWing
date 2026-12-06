@@ -5,13 +5,13 @@ const copy = {
     lang: "en", back: "← Back to resources", eyebrow: "Physiotherapy Skills Mini-Game",
     title: "Elbow Goniometry Challenge", languageAria: "Language", progressAria: "Game progress", darkMode: "Dark mode", lightMode: "Light mode",
     intro: "Position the goniometer for elbow extension. Drag the centre, stationary arm, and moving arm directly with the mouse or touchscreen.",
-    stage: "Stage", score: "Score", attempts: "Attempts", time: "Time", board: "Starting position: approximately 99° elbow flexion",
+    stage: "Stage", score: "Score", attempts: "Attempts", time: "Time", board: "Starting position: approximately 109° elbow flexion",
     boardAria: "Human arm in elbow flexion with an interactive goniometer", acromion: "Acromion",
     epicondyle: "Lateral epicondyle", styloid: "Radial styloid", check: "Check placement",
     hint: "Show hint", restart: "Restart", completion: "Challenge complete", wellDone: "Well done",
     stationaryArm: "Stationary arm", movingArm: "Moving arm", movementDemo: "Movement demonstration",
     elbowFlexion: "Elbow flexion", replayMotion: "Replay movement",
-    movementDescription: "Watch the forearm and the goniometer's moving arm travel from approximately 99° flexion towards 0° full extension.",
+    movementDescription: "Watch the forearm and the goniometer's moving arm travel from approximately 109° flexion towards 0° full extension.",
     how: "How to play", howAxis: "Drag the blue central circle onto the lateral epicondyle.",
     howStationary: "Drag the green stationary-arm handle towards the acromion.",
     howMoving: "Drag the dark moving-arm handle towards the radial styloid.",
@@ -37,13 +37,13 @@ const copy = {
     lang: "zh-Hant", back: "← 返回資源", eyebrow: "物理治療技能小遊戲",
     title: "肘關節量角器挑戰", languageAria: "語言", progressAria: "遊戲進度", darkMode: "深色模式", lightMode: "淺色模式",
     intro: "為肘關節伸展測量放置量角器。使用滑鼠或觸控操作，直接拖動中心軸、固定臂及移動臂。",
-    stage: "階段", score: "分數", attempts: "嘗試次數", time: "時間", board: "起始姿勢：肘關節屈曲約 99°",
+    stage: "階段", score: "分數", attempts: "嘗試次數", time: "時間", board: "起始姿勢：肘關節屈曲約 109°",
     boardAria: "肘關節屈曲的人體手臂及互動式量角器", acromion: "肩峰",
     epicondyle: "肱骨外上髁", styloid: "橈骨莖突", check: "檢查位置",
     hint: "顯示提示", restart: "重新開始", completion: "挑戰完成", wellDone: "做得好",
     stationaryArm: "固定臂", movingArm: "移動臂", movementDemo: "肘關節活動示範",
     elbowFlexion: "肘關節屈曲", replayMotion: "重播活動",
-    movementDescription: "觀看前臂及量角器的移動臂由約 99° 屈曲移向 0° 完全伸展。",
+    movementDescription: "觀看前臂及量角器的移動臂由約 109° 屈曲移向 0° 完全伸展。",
     how: "玩法", howAxis: "把藍色中心圓拖到肱骨外上髁。",
     howStationary: "把綠色固定臂把手拖向肩峰。", howMoving: "把深色移動臂把手拖向橈骨莖突。",
     stage1: "階段 1：放置中心軸", stage2: "階段 2：對準固定臂",
@@ -63,13 +63,13 @@ const copy = {
     lang: "zh-Hans", back: "← 返回资源", eyebrow: "物理治疗技能小游戏",
     title: "肘关节量角器挑战", languageAria: "语言", progressAria: "游戏进度", darkMode: "深色模式", lightMode: "浅色模式",
     intro: "为肘关节伸展测量放置量角器。使用鼠标或触控操作，直接拖动中心轴、固定臂及移动臂。",
-    stage: "阶段", score: "分数", attempts: "尝试次数", time: "时间", board: "起始姿势：肘关节屈曲约 99°",
+    stage: "阶段", score: "分数", attempts: "尝试次数", time: "时间", board: "起始姿势：肘关节屈曲约 109°",
     boardAria: "肘关节屈曲的人体手臂及互动式量角器", acromion: "肩峰",
     epicondyle: "肱骨外上髁", styloid: "桡骨茎突", check: "检查位置",
     hint: "显示提示", restart: "重新开始", completion: "挑战完成", wellDone: "做得好",
     stationaryArm: "固定臂", movingArm: "移动臂", movementDemo: "肘关节活动示范",
     elbowFlexion: "肘关节屈曲", replayMotion: "重播活动",
-    movementDescription: "观看前臂及量角器的移动臂由约 99° 屈曲移向 0° 完全伸展。",
+    movementDescription: "观看前臂及量角器的移动臂由约 109° 屈曲移向 0° 完全伸展。",
     how: "玩法", howAxis: "把蓝色中心圆拖到肱骨外上髁。",
     howStationary: "把绿色固定臂把手拖向肩峰。", howMoving: "把深色移动臂把手拖向桡骨茎突。",
     stage1: "阶段 1：放置中心轴", stage2: "阶段 2：对准固定臂",
@@ -211,8 +211,8 @@ let playRecorded = false;
 let completionRecorded = false;
 const analytics = window.TakWingGameAnalytics?.create("elbow-goniometry");
 
-const flexionStartAngle = 99;
-const extensionMovingAngle = 40;
+const flexionStartAngle = 109;
+const extensionMovingAngle = correct.stationaryAngle + 180;
 
 function initialState() {
   return {
@@ -321,11 +321,12 @@ function render() {
   positionArmLabel(stationaryArmLabel, state.stationaryAngle, -22);
   positionArmLabel(movingArmLabel, state.movingAngle, 22);
   stageValue.textContent = `${state.stage} / 3`;
-  scoreValue.textContent = state.score;
+  scoreValue.textContent = checkButton.disabled ? state.score : Math.max(0, state.score - Math.max(0,state.attempts-(state.stage-1))*5);
   attemptValue.textContent = state.attempts;
 }
 
 function beginDrag(event, mode) {
+  if(checkButton.disabled)return;
   event.preventDefault();
   startTimer();
   dragMode = mode;
@@ -381,7 +382,7 @@ function playCorrectChime() {
   gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
 
-  [659.25, 783.99, 987.77].forEach((freq, i) => {
+  [659.25, 783.109, 987.77].forEach((freq, i) => {
     const osc = ctx.createOscillator();
     osc.type = "sine";
     osc.frequency.setValueAtTime(freq, now + i * 0.08);
@@ -393,9 +394,20 @@ function playCorrectChime() {
 }
 
 function checkPlacement() {
+  if (checkButton.disabled) return;
   const tutorBefore = { ...state };
   const tutorTarget = { ...correct, axis: { ...correct.axis } };
   state.attempts += 1;
+  // Completion requires the previously aligned arm to remain aligned.
+  // Do not move the stage back or award its points a second time.
+  if (state.stage === 3) {
+    const stationaryError = angleDifference(state.stationaryAngle, correct.stationaryAngle);
+    if (stationaryError > tolerance.angleError) {
+      feedback.textContent = text.stationaryFar(Math.round(stationaryError));
+      render();
+      return;
+    }
+  }
 
   if (state.stage === 1) {
     const d = Math.hypot(state.x - correct.axis.x, state.y - correct.axis.y);
@@ -490,6 +502,7 @@ function playMovementDemo() {
 }
 
 function showCompletion() {
+  state.score=Math.max(0,state.score-Math.max(0,state.attempts-3)*5);
   stopTimer();
   if (!completionRecorded) {
     completionRecorded = true;
