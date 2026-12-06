@@ -1,3 +1,4 @@
+import {publishPublicGames} from './public-games.mjs';
 import {icfMeta, icfSlug} from "./icf-symposium-content.mjs";
 import {journeyMeta, journeySlug} from "./ai-journey-content.mjs";
 import {retainedMeta, retainedSlug} from "./retained-learning-content.mjs";
@@ -3671,3 +3672,5 @@ const sitemapEntries = [
 fs.writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(sitemapEntries)].map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://yutakwing.github.io/TakWing/sitemap.xml\n");
 console.log(`Generated merged local site with ${posts.length} posts in ${Object.keys(locales).length} languages`);
+
+publishPublicGames(root);

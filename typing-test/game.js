@@ -56,7 +56,7 @@
   const params = new URLSearchParams(location.search);
   const locale = translations[params.get("lang")] ? params.get("lang") : "en";
   const copy = translations[locale];
-  const tracked = params.get("tracked") === "1";
+  const tracked = false;
   let sequence = [];
   let submissions = new Map();
   let currentIndex = 0;

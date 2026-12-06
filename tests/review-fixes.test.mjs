@@ -26,20 +26,19 @@ test("all three generated locales retain posts, lazy search and privacy continui
   assert.equal((read(locale+"feed.xml").match(/<item>/g)||[]).length,count);
   assert(!/<script[^>]+src="[^"]*search-index-inline/.test(read(locale+"index.html")));
   assert(read(locale+"student/privacy.html").includes('href="../skills-lab.html"'));
-  assert(read(locale+"skills-lab.html").includes(locale?'href="../'+locale+'student/privacy.html"':'href="./student/privacy.html"'));
+  assert(!read(locale+'skills-lab.html').includes('student/login/'));
  }
 });
 test("sitemap and English-only hub identify actual available pages",()=>{
  for(const route of ["contact.html","zh-hant/contact.html","zh-hans/contact.html","cardiorespiratory/breath-sounds/index.html"]) assert(read("sitemap.xml").includes("/TakWing/"+route));
  assert(!/hreflang="zh-Han[st]"/.test(read("cardiorespiratory/index.html")));
 });
-test("student shells restrict scripts and expose privacy without inline executable JS",()=>{
+test("retired account routes redirect to public games without forms",()=>{
  for(const page of ["login","dashboard"]){
   const html=read("student/"+page+"/index.html");
-  assert(html.includes('http-equiv="Content-Security-Policy"'));
-  assert(html.includes("script-src 'self'"));
-  assert(!/<script\s*>/.test(html));
-  assert(html.includes('href="../privacy.html"'));
+  assert(html.includes('http-equiv="refresh"'));
+  assert(html.includes('skills-lab.html'));
+  assert(!/<form|type="password"|auth\.js/.test(html));
  }
 });
 test("build audit rejects project-root mistakes and watches translation sources",()=>{
