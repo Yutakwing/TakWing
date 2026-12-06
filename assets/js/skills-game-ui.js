@@ -35,7 +35,7 @@
  document.querySelectorAll('.activity-panel').forEach(panel=>{const d=document.createElement('details'),s=document.createElement('summary');s.textContent=panel.querySelector('h2')?.textContent||t('Activity totals','活動統計','活动统计');panel.before(d);d.className='skills-metrics';d.append(s,panel)});
  document.querySelectorAll('#feedback,[data-feedback],#feedbackText,#quizFeedback').forEach(el=>{el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.classList.add('skills-feedback');});
  // Anatomical context is explicitly schematic and can be removed for independent practice.
- const board=document.querySelector('svg[data-board]')||document.querySelector('.placement-board svg');
+ const board=document.querySelector('svg[data-game-board],svg[data-board]')||document.querySelector('.placement-board svg');
  if(board&&document.querySelector('[data-marker]')&&location.pathname.includes('/anterior-auscultation/')){
   const ns='http://www.w3.org/2000/svg',layer=document.createElementNS(ns,'g');layer.classList.add('skills-anatomy');layer.setAttribute('pointer-events','none');layer.setAttribute('aria-hidden','true');
   // Lung fields and rib contours are orientation aids, never scoring targets.

@@ -41,6 +41,10 @@ const server=http.createServer((req,res)=>{try{let file=path.resolve(root,'.'+de
   await page.screenshot({path:path.join(out,route.replace('.html','')+'-dark-mobile.png'),fullPage:true});
  }
  console.log('PASS question card bounds, separate mode control and persisted audio mute');
+ await page.goto(origin+'/TakWing/cardiorespiratory/anterior-auscultation/');
+ await page.locator('.skills-layer-toggle input').check();assert(await page.locator('.skills-anatomy').isVisible());
+ await page.locator('[data-hint]').click();assert(await page.locator('[data-guided-halo]').isVisible());
+ await page.locator('[data-marker]').focus();await page.keyboard.press('ArrowLeft');assert(!await page.locator('[data-guided-halo]').isVisible());
  console.log('PASS layout, translated explanations and feedback:',routes,'route/viewport combinations');
  await page.setViewportSize({width:1280,height:900});
  for(const route of gon){
