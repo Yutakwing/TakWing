@@ -93,14 +93,19 @@ export function articleContents(body, {shortNote = false, headingLang = "en"} = 
 }
 export function freshnessMarkup(metadata, locale = "en") {
   const validDate = date => /^\d{4}-\d{2}-\d{2}$/.test(date || '') && new Date(date).toISOString().slice(0,10) === date;
+  const labels = {
+    editorialUpdated: locale === 'en' ? 'Updated' : '更新日期',
+    sourceReviewDate: locale === 'zh-hant' ? '資料審閱' : locale === 'zh-hans' ? '资料审阅' : 'Sources reviewed'
+  };
+  const langTag = locale === 'zh-hant' ? 'zh-Hant' : locale === 'zh-hans' ? 'zh-Hans' : 'en';
   const lines=[];
-  for(const [key,label] of [['editorialUpdated','Updated'],['sourceReviewDate','Sources reviewed']]) {
+  for(const [key,label] of [['editorialUpdated',labels.editorialUpdated],['sourceReviewDate',labels.sourceReviewDate]]) {
     if (!metadata[key]) continue;
     if (!validDate(metadata[key])) throw new Error(`Invalid ${key}`);
     const display = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale === 'zh-hant' ? 'zh-Hant' : 'zh-Hans',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(metadata[key]));
     lines.push(`${label} <time datetime="${metadata[key]}">${display}</time>`);
   }
-  return lines.length ? `<p class="writing-freshness" lang="en">${lines.join(' · ')}</p>` : '';
+  return lines.length ? `<p class="writing-freshness" lang="${langTag}">${lines.join(' · ')}</p>` : '';
 }
 export function validateWritingMetadata(posts) {
   const ids = new Set(posts.map(p=>p.ID));

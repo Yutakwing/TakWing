@@ -196,7 +196,10 @@ export const extendedPracticeNoteArticles = {
 // Character pairs reviewed against OpenCC's Hong Kong Traditional to Simplified conversion.
 const t2sPairs = "並并來来個个們们備备傳传傷伤價价內内兩两別别創创動动務务匯汇協协卻却參参問问啟启單单嘗尝圍围圖图報报場场夠够夾夹學学實实專专尋寻對对導导屆届層层師师帶带幫帮張张後后徑径從从復复慣惯應应戰战換换搖摇擇择擔担據据擲掷擴扩數数斷断於于時时暢畅暫暂書书會会東东條条棄弃業业構构樣样機机檢检決决沒没測测準准滿满潛潜為为無无熱热獨独現现環环產产當当療疗發发眾众確确碼码礎础種种筆笔節节簡简細细紹绍終终組组結结絡络給给經经網网練练總总繞绕續续義义習习聯联聲声聽听脫脱與与舉举蓋盖處处術术裏里裝装複复見见視视觀观訂订計计訊讯討讨記记設设評评詢询試试話话該该認认語语誤误說说誰谁課课調调談谈請请論论諾诺講讲證证識识議议護护讀读變变讓让豐丰責责資资跡迹較较輪轮轉转辯辩這这連连進进運运過过遞递遲迟選选還还釋释釐厘錄录錯错鏈链開开間间閱阅闊阔關关階阶際际險险隱隐難难靈灵響响項项預预領领題题顯显風风饋馈驗验麼么點点";
 const t2sMap = new Map(Array.from({ length: t2sPairs.length / 2 }, (_, index) => [t2sPairs[index * 2], t2sPairs[index * 2 + 1]]));
-const toSimplifiedChinese = (html) => [...html].map((character) => t2sMap.get(character) || character).join("");
+const toSimplifiedChinese = (html) => {
+  const pre = html.replaceAll("頭戴裝置", "头戴设备").replaceAll("支援", "支持");
+  return [...pre].map((character) => t2sMap.get(character) || character).join("");
+};
 
 extendedPracticeNoteArticles["zh-hans"] = Object.fromEntries(
   Object.entries(extendedPracticeNoteArticles["zh-hant"]).map(([id, html]) => [id, toSimplifiedChinese(html)]),

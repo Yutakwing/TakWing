@@ -216,6 +216,8 @@ practiceNoteArticles["zh-hans"] = Object.fromEntries(
   Object.entries(practiceNoteArticles["zh-hant"]).map(([id, html]) => [
     id,
     html
+      .replaceAll("頭戴裝置", "头戴设备")
+      .replaceAll("支援", "支持")
       .replaceAll("實境", "现实")
       .replaceAll("學習", "学习")
       .replaceAll("學生", "学生")

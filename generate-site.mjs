@@ -799,7 +799,7 @@ const postImages = {
   344: "icf-symposium-2026-guest-collage.jpg",
   343: "my-journey-with-ai-v2.webp",
   342: "what-learners-keep.svg",
-  341: "vr-human-physiology-cell.jpg",
+  341: "vr-human-physiology-cell.webp",
   340: "active-listening-empathy-workshop.jpg",
   339: "handwritten-notes-learning.jpeg",
   338: "low-budget-ai-tracking-prototype.webp",
@@ -830,7 +830,7 @@ const postImages = {
   313: "role-rotation-simulation-v2.webp",
   312: "lecturer-ai-literacy.webp",
   311: "ai-curriculum-design.webp",
-  310: "hkdse-results-reflection.jpeg",
+  310: "hkdse-results-reflection.webp",
   309: "assessment-ai-constructive-alignment.svg",
   308: "student-quotients-ai-era.webp",
   307: "ai-questioning-clinical-reasoning.webp",
@@ -1225,6 +1225,8 @@ const localizePersonalName = (value, localeKey) => {
   // Preserve source names in structured data, bibliographic text and copied citations.
   return String(value).replaceAll("Yu Tak Wing Physiotherapist","__PRACTICE_NAME__").split(/(<script type="application\/ld\+json">[\s\S]*?<\/script>|data-citation="[^"]*"|<p class="publication-citation">[\s\S]*?<\/p>)/g)
     .map(part => /^(?:<script|data-citation=|<p class="publication-citation">)/.test(part) ? part : part
+      .replaceAll("YU Tak Wing", locales[localeKey].displayName)
+      .replaceAll("Yu Tak Wing", locales[localeKey].displayName)
       .replaceAll("Tak Wing Yu", locales[localeKey].displayName)
       .replaceAll("Tak Wing", locales[localeKey].displayName)).join("").replaceAll("__PRACTICE_NAME__","Yu Tak Wing Physiotherapist");
 };
@@ -1677,6 +1679,7 @@ const pageShell = ({
   extraScripts = "",
   structuredData = "",
   activeNavKey = pageType,
+  noIndex = false,
 }) => {
   const locale = locales[localeKey];
   if (localeKey === "en" && !post && portfolioMetadata[pageType]) {
@@ -1686,7 +1689,7 @@ const pageShell = ({
     [title,descriptionText]=revampMeta(localeKey,pageType,title,descriptionText);
     body=revampBody({localeKey,pageType,body,post,context:{
       articles:posts.map(p=>({id:p.ID,title:titleFor(p,localeKey),href:postHref(p,localeKey),date:p.date.slice(0,10),dateLabel:formatDate(p.date,locale),summary:summaryFor(p,localeKey,170),collections:writingMetadata[p.ID].collections})),
-      publications:journalPublications(),citations:journalPublications().map(publicationCitationHtml),projects:experienceContent[localeKey].projectsData,
+      publications:journalPublications(),citations:journalPublications().map(publicationCitationHtml),preprints:publications.filter(p=>p.section==='preprint'),grants:developmentCopy[localeKey].grants,grantsIntro:developmentCopy[localeKey].grantsIntro,talks,projects:experienceContent[localeKey].projectsData,
       analyticsEnabled:analyticsConfig.enabled,funding:renderImplementation(localeKey).slice(renderImplementation(localeKey).indexOf('<section class="section-block" id="funded-education"')),
       profileLinks:profileConnections(profile,localeKey,"about"),readingList:renderReadingList(localeKey)
     }});
@@ -1745,7 +1748,7 @@ const pageShell = ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title}</title>
+${noIndex ? '    <meta name="robots" content="noindex,follow" />\n' : ""}    <title>${title}</title>
     <meta name="description" content="${descriptionText.replace(/"/g, "&quot;")}" />
     <meta property="og:title" content="${(pageType === "home" ? locale.siteName : title).replace(/"/g, "&quot;")}" />
     <meta property="og:description" content="${descriptionText.replace(/"/g, "&quot;")}" />
@@ -2006,7 +2009,7 @@ const buildSearchEntries = (localeKey) => {
   const typingGame = content.resources.items.find((item) => item[2] === "typing-test");
   const academic = academicPageContent[localeKey];
   const projectText = content.projectsData.flatMap((item) => [item.title, item.strapline, item.problem, item.design, item.learning, item.role, item.status, item.next]);
-  const publicationText = publications.flatMap((item) => [item.authors, item.year, item.titleStatus==='unverified'?'VR education repository record — formal title awaiting verification':item.title, item.journal, item.summary]);
+  const publicationText = publications.flatMap((item) => [item.authors, item.year, item.titleStatus==='unverified'?'VR in health professions education — EdArXiv preprint record':item.title, item.journal, item.summary]);
 
   const pageEntries = [
     {title:pick(localeKey,'Simulation debrief worksheet','模擬教學反思工作紙','模拟教学反思工作纸'),href:'./simulation-debrief-guide.html',description:pick(localeKey,'A practical discussion guide for observation, reasoning and the next attempt.','觀察、推理與下一次練習的討論指引。','观察、推理与下一次练习的讨论指引。'),category:'Teaching resource',content:stripHtml(debriefGuide(localeKey))},
@@ -2052,13 +2055,6 @@ const buildSearchEntries = (localeKey) => {
       ),
     },
     {
-      title: mobilityLab.title,
-      href: "./mobility.html",
-      description: mobilityLab.description,
-      category: "In development",
-      content: searchText(mobilityLab.description, mobilityLab.activities.map(a => [a.title, a.status])),
-    },
-    {
       title: "Skills Lab",
       href: "./skills-lab.html",
       description: skillsLabDescription,
@@ -2081,9 +2077,9 @@ const buildSearchEntries = (localeKey) => {
     },
     {
       title: content.nav.collaborate,
-      href: "./collaborate.html",
+      href: "./contact.html",
       description: content.collaborate.intro,
-      category: "Collaborate",
+      category: "Contact",
       content: searchText(content.collaborate.interests, content.collaborate.invitation, profile.institutionalEmail, "ORCID Google Scholar LinkedIn Instagram yutakwing002"),
     },
     {
@@ -2417,7 +2413,7 @@ const publicationCards = (items,localeKey) => `<div class="scholar-list">${items
 const conferenceRecords = (localeKey) => conferences.map(c=>`<article class="publication-card" lang="${locales[localeKey].lang}"><h3 lang="en">${escapeHtml(c.title)}</h3><p><span lang="en">${escapeHtml(c.event)}</span> · ${c.year} · ${pick(localeKey,'Abstract','摘要','摘要')} ${c.id}</p><p>${c.format === 'Poster' ? pick(localeKey,'Poster','海報報告','海报展示') : pick(localeKey,'Oral presentation','口頭報告','口头报告')} · ${pick(localeKey,'Tak Wing Yu: Presenting author','報告作者：庾德榮','报告作者：庾德荣')}</p></article>`).join('');
 const buildPublicationsPage = localeKey => {
  const t=(...x)=>pick(localeKey,...x);
- const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section><section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords(localeKey)}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — repository record','健康專業教育中的虛擬實境：儲存庫紀錄','健康专业教育中的虚拟现实：存储库记录')}</h3><p>${t('Descriptive label; the formal title is awaiting verification. This is separate from the journal articles above.','以上為描述性標籤，正式標題仍待核實，並非上列期刊論文。','以上为描述性标签，正式标题仍待核实，并非上列期刊论文。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
+ const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section><section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords(localeKey)}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — EdArXiv preprint record','健康專業教育中的虛擬實境 — EdArXiv 預印本紀錄','健康专业教育中的虚拟现实 — EdArXiv 预印本记录')}</h3><p>${t('Deposited on EdArXiv / OSF (2025; repository metadata lists descriptive keywords rather than a formal manuscript title). Listed separately from the peer-reviewed journal articles above.','已存檔於 EdArXiv / OSF（2025年；儲存庫元數據以描述性關鍵詞而非正式論文標題著錄）。與上列同行評審期刊論文分開列出。','已存档于 EdArXiv / OSF（2025年；存储库元数据以描述性关键词而非正式论文标题著录）。与上列同行评审期刊论文分开列出。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
  const schema={'@context':'https://schema.org','@graph':journalPublications().map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.split(', ').map(name=>({'@type':'Person',name})),datePublished:p.publicationDate || p.year,identifier:p.doi,url:p.journalUrl || p.url,isPartOf:{'@type':'Periodical',name:p.journal},...(p.openAccess?{isAccessibleForFree:true}:{})}))};
  return pageShell({localeKey,title:t('Publications','學術出版','学术出版')+' | Tak Wing Yu',descriptionText:t('Journal articles and verified scholarly outputs by Tak Wing Yu.','庾德榮的期刊論文及已核實學術成果。','庾德荣的期刊论文及已核实学术成果。'),pageType:'publications',body,structuredData:`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`});
 };
@@ -2456,23 +2452,6 @@ const buildTeachingPage = (localeKey) => {
     </section>
   </article>`;
   return pageShell({ localeKey, title: `${labels.title} | ${locale.siteName}`, descriptionText: content.description, body, pageType: "teaching", extraHead: `<link rel="stylesheet" href="${rootPrefixFor(localeKey, false)}/assets/css/teaching-practice.css?v=20260920" /><link rel="stylesheet" href="${rootPrefixFor(localeKey, false)}/assets/css/movement-feature.css?v=20260918" />`, extraScripts: `<script src="${rootPrefixFor(localeKey, false)}/assets/js/movement-feature.js?v=20261004" defer></script>` });
-};
-
-const buildCvPage = (localeKey) => {
-  const locale = locales[localeKey];
-  const redirect = academicPageContent[localeKey].redirects;
-  const body = `<article class="portfolio-subpage">
-    <section class="section-block">
-      <div class="section-heading">
-        <p class="eyebrow">${locale.nav.cv}</p>
-        <div><h1>${locale.nav.cv}</h1><p>${redirect.cv}</p></div>
-      </div>
-      <div class="profile-summary-card">
-        <p><a class="primary-link" href="${staticPageHref("about", localeKey, localeKey, false)}">${redirect.cvAction}</a></p>
-      </div>
-    </section>
-  </article>`;
-  return pageShell({ localeKey, title: `${locale.nav.cv} | ${locale.siteName}`, descriptionText: englishPagePlaceholders.cv.description, body, pageType: "cv" });
 };
 
 const buildContactPage = (localeKey) => {
@@ -2996,7 +2975,7 @@ const buildMobilityPage = (localeKey) => {
     <section class="pilot-page-hero"><p class="eyebrow">In development</p><h1>Mobility &amp; Assistive Devices Lab</h1><p>${mobilityLab.description}</p><a class="secondary-link" href="${staticPageHref("skills-lab", localeKey, localeKey, false)}">Back to Skills Lab — available activities</a></section>
     <section class="section-block resource-group" aria-labelledby="mobility-plans"><div class="section-heading"><h2 id="mobility-plans">Planned activities</h2><p>Clinical content and scoring criteria require lecturer verification before any activity can be released.</p></div><div class="resource-grid">${mobilityLab.activities.map(a => `<article data-mobility-proposal="${a.id}"><span>${a.status}</span><h3>${a.title}</h3><p>Not yet available to play.</p></article>`).join("")}</div></section>
   </article>`;
-  return pageShell({localeKey, title: `${mobilityLab.title} | ${locales[localeKey].siteName}`, descriptionText: mobilityLab.description, body, pageType: "mobility", activeNavKey: "skills-lab"});
+  return pageShell({localeKey, title: `${mobilityLab.title} | ${locales[localeKey].siteName}`, descriptionText: mobilityLab.description, body, pageType: "mobility", activeNavKey: "skills-lab", noIndex: true});
 };
 
 const buildMediaPage = (localeKey) => {
@@ -3043,8 +3022,9 @@ const buildMergedCollaboratePage = localeKey => {
 
 const buildMergedRedirectPage = (localeKey, title, message, destination, action) => {
   const locale = locales[localeKey];
-  const body = `<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${title}</h1><p>${message}</p><a class="primary-link" href="${staticPageHref(destination, localeKey, localeKey, false)}">${action}</a></section></article>`;
-  return pageShell({ localeKey, title: `${title} | ${locale.siteName}`, descriptionText: message, body, pageType: destination });
+  const destHref = staticPageHref(destination, localeKey, localeKey, false);
+  const canonical = absoluteUrlFor(localeKey, { pageType: destination, pageName: destination });
+  return `<!doctype html><html lang="${locale.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>${title} | ${locale.siteName}</title><meta name="description" content="${message.replace(/"/g, "&quot;")}"><meta http-equiv="refresh" content="0;url=${destHref}"><link rel="canonical" href="${canonical}">${Object.keys(locales).map(key=>`<link rel="alternate" hreflang="${locales[key].lang}" href="${absoluteUrlFor(key,{pageType:destination,pageName:destination})}">`).join('')}<link rel="alternate" hreflang="x-default" href="${absoluteUrlFor('en',{pageType:destination,pageName:destination})}"></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="${destHref}">${action}</a></p></main><script>location.replace('${destHref}'+location.search+location.hash)</script></body></html>`;
 };
 
 const buildNotes = (localeKey) => {
@@ -3526,7 +3506,6 @@ const sitemapEntries = [
   ...Object.keys(locales).flatMap(localeKey => ["publications"].map(pageName => absoluteUrlFor(localeKey,{pageType:pageName,pageName}))),
   ...Object.keys(locales).map(localeKey=>new URL((localeKey==='en'?'':localeKey+'/')+'student/privacy.html',siteBase).href),
   ...Object.keys(locales).map(localeKey => absoluteUrlFor(localeKey, {pageName: "privacy", pageType: "privacy"})),
-  ...Object.keys(locales).map(localeKey => absoluteUrlFor(localeKey, { pageName: "mobility", pageType: "mobility" })),
   ...Object.keys(locales).map(localeKey => absoluteUrlFor(localeKey, { pageName: "skills-lab", pageType: "skills-lab" })),
   absoluteUrlFor("en", { pageType: "home" }),
   absoluteUrlFor("en", { pageName: "about", pageType: "about" }),
@@ -3534,7 +3513,6 @@ const sitemapEntries = [
   absoluteUrlFor("en", { pageName: "teaching", pageType: "teaching" }),
   absoluteUrlFor("en", { pageName: "media", pageType: "media" }),
   absoluteUrlFor("en", { pageName: "resources", pageType: "resources" }),
-  absoluteUrlFor("en", { pageName: "collaborate", pageType: "collaborate" }),
   absoluteUrlFor("en", { pageName: "writing", pageType: "writing" }),
   absoluteUrlFor("en", { pageType: "notes" }),
   absoluteUrlFor("en", { pageType: "ai-literacy-check", pageName: "ai-literacy-check" }),
@@ -3562,7 +3540,6 @@ const sitemapEntries = [
     absoluteUrlFor(localeKey, { pageType: "teaching", pageName: "teaching" }),
     absoluteUrlFor(localeKey, { pageType: "media", pageName: "media" }),
     absoluteUrlFor(localeKey, { pageType: "resources", pageName: "resources" }),
-    absoluteUrlFor(localeKey, { pageType: "collaborate", pageName: "collaborate" }),
     absoluteUrlFor(localeKey, { pageType: "writing", pageName: "writing" }),
     absoluteUrlFor(localeKey, { pageType: "ai-literacy-check", pageName: "ai-literacy-check" }),
     absoluteUrlFor(localeKey, { pageType: "reasoning-runner", pageName: "reasoning-runner" }),

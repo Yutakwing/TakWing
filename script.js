@@ -221,14 +221,16 @@ document.querySelectorAll(".search-button").forEach((button) => {
 });
 
 function closeSearch() {
+  if (!searchOverlay) return;
   searchOverlay.classList.remove("active");
-  searchInput.value = "";
+  if (searchInput) searchInput.value = "";
   renderSearch("");
   focusBeforeOverlay?.focus();
   focusBeforeOverlay = null;
 }
 
 function closeMobileMenu({ restoreFocus = true } = {}) {
+  if (!mobilePanel || !menuToggle) return;
   mobilePanel.classList.remove("open");
   mobilePanel.setAttribute("aria-hidden", "true");
   mobilePanel.inert = true;

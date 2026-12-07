@@ -32,7 +32,7 @@ const article = (intro, sections = []) => [
 const calendarEvidence = ({ completedAlt, completedCaption, limitedAlt, limitedCaption, note }) => `
 <div class="post-evidence-grid" aria-label="${note}">
   <figure>
-    <img src="{{assetRoot}}/assets/post-images/ai-calendar-chatgpt-evidence.png" alt="${completedAlt}" width="2280" height="1690" loading="lazy" decoding="async" />
+    <img src="{{assetRoot}}/assets/post-images/ai-calendar-chatgpt-evidence.webp" alt="${completedAlt}" width="2280" height="1690" loading="lazy" decoding="async" />
     <figcaption>${completedCaption}</figcaption>
   </figure>
   <figure>

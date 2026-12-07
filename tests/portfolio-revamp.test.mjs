@@ -13,8 +13,12 @@ test('homepage, catalogue and writing remain discoverable in each language',()=>
   const home=read(locale+'index.html');assert(home.includes('id="interests"'));assert.equal((home.match(/<nav class="top-nav"[\s\S]*?<\/nav>/)?.[0].match(/<li>/g)||[]).length,6);assert(home.includes('profile-tak-wing-yu-portrait.jpg'));assert(!home.includes('takwing-mascot.js'));
   const catalogue=read(locale+'contributions.html');assert.equal((catalogue.match(/data-contribution data-area=/g)||[]).length,contributions.length);
   assert(!fs.existsSync(new URL(locale+'cv.html',root)));
+  assert(!read(locale+'publications.html').includes('awaiting verification'));
+  const teaching=read(locale+'teaching.html');assert.equal((teaching.match(/class="revamp-grid revamp-flagship-grid"/g)||[]).length,3);assert(teaching.includes('class="revamp-supporting"'));
+  assert(read(locale+'professional-learning.html').includes('from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei.html'));
   const writing=read(locale+'writing.html');assert.equal((writing.match(/data-writing-article /g)||[]).length,56);assert(writing.includes('data-writing-search'));
   assert(read(locale+'search-index.json').includes('./contributions.html#contribution-moderation'));
+  assert(!read(locale+'search-index.json').includes('./cv.html'));
  }
 });
 test('retired access wording and malformed practice names do not reappear',()=>{
@@ -25,12 +29,19 @@ test('conference records agree and contact alias preserves enquiry context',()=>
  for(const locale of ['','zh-hant/','zh-hans/']){const media=read(locale+'media.html');for(const id of ['25110','25113','25115'])assert(media.includes(id));assert(!media.includes('The formal talk title and topic are not yet recorded'));const alias=read(locale+'collaborate.html');assert(alias.includes('location.search+location.hash'));assert(read(locale+'contact.html').includes('data-contact-form'));}
 });
 
-test('personal CV routes and private details stay out of public pages and discovery',()=>{
+test('private details stay out of public pages while compatibility aliases stay noindex',()=>{
  for(const locale of ['','zh-hant/','zh-hans/']){
   for(const file of ['index.html','about.html','teaching.html','contact.html','search-index.json','search-index-inline.js']){
-   const body=read(locale+file);assert(!/href=["'][^"']*cv\.html/.test(body));assert(!/Public academic CV|Print CV|OWNER CV|Personal email:|background-timeline|about-credentials/.test(body));
+   const body=read(locale+file);assert(!/Personal email:|OWNER CV|background-timeline|about-credentials/.test(body));
   }
-  assert(!read(locale+'search-index.json').includes('./cv.html'));
+  for(const alias of ['projects.html','ideas.html','mobility.html','collaborate.html']){
+   assert(read(locale+alias).includes('<meta name="robots" content="noindex,follow"'));
+   assert(!read(locale+'search-index.json').includes('./'+alias));
+   assert(!read('sitemap.xml').includes('/'+locale+alias));
+  }
+  assert(!read(locale+'about.html').includes('href="./cv.html"'));
+  assert(!read('sitemap.xml').includes('/TakWing/'+locale+'cv.html'));
  }
- assert(!read('sitemap.xml').includes('/cv.html'));
+ assert(!read('zh-hans/posts/if-ai-can-do-it-for-us-what-do-students-still-need-to-learn.html').includes('计算机能代劳'));
+ assert(read('zh-hans/posts/if-ai-can-do-it-for-us-what-do-students-still-need-to-learn.html').includes('计算器能代劳'));
 });

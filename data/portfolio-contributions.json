@@ -43,12 +43,12 @@
     "title": [
       "Movement Science: prepare, present and defend",
       "動作科學：準備、匯報與答辯",
-      "运动科学：准备、汇报与答辩"
+      "运动科学：准备、展示与答辩"
     ],
     "summary": [
       "AI-supported preparation and collaborative analysis lead into a group presentation and structured randomised viva.",
       "由人工智能支援準備及協作分析，延伸至小組匯報與結構化隨機答辯。",
-      "将人工智能辅助准备和协作分析，与小组汇报及结构化随机答辩衔接。"
+      "将人工智能辅助准备和协作分析，与小组展示及结构化随机答辩衔接。"
     ],
     "href": "./posts/movement-science-assessment-redesign-for-generative-ai.html",
     "role": "designer",
@@ -390,7 +390,7 @@
     "summary": [
       "Fifteen public formative activities support repeat practice and explanation, without an account requirement.",
       "十五項公開形成性活動，支援重複練習及解釋，毋須帳戶。",
-      "十五项公开形成性活动支持重复练习与解释，无须账户。"
+      "十五项公开形成性活动支持重复练习与解释，无需账户。"
     ],
     "href": "./skills-lab.html",
     "role": "designer",
@@ -530,5 +530,24 @@
     "status": "implemented",
     "reviewedOn": "2026-12-06",
     "evidenceHref": "./posts/a-simulation-room-is-only-the-beginning.html"
+  },
+  {
+    "id": "world-ai-summit",
+    "category": "learning",
+    "title": [
+      "World Physiotherapy Global Summit on AI",
+      "世界物理治療聯盟人工智能全球峰會",
+      "世界物理治疗联盟人工智能全球峰会"
+    ],
+    "summary": [
+      "Attended the October 2026 summit in Taipei as a participant and reflected on ethical AI principles for education and practice.",
+      "於 2026 年 10 月以參與者身份出席台北峰會，反思人工智能在教育與實務的倫理原則。",
+      "于 2026 年 10 月以参与者身份出席台北峰会，反思人工智能在教育与实践中的伦理原则。"
+    ],
+    "href": "./posts/from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei.html",
+    "role": "participant",
+    "status": "completed",
+    "reviewedOn": "2026-12-07",
+    "evidenceHref": "./posts/from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei.html"
   }
 ]
