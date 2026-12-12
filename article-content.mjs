@@ -1,3 +1,4 @@
+import {cohortBodies} from './cohort-2023-content.mjs';
 import {icfBodies} from "./icf-symposium-content.mjs";
 import {progressUpdateIds, progressUpdateHtml} from "./blog-progress-updates.mjs";
 import {journeyBodies} from "./ai-journey-content.mjs";
@@ -4077,3 +4078,5 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) articleBodies[locale][344] = 
 for (const locale of ['en', 'zh-hant', 'zh-hans']) {
   for (const id of progressUpdateIds) articleBodies[locale][id] += progressUpdateHtml(locale, id);
 }
+
+for (const locale of ["en","zh-hant","zh-hans"]) articleBodies[locale][345]=cohortBodies[locale];
