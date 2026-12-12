@@ -1,3 +1,4 @@
+import {phdBodies} from './phd-completion-content.mjs';
 import {cohortBodies} from './cohort-2023-content.mjs';
 import {icfBodies} from "./icf-symposium-content.mjs";
 import {progressUpdateIds, progressUpdateHtml} from "./blog-progress-updates.mjs";
@@ -4080,3 +4081,5 @@ for (const locale of ['en', 'zh-hant', 'zh-hans']) {
 }
 
 for (const locale of ["en","zh-hant","zh-hans"]) articleBodies[locale][345]=cohortBodies[locale];
+
+for(const locale of ["en","zh-hant","zh-hans"])articleBodies[locale][346]=phdBodies[locale];
