@@ -1,3 +1,4 @@
+import {doctoralResearch} from './portfolio-2027.mjs';
 import {hrcSlug,hrcMeta} from './hrc-2026-content.mjs';
 import {phdSlug,phdMeta} from './phd-completion-content.mjs';
 import {cohortSlug,cohortMeta} from './cohort-2023-content.mjs';
@@ -1758,7 +1759,7 @@ const pageShell = ({
       : pageType === "home"
         ? absoluteUrlFor(localeKey, { pageType: "home" })
         : absoluteUrlFor(localeKey, { pageType, pageName: pageType });
-  const ogImage = post
+  const ogImage = post?.ID === 346 ? new URL("assets/social-preview-portrait-20261126.jpg", siteBase).toString() : post
     ? new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).toString()
     : socialPreviewAbsoluteUrl;
   const nav = navItems(localeKey, isPost).sort((a,b)=>['home','about','teaching','research','skills-lab','writing','collaborate','media','resources'].indexOf(a.key)-['home','about','teaching','research','skills-lab','writing','collaborate','media','resources'].indexOf(b.key));
@@ -1776,6 +1777,7 @@ ${noIndex ? '    <meta name="robots" content="noindex,follow" />\n' : ""}    <ti
     <meta property="og:type" content="${post ? "article" : "website"}" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:alt" content="${(post?.ID === 346 ? revampChoose(localeKey,revampCopy.portrait) : post ? postImageAlts[localeKey][post.ID] : revampChoose(localeKey,revampCopy.portrait)).replace(/"/g,"&quot;")}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${(pageType === "home" ? locale.siteName : title).replace(/"/g, "&quot;")}" />
     <meta name="twitter:description" content="${descriptionText.replace(/"/g, "&quot;")}" />
@@ -1802,7 +1804,7 @@ ${noIndex ? '    <meta name="robots" content="noindex,follow" />\n' : ""}    <ti
 ${extraScripts.includes("progress-client.js") ? "" : `    <link rel="stylesheet" href="${prefix}/assets/css/takwing-mascot.css?v=${mascotAssetVersion}" />`}
 ${extraHead}
     <link rel="stylesheet" href="${prefix}/assets/css/professional.css?v=20261107-paths" />
-    <link rel="stylesheet" href="${prefix}/assets/css/portfolio-revamp.css?v=20261206" />
+    <link rel="stylesheet" href="${prefix}/assets/css/portfolio-revamp.css?v=20261213" />
 ${structuredData ? `    ${structuredData}\n` : ""}  </head>
   <body data-search-index="${searchIndexPath}" data-site-prefix="${new URL(".", canonicalUrl).pathname}">
     <a class="skip-link" href="#main-content">${portfolioUi[localeKey].skip}</a>
@@ -2259,6 +2261,9 @@ ${JSON.stringify({
     "Clinical reasoning",
     "Simulation-based education",
     "Educational technology",
+    "Curriculum development",
+    "Educational leadership",
+    "Assessment design",
     "Learning design",
     "Movement science",
   ],
@@ -2434,7 +2439,7 @@ const publicationCards = (items,localeKey) => `<div class="scholar-list">${items
 const conferenceRecords = (localeKey) => conferences.map(c=>`<article class="publication-card" lang="${locales[localeKey].lang}"><h3 lang="en">${escapeHtml(c.title)}</h3><p><span lang="en">${escapeHtml(c.event)}</span> · ${c.year} · ${pick(localeKey,'Abstract','摘要','摘要')} ${c.id}</p><p>${c.format === 'Poster' ? pick(localeKey,'Poster','海報報告','海报展示') : pick(localeKey,'Oral presentation','口頭報告','口头报告')} · ${pick(localeKey,'Tak Wing Yu: Presenting author','報告作者：庾德榮','报告作者：庾德荣')}</p></article>`).join('');
 const buildPublicationsPage = localeKey => {
  const t=(...x)=>pick(localeKey,...x);
- const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section><section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords(localeKey)}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — EdArXiv preprint record','健康專業教育中的虛擬實境 — EdArXiv 預印本紀錄','健康专业教育中的虚拟现实 — EdArXiv 预印本记录')}</h3><p>${t('Deposited on EdArXiv / OSF (2025; repository metadata lists descriptive keywords rather than a formal manuscript title). Listed separately from the peer-reviewed journal articles above.','已存檔於 EdArXiv / OSF（2025年；儲存庫元數據以描述性關鍵詞而非正式論文標題著錄）。與上列同行評審期刊論文分開列出。','已存档于 EdArXiv / OSF（2025年；存储库元数据以描述性关键词而非正式论文标题著录）。与上列同行评审期刊论文分开列出。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
+ const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section>${doctoralResearch(localeKey)}<section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords(localeKey)}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — EdArXiv preprint record','健康專業教育中的虛擬實境 — EdArXiv 預印本紀錄','健康专业教育中的虚拟现实 — EdArXiv 预印本记录')}</h3><p>${t('Deposited on EdArXiv / OSF (2025; repository metadata lists descriptive keywords rather than a formal manuscript title). Listed separately from the peer-reviewed journal articles above.','已存檔於 EdArXiv / OSF（2025年；儲存庫元數據以描述性關鍵詞而非正式論文標題著錄）。與上列同行評審期刊論文分開列出。','已存档于 EdArXiv / OSF（2025年；存储库元数据以描述性关键词而非正式论文标题著录）。与上列同行评审期刊论文分开列出。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
  const schema={'@context':'https://schema.org','@graph':journalPublications().map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.split(', ').map(name=>({'@type':'Person',name})),datePublished:p.publicationDate || p.year,identifier:p.doi,url:p.journalUrl || p.url,isPartOf:{'@type':'Periodical',name:p.journal},...(p.openAccess?{isAccessibleForFree:true}:{})}))};
  return pageShell({localeKey,title:t('Publications','學術出版','学术出版')+' | Tak Wing Yu',descriptionText:t('Journal articles and verified scholarly outputs by Tak Wing Yu.','庾德榮的期刊論文及已核實學術成果。','庾德荣的期刊论文及已核实学术成果。'),pageType:'publications',body,structuredData:`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`});
 };
@@ -3375,7 +3380,7 @@ const articleStructuredData = (post, localeKey) => `<script type="application/ld
   keywords: post.ID===347 ? ['Community Healthcare','Healthcare Research Conference 2026','Health Informatics','Responsible AI','Saint Francis University','Conference Reflection'] : post.ID===346 ? ['PhD Completion','University of the Western Cape','Physiotherapy Education','Doctoral Research','Virtual Reality','Health Professions Education','Academic Development','Teaching and Learning'] : post.ID===345 ? ['Physiotherapy Education','Cohort 2023','Saint Francis University','Teaching Reflection','Graduation','Learning and Teaching'] : collections.filter(c=>writingMetadata[post.ID].collections.includes(c.id)).map(c=>c.title),
   inLanguage: locales[localeKey].lang, articleSection: categoryFor(post, locales[localeKey]),
   mainEntityOfPage: absoluteUrlFor(localeKey, { post }), url: absoluteUrlFor(localeKey, { post }),
-  image: new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).href,
+  image: post.ID === 346 ? new URL("assets/social-preview-portrait-20261126.jpg",siteBase).href : new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).href,
   author: { "@type": "Person", "@id": new URL("#person", siteBase).href, name: profile.name, alternateName: profile.alternateNames, url: new URL("about.html", siteBase).href },
 }).replaceAll("<", "\\u003c")}</script>`;
 

@@ -14,7 +14,7 @@ test('homepage, catalogue and writing remain discoverable in each language',()=>
   const catalogue=read(locale+'contributions.html');assert.equal((catalogue.match(/data-contribution data-area=/g)||[]).length,contributions.length);
   assert(!fs.existsSync(new URL(locale+'cv.html',root)));
   assert(!read(locale+'publications.html').includes('awaiting verification'));
-  const teaching=read(locale+'teaching.html');assert.equal((teaching.match(/class="revamp-grid revamp-flagship-grid"/g)||[]).length,3);assert(teaching.includes('class="revamp-supporting"'));
+  const teaching=read(locale+'teaching.html');assert.equal((teaching.match(/class="revamp-grid revamp-flagship-grid"/g)||[]).length,2);assert(teaching.includes('id="leadership-impact"'));assert(teaching.includes('class="revamp-supporting"'));
   assert(read(locale+'professional-learning.html').includes('from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei.html'));
   const writing=read(locale+'writing.html');assert.equal((writing.match(/data-writing-article /g)||[]).length,59);assert(writing.includes('data-writing-search'));
   assert(read(locale+'search-index.json').includes('./contributions.html#contribution-moderation'));
