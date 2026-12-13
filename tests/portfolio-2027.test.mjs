@@ -10,7 +10,7 @@ test('homepage distinguishes stable highlights, recent writing and academic pill
 });
 test('research grouping retains every existing project and its permalink',()=>{
  const expected=['vr-acupuncture','ai-literacy','reasoning-chatbot','physiology-vr','simulation-role-rotation','ai-ospe-tracking','badminton-body-tracking'];assert.deepEqual(researchProgrammes.flatMap(p=>p.projects).sort(),expected.sort());
- for(const l of locales){const h=read(l+'research.html');for(const id of expected)assert.equal((h.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,id);for(const p of researchProgrammes)assert(h.includes('id="programme-'+p.id+'"'));assert(h.includes('10566/25040'));assert(h.includes('IDG250204'));assert(h.includes('IDG250202'));}
+ for(const l of locales){const h=read(l+'research.html');for(const id of expected)assert.equal((h.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,id);for(const p of researchProgrammes)assert(h.includes('id="programme-'+p.id+'"'));for(const header of h.matchAll(/<header>[\s\S]*?<\/header>/g)){if(!header[0].includes('revamp-role'))continue;assert(header[0].indexOf('revamp-role')<header[0].indexOf('</div>'),'Contribution stays within the project text column');}assert(h.includes('10566/25040'));assert(h.includes('IDG250204'));assert(h.includes('IDG250202'));}
 });
 test('leadership accounts identify evaluation gaps rather than invent impact or rank',()=>{
  assert.equal(leadershipCases.length,3);for(const l of locales){const h=read(l+'teaching.html');assert(h.indexOf('id="leadership-impact"')<h.indexOf('id="teaching-in-practice"'));for(const c of leadershipCases)assert(h.includes(`id="${c.id}"`));assert(!/Assistant Professor|Senior Fellow|SFHEA awarded/.test(h));}
