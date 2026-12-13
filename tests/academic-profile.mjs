@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {talks,educatorResources} from '../academic-profile.mjs';
 const root=path.resolve(import.meta.dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-assert.equal(talks.length,6);assert(talks.every(t=>t.title&&t.role));
+assert.equal(talks.length,7);assert(talks.every(t=>t.title&&t.role));
 assert(educatorResources.filter(r=>r.href).every(r=>fs.existsSync(path.join(root,r.href))));
 for(const locale of ['','zh-hant/','zh-hans/']){
  const about=read(locale+'about.html');assert(!about.includes('background-timeline'));assert(!fs.existsSync(path.join(root,locale,'cv.html')));
