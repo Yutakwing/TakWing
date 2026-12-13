@@ -2584,7 +2584,6 @@ const buildWritingPage = (localeKey) => {
       </div>
     </section>
     <details class="writing-all-articles"><summary lang="en">Complete chronological archive · ${posts.length} articles</summary><ol>${posts.map(p=>`<li><a href="${postHref(p,localeKey)}">${titleFor(p,localeKey)}</a><time datetime="${p.date.slice(0,10)}">${formatDate(p.date,locale)}</time></li>`).join('')}</ol></details>
-    <section class="writing-follow" lang="en"><h2>Follow new writing</h2><nav aria-label="Follow new writing"><a href="./feed.xml">RSS</a><a href="${profile.sameAs.linkedIn}">LinkedIn</a></nav></section>
   </article>`;
 
   return pageShell({
