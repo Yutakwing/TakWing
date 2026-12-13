@@ -13,7 +13,13 @@ if(name==='research'){
  assert.equal(await page.locator('.project-case-study > header > div > .revamp-role').count(),7);
  for(const role of await page.locator('.project-case-study > header > div > .revamp-role').all())assert(await role.evaluate(el=>{const box=el.getBoundingClientRect(),parent=el.parentElement.getBoundingClientRect();return box.width>=Math.min(parent.width,320)-1&&box.left>=parent.left-1&&box.right<=parent.right+1}),route+' contribution column '+width);
 }
-if(name==='writing')assert.equal(await page.locator('[data-writing-article]').count(),59);
+if(name==='writing'){
+ assert.equal(await page.locator('[data-writing-article]').count(),59);
+ const cards=page.locator('.writing-theme-grid>.revamp-card');assert.equal(await cards.count(),4);
+ const boxes=await cards.evaluateAll(els=>els.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('button').getBoundingClientRect();return {x:b.x,y:b.y,bottom:b.bottom,actionBottom:a.bottom}}));
+ if(width>600){assert(Math.abs(boxes[0].y-boxes[1].y)<2);assert(Math.abs(boxes[2].y-boxes[3].y)<2);assert(boxes[2].y>boxes[0].y);assert(Math.abs(boxes[0].actionBottom-boxes[1].actionBottom)<2);assert(Math.abs(boxes[2].actionBottom-boxes[3].actionBottom)<2);}else for(let i=1;i<4;i++){assert(Math.abs(boxes[i].x-boxes[0].x)<2);assert(boxes[i].y>boxes[i-1].y);}
+}
+
 if(name==='resources')assert.equal(await page.locator('main a[href*="goniometry/"]').count(),0);
 if(name==='contact')assert.equal(await page.locator('[data-contact-form]').count(),1);
 if(['index','teaching','about','research','writing'].includes(name)&&(!locale||name==='index'))await page.screenshot({path:path.join(out,(locale.replace('/','')||'en')+'-'+name+'-'+width+'.png'),fullPage:true});routes++;}

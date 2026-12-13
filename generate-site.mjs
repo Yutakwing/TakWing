@@ -1804,7 +1804,7 @@ ${noIndex ? '    <meta name="robots" content="noindex,follow" />\n' : ""}    <ti
 ${extraScripts.includes("progress-client.js") ? "" : `    <link rel="stylesheet" href="${prefix}/assets/css/takwing-mascot.css?v=${mascotAssetVersion}" />`}
 ${extraHead}
     <link rel="stylesheet" href="${prefix}/assets/css/professional.css?v=20261107-paths" />
-    <link rel="stylesheet" href="${prefix}/assets/css/portfolio-revamp.css?v=20261213" />
+    <link rel="stylesheet" href="${prefix}/assets/css/portfolio-revamp.css?v=${pageType === "writing" && !post ? "20261213-themes" : "20261213"}" />
 ${structuredData ? `    ${structuredData}\n` : ""}  </head>
   <body data-search-index="${searchIndexPath}" data-site-prefix="${new URL(".", canonicalUrl).pathname}">
     <a class="skip-link" href="#main-content">${portfolioUi[localeKey].skip}</a>
