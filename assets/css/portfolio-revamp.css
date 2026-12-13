@@ -13,3 +13,28 @@
 .writing-theme-grid>.revamp-card h3,.writing-theme-grid>.revamp-card p{margin:0}
 .writing-theme-grid>.revamp-card button{margin-top:auto;font-size:.9rem;padding:.55rem .9rem;line-height:1.5}
 @media(max-width:600px){.writing-theme-grid{grid-template-columns:1fr}}
+
+/* Responsive layout sweep: balanced collections and readable compact screens. */
+.revamp-grid>article.revamp-card,.revamp-catalogue>article.revamp-card{display:flex;flex-direction:column;align-items:flex-start}
+.revamp-grid>article.revamp-card>a:last-child,.revamp-catalogue>article.revamp-card>a:last-child{margin-top:auto;padding-top:.8rem}
+.revamp-grid>article.revamp-card>p:last-child:has(>a){margin-top:auto;padding-top:.5rem}
+.revamp-page .pilot-philosophy{padding:clamp(1.2rem,3vw,2rem)}
+.revamp-page .pilot-philosophy blockquote{font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.65;margin:1rem 0 0;padding-inline-start:1rem}
+@media(min-width:601px) and (max-width:900px){
+ .revamp-grid:not(.revamp-flagship-grid):has(>:last-child:nth-child(3)){grid-template-columns:1fr}
+ .revamp-interest-grid>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:600px){
+ .revamp-hero{grid-template-columns:minmax(0,1fr) 88px;gap:.6rem 1rem;align-items:start}
+ .revamp-hero>div{display:contents}
+ .revamp-hero>div>*{grid-column:1/-1}
+ .revamp-hero>div>h1{grid-column:1;grid-row:2;font-size:2rem;margin:0}
+ .revamp-hero>div>.revamp-appointment{grid-column:1;grid-row:3;font-size:.85rem;margin:0}
+ .revamp-hero>figure{grid-column:2;grid-row:2/span 2;width:88px;max-width:100%}
+ .revamp-hero img{max-height:none;object-fit:contain}
+ .revamp-publications li{grid-template-columns:minmax(0,1fr);gap:.25rem}
+ .revamp-publications small{grid-column:auto}
+ .revamp-publications li>span{font-size:.8rem;color:var(--darkgray)}
+ .academic-highlight-photo{grid-template-columns:minmax(0,1fr)}
+ .academic-highlight-photo img{max-width:20rem}
+}
