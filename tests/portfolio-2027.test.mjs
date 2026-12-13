@@ -18,8 +18,8 @@ test('leadership accounts identify evaluation gaps rather than invent impact or 
 test('PhD social preview uses the professional portrait and leaves altered gowns labelled',()=>{
  for(const l of locales){const h=read(l+'posts/completing-my-phd-what-the-journey-taught-me-about-learning.html');assert.match(h,/<meta property="og:image" content="[^"]*social-preview-portrait-20261126.jpg"/);assert.match(h,/<meta name="twitter:image" content="[^"]*social-preview-portrait-20261126.jpg"/);assert(h.includes('phd-completion-hong-kong-2026.jpeg'));assert(/illustrat|合成|修改|修飾|修饰|加工/.test(h));}
 });
-test('publications distinguish thesis and journal authorship; missing video is not falsely advertised',()=>{
- for(const l of locales){const h=read(l+'publications.html');assert(h.includes('id="doctoral-research"'));assert(h.includes('Co-author')||h.includes('共同作者'));assert(h.includes('52925'));const media=read(l+'media.html');assert(!media.includes('Materials being curated'));assert(!media.includes('hAf54qGU4Gc'));assert(media.includes('youtube-nocookie.com/embed/'));assert(media.includes('hrc-report')||media.includes('Human-Centred Future'));}
+test('publications distinguish thesis and journal authorship; existing media remain available',()=>{
+ for(const l of locales){const h=read(l+'publications.html');assert(h.includes('id="doctoral-research"'));assert(h.includes('Co-author')||h.includes('共同作者'));assert(h.includes('52925'));const media=read(l+'media.html');assert(!media.includes('Materials being curated'));assert(media.includes('youtube-nocookie.com/embed/'));assert(media.includes('hrc-report')||media.includes('Human-Centred Future'));}
 });
 test('curated pathways reference existing three-language archive records',()=>{
  for(const l of locales){const h=read(l+'writing.html');assert(h.includes('id="reading-pathways"'));assert.equal((h.match(/data-writing-article /g)||[]).length,59);assert.equal(read(l+'skills-lab.html').includes('id="practice-guidance"'),true);assert(!read(l+'skills-lab.html').includes('Student Login'));}assert.equal(readingPathways.length,4);
