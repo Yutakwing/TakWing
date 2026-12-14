@@ -8,6 +8,7 @@ export const contactFormCopy = {
     error: 'Your message could not be sent. Your text is still here; please try again.',
     unavailable: 'The message service is awaiting activation. Your text is still here; please try again later.',
     nojs: 'Please enable JavaScript to send a message using this form.',
+    trap: 'Leave this empty',
   },
   'zh-hant': {
     fallbackLead: '你也可以直接電郵給我：', fallbackDetail: '如果表格未能確認傳送，留言內容會保留，方便你複製至電郵。',
@@ -17,6 +18,7 @@ export const contactFormCopy = {
     sending: '正在傳送留言……', success: '謝謝，你的留言已傳送。我會透過你提供的電郵回覆。',
     error: '留言未能傳送。內容已保留，請再試一次。', unavailable: '留言服務尚未連接，你的留言未有傳送。',
     nojs: '請啟用 JavaScript，以使用此表格傳送留言。',
+    trap: '請留空此欄',
   },
   'zh-hans': {
     fallbackLead: '你也可以直接给我发送邮件：', fallbackDetail: '如果表单未能确认发送，留言内容会保留，方便你复制到邮件中。',
@@ -26,6 +28,7 @@ export const contactFormCopy = {
     sending: '正在发送留言……', success: '谢谢，你的留言已发送。我会通过你提供的邮箱回复。',
     error: '留言未能发送。内容已保留，请再试一次。', unavailable: '留言服务尚未连接，你的留言尚未发送。',
     nojs: '请启用 JavaScript，以使用此表单发送留言。',
+    trap: '请留空此栏',
   },
 };
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -39,7 +42,7 @@ export function renderContactForm(locale) {
    <label>${c.email}<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
    <label>${c.subject}<input name="subject" maxlength="160" required></label>
    <label>${c.message}<textarea name="message" rows="7" minlength="10" maxlength="5000" required></textarea></label>
-   <div class="message-trap" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+   <div class="message-trap" aria-hidden="true"><label>${c.trap}<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
    <p class="message-privacy" id="message-privacy">${c.privacy}</p>
    <button type="submit" class="primary-link" disabled>${c.send}</button>
    <p data-contact-status role="status" aria-live="polite"></p>

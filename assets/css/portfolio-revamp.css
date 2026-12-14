@@ -38,3 +38,8 @@
  .academic-highlight-photo{grid-template-columns:minmax(0,1fr)}
  .academic-highlight-photo img{max-width:20rem}
 }
+.media-format-grid:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+.citation-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.citation-actions .citation-copy{min-width:44px;min-height:44px;width:auto;padding-inline:.75rem;background:var(--surface-strong,var(--light));color:var(--dark);border-color:var(--gray)}
+:root[data-theme="dark"] .message-section input,
+:root[data-theme="dark"] .message-section textarea{border-color:var(--gray)}

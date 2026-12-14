@@ -41,7 +41,16 @@ test('private details stay out of public pages while compatibility aliases stay 
   }
   assert(!read(locale+'about.html').includes('href="./cv.html"'));
   assert(!read('sitemap.xml').includes('/TakWing/'+locale+'cv.html'));
+  assert(read(locale+'contributions.html').includes('<h2 id="contribution-records-title">'));
  }
+ assert(!read('zh-hant/publications.html').includes('| Tak Wing Yu</title>'));
+ assert(!read('zh-hans/publications.html').includes('| Tak Wing Yu</title>'));
+ assert(!read('zh-hans/index.html').includes('聖方濟各大學'));
+ assert(!read('zh-hans/about.html').includes('聖方濟各大學'));
+ assert(!read('zh-hans/posts/beyond-technology-community-healthcare-research-conference-2026.html').includes('聖方濟各大學'));
+ assert(!read('zh-hans/posts/completing-my-phd-what-the-journey-taught-me-about-learning.html').includes('聖方濟各大學'));
+ assert(!read('zh-hans/posts/cohort-2023-the-first-cohort-i-taught-at-sfu.html').includes('聖方濟各大學'));
+ assert(!read('zh-hans/posts/cohort-2023-the-first-cohort-i-taught-at-sfu.html').includes('投影片'));
  assert(!read('zh-hans/posts/if-ai-can-do-it-for-us-what-do-students-still-need-to-learn.html').includes('计算机能代劳'));
  assert(read('zh-hans/posts/if-ai-can-do-it-for-us-what-do-students-still-need-to-learn.html').includes('计算器能代劳'));
 });
