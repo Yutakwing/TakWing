@@ -48,7 +48,7 @@ export const readingPathways=[
  {title:['How Learning Happens','學習如何發生','学习如何发生'],ids:[342,339,302]},
  {title:['AI, Assessment and Clinical Reasoning','人工智能、評估與臨床推理','人工智能、评估与临床推理'],ids:[300,311,334,315]},
  {title:['VR, Simulation and Clinical Education','虛擬實境、模擬及臨床教育','虚拟现实、模拟及临床教育'],ids:[341,337,322]},
- {title:['Life as an Educator','教育工作者的生活','教育工作者的生活'],ids:[346,345,304]}
+ {title:['Life as an Educator','教育工作者的生活','教育工作者的生活'],ids:[346,345,304,349]}
 ];
 export function readingPaths(l,articles){return section('reading-pathways',choose(l,['Curated reading pathways','主題閱讀路徑','主题阅读路径']),`<div class="reading-pathways">${readingPathways.map(p=>`<section><h3>${choose(l,p.title)}</h3><ul>${p.ids.map(id=>{const x=articles.find(a=>a.id===id);if(!x)throw Error('Missing pathway article '+id);return `<li>${a(x.href,x.title)}</li>`}).join('')}</ul></section>`).join('')}</div>`);}
 export function hrcLearning(l){return section('conference-reflection',choose(l,['Conference contribution and reflection','會議參與及反思','会议参与及反思']),`<h3 lang="en">Healthcare Research Conference 2026</h3><p>${choose(l,['11 December 2026 · Plenary report-back presenter / synthesis — Road Ahead: Health Informatics and AI.','2026年12月11日 · 全體會議綜合匯報講者 — Road Ahead: Health Informatics and AI。','2026年12月11日 · 全体会议综合汇报讲者 — Road Ahead: Health Informatics and AI。'])}</p><p>${a('./posts/beyond-technology-community-healthcare-research-conference-2026.html',choose(l,['Beyond Technology: What Community Healthcare Needs from AI','超越科技：社區醫療需要怎樣的人工智能','超越技术：社区医疗需要怎样的人工智能']))}</p>`);}

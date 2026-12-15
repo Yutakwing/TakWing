@@ -9,6 +9,7 @@ export const collections = [
 const A = 'ai-learning-assessment', C = 'clinical-reasoning', V = 'vr-simulation', E = 'educator-life';
 const entry = (collections, contentType, rationale, extra = {}) => ({collections, contentType, rationale, ...extra});
 export const writingMetadata = {
+ 349: entry([E,A,C], "ESSAY", "Moderator reflection focused on Leo Ng’s teaching experiences, motivation, practical feedback and independent capability; no private discussion or effectiveness claims."),
  347: entry([E,A], "ESSAY", "Conference reflection and plenary report-back synthesis; proposed studies are not completed findings."),
  346: entry([E], "ESSAY", "Personal reflection on completing doctoral research; includes clearly labelled digitally altered academic gowns."),
  345: entry([E], "ESSAY", "Personal reflection on the first SFU cohort taught by the author; students and lecturer learning together."),
