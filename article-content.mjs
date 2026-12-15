@@ -1,4 +1,5 @@
 import {hkpaBodies,hkpaReciprocal} from './hkpa-2026-content.mjs';
+import {expoBodies,expoReciprocalLink} from './cuhk-expo-2026-content.mjs';
 import {hrcBodies} from './hrc-2026-content.mjs';
 import {phdBodies} from './phd-completion-content.mjs';
 import {cohortBodies} from './cohort-2023-content.mjs';
@@ -4089,3 +4090,7 @@ for(const locale of ["en","zh-hant","zh-hans"])articleBodies[locale][346]=phdBod
 for(const locale of ["en","zh-hant","zh-hans"])articleBodies[locale][347]=hrcBodies[locale];
 
 for(const l of ['en','zh-hant','zh-hans']){articleBodies[l][349]=hkpaBodies[l];for(const id of [334,337,300,342])articleBodies[l][id]+=hkpaReciprocal(l);}
+for(const locale of ['en','zh-hant','zh-hans']) {
+  articleBodies[locale][348]=expoBodies[locale];
+  for(const id of [342,339,315,334,343]) articleBodies[locale][id]+=expoReciprocalLink(locale);
+}

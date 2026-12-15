@@ -46,7 +46,7 @@ export function researchDirections(l){return section('research-programmes',choos
 export function doctoralResearch(l){return section('doctoral-research',choose(l,['Doctoral research','博士研究','博士研究']),`<h3 lang="en">Development of guiding principles for the use of Virtual Reality (VR) to support teaching and learning for health professions students.</h3><p>${choose(l,['PhD in Physiotherapy · University of the Western Cape · 2026. The thesis examines purposeful curriculum integration; it is distinct from conference presentations and personal reflections.','物理治療哲學博士 · 西開普大學 · 2026。論文探討有目的的課程整合，有別於會議報告及個人反思。','物理治疗哲学博士 · 西开普大学 · 2026。论文探讨有目的的课程整合，有别于会议报告及个人反思。'])}</p><p>${a('https://hdl.handle.net/10566/25040',choose(l,['Official thesis record','官方論文紀錄','官方论文记录']))} · ${a('./publications.html',choose(l,['Related publications','相關出版','相关出版']))} · ${a('./media.html#talks',choose(l,['Conference presentations','會議報告','会议报告']))} · ${a('./posts/completing-my-phd-what-the-journey-taught-me-about-learning.html',choose(l,['PhD completion reflection','完成博士研究的反思','完成博士研究的反思']))}</p>`);}
 export const readingPathways=[
  {title:['How Learning Happens','學習如何發生','学习如何发生'],ids:[342,339,302]},
- {title:['AI, Assessment and Clinical Reasoning','人工智能、評估與臨床推理','人工智能、评估与临床推理'],ids:[300,311,334,315]},
+ {title:['AI, Assessment and Clinical Reasoning','人工智能、評估與臨床推理','人工智能、评估与临床推理'],ids:[300,311,334,315,348]},
  {title:['VR, Simulation and Clinical Education','虛擬實境、模擬及臨床教育','虚拟现实、模拟及临床教育'],ids:[341,337,322]},
  {title:['Life as an Educator','教育工作者的生活','教育工作者的生活'],ids:[346,345,304,349]}
 ];

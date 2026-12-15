@@ -1,4 +1,5 @@
 import {hkpaSlug,hkpaPublicationDate,hkpaEventDate,hkpaMeta,hkpaImage,hkpaRelatedSlugs} from './hkpa-2026-content.mjs';
+import {expoSlug,expoPublicationDate,expoEventDate,expoMeta,expoRelatedSlugs} from './cuhk-expo-2026-content.mjs';
 import {doctoralResearch} from './portfolio-2027.mjs';
 import {hrcSlug,hrcMeta} from './hrc-2026-content.mjs';
 import {phdSlug,phdMeta} from './phd-completion-content.mjs';
@@ -67,6 +68,7 @@ const site = JSON.parse(fs.readFileSync(path.join(root, "wordpress-site.json"), 
 const publications = JSON.parse(fs.readFileSync(path.join(root, "data", "publications.json"), "utf8"));
 const draftPosts = [
  {ID:349,author:{name:"Tak Wing Yu"},date:hkpaPublicationDate,modified:hkpaPublicationDate,eventDate:hkpaEventDate,title:hkpaMeta.en.title,slug:hkpaSlug,excerpt:hkpaMeta.en.summary,content:"",categories:{"Life as an Educator":{name:"Life as an Educator"}}},
+ {ID:348,author:{name:"Tak Wing Yu"},date:expoPublicationDate,modified:expoPublicationDate,eventDate:expoEventDate,reflectionDate:expoEventDate,title:expoMeta.en.title,slug:expoSlug,excerpt:expoMeta.en.summary,content:"",categories:{"AI, Learning & Assessment":{name:"AI, Learning & Assessment"},"Life as an Educator":{name:"Life as an Educator"}}},
  {ID:347,author:{name:"Tak Wing Yu"},date:"2026-12-13T12:00:00+08:00",modified:"2026-12-13T12:00:00+08:00",title:hrcMeta.en.title,slug:hrcSlug,excerpt:hrcMeta.en.summary,content:"",categories:{"Life as an Educator":{name:"Life as an Educator"}}},
  {ID:346,author:{name:"Tak Wing Yu"},date:"2026-12-12T12:00:00+08:00",modified:"2026-12-12T12:00:00+08:00",title:phdMeta.en.title,slug:phdSlug,excerpt:phdMeta.en.summary,content:"",categories:{"Life as an Educator":{name:"Life as an Educator"}}},
  {ID:345,author:{name:"Tak Wing Yu"},date:"2026-12-11T12:00:00+08:00",modified:"2026-12-11T12:00:00+08:00",title:cohortMeta.en.title,slug:cohortSlug,excerpt:cohortMeta.en.summary,content:"",categories:{"Life as an Educator":{name:"Life as an Educator"}}},
@@ -446,7 +448,7 @@ const draftPosts = [
     categories: { "Health Professional Education Blogs": { name: "Health Professional Education Blogs" } },
   },
 ];
-const portfolioPostIds = new Set([349, 347, 346, 345, 344, 343, 342, 341, 340, 339, 338, 337, 336, 332, 331, 333, 334, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 306, 305, 304, 303, 302, 301, 300, 256, 226, 254, 227, 217, 215, 200, 189, 181, 175, 146, 137]);
+const portfolioPostIds = new Set([349,348, 347, 346, 345, 344, 343, 342, 341, 340, 339, 338, 337, 336, 332, 331, 333, 334, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 306, 305, 304, 303, 302, 301, 300, 256, 226, 254, 227, 217, 215, 200, 189, 181, 175, 146, 137]);
 const posts = [...postsExport.posts, ...draftPosts]
   .filter((post) => portfolioPostIds.has(post.ID))
   .sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -636,6 +638,7 @@ const postTitles = {
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][347] = hrcMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][346] = phdMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][349] = hkpaMeta[locale].title;
+for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][348] = expoMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][345] = cohortMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][344] = icfMeta[locale].title;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postTitles[locale][343] = journeyMeta[locale].title;
@@ -799,6 +802,7 @@ const postSummaries = {
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][347] = hrcMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][346] = phdMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][349] = hkpaMeta[locale].summary;
+for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][348] = expoMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][345] = cohortMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][344] = icfMeta[locale].summary;
 for (const locale of ["en", "zh-hant", "zh-hans"]) postSummaries[locale][343] = journeyMeta[locale].summary;
@@ -879,6 +883,8 @@ const postImages = {
 const usedPostImages = new Map();
 const usedPostImageHashes = new Map();
 for (const post of posts) {
+  // This essay deliberately has no feature photograph; social cards use the authentic author portrait.
+  if (post.ID === 348) continue;
   const image = postImages[post.ID];
   if (!image) {
     throw new Error(`Post ${post.ID} does not have a feature image.`);
@@ -1264,7 +1270,7 @@ const categoryCount = posts.reduce((acc, post) => {
   return acc;
 }, {});
 
-const aiPostIds = new Set([343, 342, 339, 338, 337, 336, 332, 333, 334, 329, 318, 317, 316, 315, 312, 311, 309, 307, 306, 305, 303, 301, 300, 256, 226]);
+const aiPostIds = new Set([348, 343, 342, 339, 338, 337, 336, 332, 333, 334, 329, 318, 317, 316, 315, 312, 311, 309, 307, 306, 305, 303, 301, 300, 256, 226]);
 const physioPostIds = new Set([344, 341, 340, 331, 327, 326, 325, 324, 323, 322, 321, 320, 319, 314, 313, 217, 215, 200, 189, 181, 175, 146]);
 const practiceNotePostIds = new Set([327, 326, 325, 324, 323, 322, 321, 320]);
 
@@ -1636,6 +1642,7 @@ const postHref = (post, localeKey, isPost = false) =>
   pageHref(localeKey, post, localeKey, isPost);
 
 const imageSrc = (post, localeKey, isPost = false) =>
+  post.ID === 348 ? `${rootPrefixFor(localeKey, isPost)}/assets/social-preview-portrait-20261126.jpg` :
   `${rootPrefixFor(localeKey, isPost)}/assets/post-images/${postImages[post.ID]}`;
 
 const postImage = (post, localeKey, isPost = false, className = "post-image", loading = null) => {
@@ -1766,7 +1773,7 @@ const pageShell = ({
       : pageType === "home"
         ? absoluteUrlFor(localeKey, { pageType: "home" })
         : absoluteUrlFor(localeKey, { pageType, pageName: pageType });
-  const ogImage = post?.ID === 346 ? new URL("assets/social-preview-portrait-20261126.jpg", siteBase).toString() : post
+  const ogImage = [346,348].includes(post?.ID) ? new URL("assets/social-preview-portrait-20261126.jpg", siteBase).toString() : post
     ? new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).toString()
     : socialPreviewAbsoluteUrl;
   const nav = navItems(localeKey, isPost).sort((a,b)=>['home','about','teaching','research','skills-lab','writing','collaborate','media','resources'].indexOf(a.key)-['home','about','teaching','research','skills-lab','writing','collaborate','media','resources'].indexOf(b.key));
@@ -1784,7 +1791,7 @@ ${noIndex ? '    <meta name="robots" content="noindex,follow" />\n' : ""}    <ti
     <meta property="og:type" content="${post ? "article" : "website"}" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:image" content="${ogImage}" />
-    <meta property="og:image:alt" content="${(post?.ID === 346 ? revampChoose(localeKey,revampCopy.portrait) : post ? postImageAlts[localeKey][post.ID] : revampChoose(localeKey,revampCopy.portrait)).replace(/"/g,"&quot;")}" />
+    <meta property="og:image:alt" content="${([346,348].includes(post?.ID) ? revampChoose(localeKey,revampCopy.portrait) : post ? postImageAlts[localeKey][post.ID] : revampChoose(localeKey,revampCopy.portrait)).replace(/"/g,"&quot;")}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${(pageType === "home" ? locale.siteName : title).replace(/"/g, "&quot;")}" />
     <meta name="twitter:description" content="${descriptionText.replace(/"/g, "&quot;")}" />
@@ -3384,16 +3391,17 @@ const articleStructuredData = (post, localeKey) => `<script type="application/ld
   datePublished: post.date, dateModified: writingMetadata[post.ID].editorialUpdated || post.modified || post.date,
   genre: writingMetadata[post.ID].contentType,
   ...(post.ID===349 ? {dateCreated:hkpaEventDate,temporalCoverage:hkpaEventDate} : {}),
+  ...(post.ID===348 ? {dateCreated:expoEventDate,temporalCoverage:expoEventDate,about:["AI literacy","Professional judgement","Physiotherapy education"]} : {}),
   keywords: post.ID===347 ? ['Community Healthcare','Healthcare Research Conference 2026','Health Informatics','Responsible AI','Saint Francis University','Conference Reflection'] : post.ID===346 ? ['PhD Completion','University of the Western Cape','Physiotherapy Education','Doctoral Research','Virtual Reality','Health Professions Education','Academic Development','Teaching and Learning'] : post.ID===345 ? ['Physiotherapy Education','Cohort 2023','Saint Francis University','Teaching Reflection','Graduation','Learning and Teaching'] : collections.filter(c=>writingMetadata[post.ID].collections.includes(c.id)).map(c=>c.title),
-  inLanguage: locales[localeKey].lang, articleSection: categoryFor(post, locales[localeKey]),
+  inLanguage: locales[localeKey].lang, articleSection: post.ID===348 ? ["AI, Learning & Assessment","Life as an Educator"] : categoryFor(post, locales[localeKey]),
   mainEntityOfPage: absoluteUrlFor(localeKey, { post }), url: absoluteUrlFor(localeKey, { post }),
-  image: post.ID === 346 ? new URL("assets/social-preview-portrait-20261126.jpg",siteBase).href : new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).href,
-  author: { "@type": "Person", "@id": new URL("#person", siteBase).href, name: post.ID===349 ? "Tak Wing Yu" : profile.name, alternateName: profile.alternateNames, url: new URL("about.html", siteBase).href },
+  image: [346,348].includes(post.ID) ? new URL(post.ID===348 ? "assets/post-images/cuhk-expo-2026-participant.jpg" : "assets/social-preview-portrait-20261126.jpg",siteBase).href : new URL(`assets/post-images/${postImages[post.ID]}`, siteBase).href,
+  author: { "@type": "Person", "@id": new URL("#person", siteBase).href, name: post.ID===348 ? "Tak Wing Yu" : profile.name, alternateName: profile.alternateNames, url: new URL("about.html", siteBase).href },
 }).replaceAll("<", "\\u003c")}</script>`;
 
 const renderArticleDiscovery = (post, localeKey) => {
   const index = posts.indexOf(post);
-  const related = post.ID === 349 ? hkpaRelatedSlugs.map(s=>posts.find(p=>slugify(p)===s)).filter(Boolean) : post.ID === 347 ? ["from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei","thinking-with-ai-not-just-about-ai","if-ai-can-do-it-for-us-what-do-students-still-need-to-learn"].map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : post.ID === 346 ? ["the-road-of-phd","a-tale-of-two-graduations-from-south-africa-to-hong-kong","cohort-2023-the-first-cohort-i-taught-at-sfu","if-ai-can-do-it-for-us-what-do-students-still-need-to-learn"].map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : post.ID === 345 ? ["two-years-in-hong-kong-reflecting-on-teaching-innovation-and-receiving-a-teaching-excellence-award","if-ai-can-do-it-for-us-what-do-students-still-need-to-learn","a-tale-of-two-graduations-from-south-africa-to-hong-kong"].map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : posts.filter((item) => item.ID !== 349 && item.ID !== 347 && item.ID !== 346 && item.ID !== 345 && item.ID !== post.ID && postGroupKey(item) === postGroupKey(post)).slice(0, 3);
+  const related = post.ID === 348 ? expoRelatedSlugs.map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : post.ID === 349 ? hkpaRelatedSlugs.map(s=>posts.find(p=>slugify(p)===s)).filter(Boolean) : post.ID === 347 ? ["from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei","thinking-with-ai-not-just-about-ai","if-ai-can-do-it-for-us-what-do-students-still-need-to-learn"].map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : post.ID === 346 ? ["the-road-of-phd","a-tale-of-two-graduations-from-south-africa-to-hong-kong","cohort-2023-the-first-cohort-i-taught-at-sfu","if-ai-can-do-it-for-us-what-do-students-still-need-to-learn"].map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : post.ID === 345 ? ["two-years-in-hong-kong-reflecting-on-teaching-innovation-and-receiving-a-teaching-excellence-award","if-ai-can-do-it-for-us-what-do-students-still-need-to-learn","a-tale-of-two-graduations-from-south-africa-to-hong-kong"].map(slug=>posts.find(p=>slugify(p)===slug)).filter(Boolean) : posts.filter((item) => item.ID !== 349 && item.ID !== 347 && item.ID !== 346 && item.ID !== 345 && item.ID !== post.ID && postGroupKey(item) === postGroupKey(post)).slice(0, 3);
   const profiles = [["LinkedIn", profile.sameAs.linkedIn], ["ORCID", profile.sameAs.orcid], ["Google Scholar", profile.sameAs.googleScholar], ["GitHub", profile.sameAs.github]].filter(([, href]) => href);
   profiles.push(["RSS", "../feed.xml"]);
   const chronological = [[posts[index + 1], "Previous article"], [posts[index - 1], "Next article"]].filter(([item]) => item);
@@ -3422,7 +3430,7 @@ const buildPost = (post, localeKey) => {
     <header class="post-header">
       <a class="back-link" href="${staticPageHref("writing", localeKey, localeKey, true)}">${locale.backArchive}</a>
       <p class="content-meta">${locale.displayName} · <time datetime="${post.date.slice(0, 10)}">${formatDate(post.date, locale)}</time> · <span data-reading-time data-reading-label="${writingPageContent[localeKey].minuteRead}">${readingMinutes(post, localeKey)} ${writingPageContent[localeKey].minuteRead}</span> · ${formatLabel}${categoryFor(post, locale)}</p>
-      <h1>${title}</h1>${post.ID===349 ? `<p class="subtitle">${escapeHtml(hkpaMeta[localeKey].subtitle)}</p>` : ""}
+      <h1>${title}</h1>${post.ID===349 ? `<p class="subtitle">${escapeHtml(hkpaMeta[localeKey].subtitle)}</p>` : post.ID===348 ? `<p class="subtitle">${escapeHtml(expoMeta[localeKey].subtitle)}</p>` : ""}
       <p class="post-standfirst">${summaryFor(post, localeKey, 220)}</p>
 
       <div class="article-tools" lang="en"><button type="button" data-copy-link hidden>Copy link</button><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteUrlFor(localeKey, { post }))}">Share on LinkedIn</a><span role="status" data-copy-status></span></div>
@@ -3431,10 +3439,10 @@ const buildPost = (post, localeKey) => {
       ${freshnessMarkup(writingMetadata[post.ID], localeKey)}
       ${renderPostAudio(post, localeKey)}
     </header>
-    <figure class="post-figure">
+    ${post.ID===348 ? "" : `<figure class="post-figure">
       ${postImage(post, localeKey, true)}
       ${imageCaption ? `<figcaption>${imageCaption}</figcaption>` : ""}
-    </figure>
+    </figure>`}
     ${contents.toc}
     <div class="post-content" lang="${locale.lang}">${renderedArticleBody}</div>
     ${renderWritingConnections(post,localeKey)}
