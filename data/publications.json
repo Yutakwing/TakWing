@@ -28,7 +28,7 @@
     "section": "preprint",
     "authors": "Tak Wing Yu, Michael Rowe, Jose Frantz",
     "year": "2025",
-    "title": "virtual reality, higher education, learning outcomes, technology, teaching and learning.",
+    "title": "The use and application of Virtual Reality in Higher Education: A Scoping Review",
     "journal": "EdArXiv",
     "volume": "",
     "issue": "",
@@ -44,7 +44,15 @@
       "zh-hant": "此預印本整理虛擬實境在健康專業教育中的應用，以及現有證據的不足。研究指出解剖學與臨床教育是主要應用領域，並提出成效、學習者經驗、教學法及成本方面的問題。",
       "zh-hans": "此预印本整理虚拟现实在健康专业教育中的应用，以及现有证据的不足。研究指出解剖学与临床教育是主要应用领域，并提出成效、学习者体验、教学法及成本方面的问题。"
     },
-    "titleStatus": "unverified"
+    "titleStatus": "verified-from-manuscript",
+    "repositoryMetadataTitle": "virtual reality, higher education, learning outcomes, technology, teaching and learning.",
+    "titleVerification": {
+      "source": "https://osf.io/preprints/edarxiv/wnx8b_v1",
+      "document": "ScR - Preprint VR.docx",
+      "page": 1,
+      "verifiedOn": "2026-12-30"
+    },
+    "repositoryTitleStatus": "keywords-pending-correction"
   },
   {
     "section": "peer-reviewed",
