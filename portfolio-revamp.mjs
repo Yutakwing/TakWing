@@ -35,7 +35,7 @@ export function revampBody({localeKey:l,pageType:type,body,post,context:c}){
  if(post)return body;
  const root=l==='en'?'.':'..';
  if(type==='home'){
-  const recent=c.articles.slice(0,3);
+  const recent=c.articles.filter(a=>!a.href.includes('beyond-technology-community-healthcare-research-conference-2026')&&!a.href.includes('completing-my-phd-what-the-journey-taught-me-about-learning')).slice(0,3);
   return `<article class="revamp-page revamp-home"><section class="revamp-hero"><div><p class="eyebrow">${choose(l,words.identity)}</p><h1>${choose(l,['Dr Tak Wing Yu','庾德榮博士','庾德荣博士'])}</h1><p class="revamp-appointment">${text(l,'appointment')}</p><h2>${text(l,'headline')}</h2><p class="revamp-lede">${choose(l,words.intro)}</p><p>${choose(l,words.detail)}</p>${actions(l)}<p class="academic-secondary">${link('./publications.html',text(l,'publications'))} · ${link('./media.html#talks',text(l,'talks'))} · ${link('./contact.html',text(l,'contact'))}</p></div><figure><img src="${root}/assets/profile-tak-wing-yu-portrait.jpg" width="900" height="1200" alt="${text(l,'portrait')}" fetchpriority="high" decoding="async"></figure></section>
   ${credentials(l)}<span id="interests" class="revamp-anchor"></span>${pillars(l)}${academicHighlights(l,root)}
   ${section('recent-publications',text(l,'publications'),`<ul class="revamp-publications">${c.publications.slice(0,3).map(p=>`<li><span>${esc(String(p.year))}</span><a href="${esc(p.journalUrl||p.url)}" lang="en">${esc(p.title)}</a><small lang="en">${esc(p.journal)}</small></li>`).join('')}</ul><p>${link('./publications.html',text(l,'publications')+' →')}</p>`)}
@@ -83,7 +83,7 @@ export function revampBody({localeKey:l,pageType:type,body,post,context:c}){
  }
  if(type==='privacy')return publicPrivacy(l,c.analyticsEnabled);
  if(type==='skills-lab')return body.replace('<nav class="skills-category-nav"',skillsLearningGuide(l)+'<nav class="skills-category-nav"');
- if(type==='media')return body.replace(/<article class="media-format-card">(?:(?!<article)[\s\S])*?Materials being curated[\s\S]*?<\/article>/,'').replace(/<h1>[^<]*<\/h1>/,`<h1>${text(l,'talks')}</h1>`);
+ if(type==='media')return body.replace(/<section class="section-block media-teaching"[\s\S]*?<\/section>\s*/,'').replace(/<h1>[^<]*<\/h1>/,`<h1>${text(l,'talks')}</h1>`);
  if(type==='contact'){
   const form=classBlock(body,'form','contact-form')||extractElement(body,'form',()=>true);if(!form)throw Error('Missing existing contact form');
   const details=classBlock(body,'div','contact-details-stack');
@@ -100,6 +100,8 @@ export function revampSearchIndex(index,l,localeRoot){
   if(!main)return entry;
   return {...entry,title:html.match(/<title>(.*?)<\/title>/s)?.[1].split(' | ')[0]||entry.title,description:html.match(/<meta name="description" content="([^"]*)"/)?.[1]||entry.description,content:plain(main)};
  });
+ const catalogue=updated.find(entry=>entry.href==='./contributions.html');
+ if(catalogue) catalogue.content=contributions.map(r=>choose(l,r.title)+' '+choose(l,r.summary)).join(' ');
  for(const [page,key] of [['contributions','catalogue'],['professional-learning','talks']])if(!updated.some(e=>e.href===`./${page}.html`))updated.push({title:text(l,key),href:`./${page}.html`,description:text(l,key),category:text(l,key),content:page==='contributions'?contributions.map(r=>choose(l,r.title)+' '+choose(l,r.summary)).join(' '):text(l,'introduction')});
  for(const r of contributions)updated.push({title:choose(l,r.title),href:`./contributions.html#contribution-${r.id}`,description:choose(l,r.summary),category:choose(l,categories[r.category]),content:choose(l,r.title)+' '+choose(l,r.summary)+' '+choose(l,roles[r.role])});
  return updated;

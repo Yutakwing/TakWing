@@ -69,11 +69,11 @@
       "從明確的學習任務出發選擇沉浸式及數碼資源，並提供準備與指導。",
       "根据明确的学习任务选择沉浸式和数字资源，并提供准备与指导。"
     ],
-    "href": "./teaching.html#technology-learning",
+    "href": "./research.html#physiology-vr",
     "role": "educator",
     "status": "implemented",
     "reviewedOn": "2026-12-06",
-    "evidenceHref": "./teaching.html#technology-learning"
+    "evidenceHref": "./research.html#physiology-vr"
   },
   {
     "id": "cardio",
@@ -549,5 +549,81 @@
     "status": "completed",
     "reviewedOn": "2026-12-07",
     "evidenceHref": "./posts/from-ai-principles-to-everyday-physiotherapy-reflections-from-taipei.html"
+  },
+  {
+    "id": "teaching-excellence-award-2026",
+    "category": "teaching",
+    "title": [
+      "SFU Teaching Excellence Award (2026)",
+      "聖方濟各大學教學卓越獎（2026）",
+      "圣方济各大学教学卓越奖（2026）"
+    ],
+    "summary": [
+      "Recognised in July 2026; reflection connects teaching innovation, collaboration and educational development at SFU.",
+      "於 2026 年 7 月獲頒獎項；反思連結聖方濟各大學的教學創新、協作及教育發展。",
+      "于 2026 年 7 月获颁奖项；反思连接圣方济各大学的教学创新、协作与教育发展。"
+    ],
+    "href": "./posts/two-years-in-hong-kong-reflecting-on-teaching-innovation-and-receiving-a-teaching-excellence-award.html",
+    "role": "educator",
+    "status": "completed",
+    "reviewedOn": "2026-12-29",
+    "evidenceHref": "./posts/two-years-in-hong-kong-reflecting-on-teaching-innovation-and-receiving-a-teaching-excellence-award.html"
+  },
+  {
+    "id": "hrc-2026",
+    "category": "learning",
+    "title": [
+      "Healthcare Research Conference 2026",
+      "Healthcare Research Conference 2026",
+      "Healthcare Research Conference 2026"
+    ],
+    "summary": [
+      "Plenary report-back presenter on 11 December 2026 synthesising the Health Informatics and AI parallel session at SFU.",
+      "2026 年 12 月 11 日擔任全體會議綜合匯報講者，整理聖方濟各大學健康資訊學與人工智能平行分組的報告。",
+      "2026 年 12 月 11 日担任全体会议综合汇报讲者，整理圣方济各大学健康信息学与人工智能平行分组的报告。"
+    ],
+    "href": "./posts/beyond-technology-community-healthcare-research-conference-2026.html",
+    "role": "presenter",
+    "status": "completed",
+    "reviewedOn": "2026-12-29",
+    "evidenceHref": "./posts/beyond-technology-community-healthcare-research-conference-2026.html"
+  },
+  {
+    "id": "hkpa-2026-seminar",
+    "category": "leadership",
+    "title": [
+      "HKPA Physiotherapy Education Seminar (2026)",
+      "香港物理治療學會教育研討會（2026）",
+      "香港物理治疗学会教育研讨会（2026）"
+    ],
+    "summary": [
+      "Moderated the 14 December 2026 online seminar Future-Proofing Physiotherapy Education: Integrating Digital Innovations and Simulation.",
+      "於 2026 年 12 月 14 日主持線上研討會「Future-Proofing Physiotherapy Education: Integrating Digital Innovations and Simulation」。",
+      "于 2026 年 12 月 14 日主持在线研讨会《Future-Proofing Physiotherapy Education: Integrating Digital Innovations and Simulation》。"
+    ],
+    "href": "./posts/when-simpler-technology-can-be-better-education-hkpa-2026.html",
+    "role": "moderator",
+    "status": "completed",
+    "reviewedOn": "2026-12-29",
+    "evidenceHref": "./posts/when-simpler-technology-can-be-better-education-hkpa-2026.html"
+  },
+  {
+    "id": "cuhk-expo-2026",
+    "category": "learning",
+    "title": [
+      "CUHK Teaching and Learning Innovation Expo (2026)",
+      "中大教與學創新博覽（2026）",
+      "中大教与学创新博览（2026）"
+    ],
+    "summary": [
+      "Attended the 14–15 December 2026 expo and reflected on AI-supported education, judgement and professional competence.",
+      "出席 2026 年 12 月 14 至 15 日的博覽，反思人工智能支援教育、判斷力及專業能力。",
+      "出席 2026 年 12 月 14 至 15 日的博览，反思人工智能支持教育、判断力与专业能力。"
+    ],
+    "href": "./posts/when-ai-becomes-the-norm-what-makes-us-professionals.html",
+    "role": "attendee",
+    "status": "completed",
+    "reviewedOn": "2026-12-29",
+    "evidenceHref": "./posts/when-ai-becomes-the-norm-what-makes-us-professionals.html"
   }
 ]

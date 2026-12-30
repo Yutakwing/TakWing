@@ -24,7 +24,7 @@ import {movementAssessmentMeta} from './movement-assessment-content.mjs';
 import {profileConnections, projectEvidence} from './profile-connections.mjs';
 import {debriefMeta, debriefSlug} from "./simulation-debrief-content.mjs";
 import {summitMeta, summitSlug} from "./world-ai-summit-content.mjs";
-import {translateEditorial, normaliseEditorialLanguages} from "./editorial-localisation.mjs";
+import {translateEditorial, normaliseEditorialLanguages, normaliseSimplifiedCopy} from "./editorial-localisation.mjs";
 import {developmentCopy, evidenceRoute, renderLeadership, renderImplementation} from "./educational-development.mjs";
 import {portfolioUi, skillsCatalogueCopy} from "./portfolio-ui.mjs";
 import {renderTalks, talks, renderEducatorResources, portfolioMetadata} from './academic-profile.mjs';
@@ -1657,7 +1657,9 @@ const postImage = (post, localeKey, isPost = false, className = "post-image", lo
     : "display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover";
   const width = post.ID === 349 ? 1280 : post.ID === 347 ? 1536 : post.ID === 346 ? 1536 : post.ID === 345 ? 1536 : post.ID === 344 || post.ID === 341 ? 1280 : post.ID === 340 ? 756 : post.ID === 339 ? 1128 : post.ID === 338 ? 1068 : post.ID === 337 ? 1600 : post.ID === 336 ? 4319 : post.ID === 331 || post.ID === 332 ? 1600 : post.ID === 333 ? 1672 : post.ID === 334 ? 1536 : post.ID === 320 ? 900 : 1200;
   const height = post.ID === 349 ? 1280 : post.ID === 347 ? 1024 : post.ID === 346 ? 1152 : post.ID === 345 ? 1536 : post.ID === 344 || post.ID === 341 ? 1280 : post.ID === 340 ? 1280 : post.ID === 339 ? 1600 : post.ID === 338 ? 760 : post.ID === 337 ? 1200 : post.ID === 336 ? 4319 : post.ID === 331 || post.ID === 332 ? 901 : post.ID === 333 ? 941 : post.ID === 334 ? 1024 : post.ID === 320 ? 1199 : post.ID === 322 ? 1200 : 800;
-  return `<img class="${imageClass}" src="${imageSrc(post, localeKey, isPost)}" alt="${postImageAlts[localeKey][post.ID]}" width="${width}" height="${height}" loading="${loadingMode}"${loadingMode === "eager" ? ' fetchpriority="high"' : ""} decoding="async" style="${inlineStyle}" />`;
+  const image = `<img class="${imageClass}" src="${imageSrc(post, localeKey, isPost)}" alt="${postImageAlts[localeKey][post.ID]}" width="${width}" height="${height}" loading="${loadingMode}"${loadingMode === "eager" ? ' fetchpriority="high"' : ""} decoding="async" style="${inlineStyle}" />`;
+  const webp = {349:"hkpa-physiotherapy-education-2026-collage.webp",346:"phd-completion-hong-kong-2026.webp",344:"icf-symposium-2026-guest-collage.webp"}[post.ID];
+  return webp ? `<picture><source srcset="${rootPrefixFor(localeKey,isPost)}/assets/post-images/${webp}" type="image/webp">${image}</picture>` : image;
 };
 
 const siteBase = "https://yutakwing.github.io/TakWing/";
@@ -2450,7 +2452,15 @@ const buildResearchPage = (localeKey) => {
 const publicationCitationHtml = item => `${escapeHtml(item.apaAuthors || item.authors)} (${item.year}). ${escapeHtml(trimTrailingStop(item.title))}. <em>${escapeHtml(item.journal)}${item.volume ? ', '+item.volume : ''}</em>${item.issue ? '('+item.issue+')' : ''}${item.pages ? ', '+item.pages : ''}.${item.doi ? (item.url === `https://doi.org/${item.doi}` ? ` <a href="${item.url}">https://doi.org/${item.doi}</a>` : ` https://doi.org/${escapeHtml(item.doi)}`) : ""}`;
 const journalPublications = () => publications.filter(p=>p.section==='peer-reviewed').sort((a,b)=>(b.publicationDate || b.year).localeCompare(a.publicationDate || a.year));
 const publicationCards = (items,localeKey) => `<div class="scholar-list">${items.map(item=>`<article class="publication-card" lang="en"><p class="eyebrow">${item.section==='peer-reviewed'?'Peer reviewed':'Preprint · Not peer reviewed'}${item.openAccess?' · Open access':''} · ${item.authors.startsWith('Tak Wing Yu')?'First author':'Co-author'}</p><h3>${escapeHtml(item.title)}</h3><p class="publication-citation">${publicationCitationHtml(item)}</p><p lang="${locales[localeKey].lang}">${publicationSummaryFor(item,localeKey)}</p>${renderPublicationActions(item,localeKey)}${item.journalUrl?`<p><a href="${item.journalUrl}">${item.openAccess?'Read open-access article':'Journal record'}</a></p>`:''}${item.earlierVersion?`<p><a href="${item.earlierVersion}">Earlier version available as a preprint.</a></p>`:''}</article>`).join('')}</div>`;
-const conferenceRecords = (localeKey) => conferences.map(c=>`<article class="publication-card" lang="${locales[localeKey].lang}"><h3 lang="en">${escapeHtml(c.title)}</h3><p><span lang="en">${escapeHtml(c.event)}</span> · ${c.year} · ${pick(localeKey,'Abstract','摘要','摘要')} ${c.id}</p><p>${c.format === 'Poster' ? pick(localeKey,'Poster','海報報告','海报展示') : pick(localeKey,'Oral presentation','口頭報告','口头报告')} · ${pick(localeKey,'Tak Wing Yu: Presenting author','報告作者：庾德榮','报告作者：庾德荣')}</p></article>`).join('');
+const conferenceRecords = (localeKey) => conferences.map(c=>{
+ const formatMap={'Plenary report-back / synthesis':pick(localeKey,'Plenary report-back / synthesis','全體會議綜合匯報','全体会议综合汇报'),'Oral presentation':pick(localeKey,'Oral presentation','口頭報告','口头报告'),'Poster':pick(localeKey,'Poster','海報報告','海报展示')};
+ const roleMap={'Report-back presenter':pick(localeKey,'Tak Wing Yu: Report-back presenter','報告角色：庾德榮（綜合匯報講者）','报告角色：庾德荣（综合汇报讲者）'),'Speaker and Panel Chair':pick(localeKey,'Tak Wing Yu: Speaker and Panel Chair','報告角色：庾德榮（講者及分組主持）','报告角色：庾德荣（讲者及分组主持）'),'Presenting author':pick(localeKey,'Tak Wing Yu: Presenting author','報告作者：庾德榮','报告作者：庾德荣')};
+ const when=localeKey==='zh-hant'?(c.dateLabelZhHant||c.year):localeKey==='zh-hans'?(c.dateLabelZhHans||c.year):(c.dateLabel||c.year);
+ const abstractPart=/^\d+$/.test(String(c.id))?` · ${pick(localeKey,'Abstract','摘要','摘要')} ${c.id}`:'';
+ const locPart=c.location?` · <span lang="en">${escapeHtml(c.location)}</span>`:'';
+ const linkPart=c.href?`<p><a href="${escapeHtml(c.href)}">${pick(localeKey,'Read related reflection','閱讀相關反思','阅读相关反思')}</a></p>`:'';
+ return `<article class="publication-card" lang="${locales[localeKey].lang}"><h3 lang="en">${escapeHtml(c.title)}</h3><p><span lang="en">${escapeHtml(c.event)}</span> · ${when}${abstractPart}${locPart}</p><p>${formatMap[c.format]||escapeHtml(c.format)} · ${roleMap[c.role]||escapeHtml(c.role)}</p>${linkPart}</article>`;
+}).join('');
 const buildPublicationsPage = localeKey => {
  const t=(...x)=>pick(localeKey,...x);
  const body=`<article class="portfolio-subpage"><section class="pilot-page-hero"><h1>${t('Publications','學術出版','学术出版')}</h1><p>${t('Formal scholarship, distinct from research projects and public writing.','正式學術成果，與研究項目及公開寫作分開呈現。','正式学术成果，与研究项目及公开写作分开呈现。')}</p></section><section class="section-block"><h2>${t('Peer-reviewed journal articles','經同行評審的期刊論文','经同行评审的期刊论文')}</h2>${publicationCards(journalPublications(),localeKey)}</section>${doctoralResearch(localeKey)}<section class="section-block"><h2>${t('Conference presentations','會議報告','会议报告')}</h2>${conferenceRecords(localeKey)}<p><a href="./media.html#talks">${t('Further verified talks and presentations','其他已核實的演講及報告','其他已核实的演讲及报告')}</a></p></section><section class="section-block"><h2>${t('Other scholarly outputs','其他學術成果','其他学术成果')}</h2>${publications.filter(p=>p.section==='preprint').map(p=>p.doi==='10.35542/osf.io/wnx8b_v1'?`<article class="publication-card"><p class="eyebrow">${t('Preprint · Not peer reviewed','預印本 · 未經同行評審','预印本 · 未经同行评审')}</p><h3>${t('VR in health professions education — EdArXiv preprint record','健康專業教育中的虛擬實境 — EdArXiv 預印本紀錄','健康专业教育中的虚拟现实 — EdArXiv 预印本记录')}</h3><p>${t('Deposited on EdArXiv / OSF (2025; repository metadata lists descriptive keywords rather than a formal manuscript title). Listed separately from the peer-reviewed journal articles above.','已存檔於 EdArXiv / OSF（2025年；儲存庫元數據以描述性關鍵詞而非正式論文標題著錄）。與上列同行評審期刊論文分開列出。','已存档于 EdArXiv / OSF（2025年；存储库元数据以描述性关键词而非正式论文标题著录）。与上列同行评审期刊论文分开列出。')}</p><a href="${p.url}">${t('View repository record','查看儲存庫紀錄','查看存储库记录')}</a></article>`:publicationCards([p],localeKey)).join('')}</section><section class="section-block"><h2>${t('Academic profiles','學術平台','学术平台')}</h2>${profileConnections(profile,localeKey,"publications")}</section></article>`;
@@ -3034,13 +3044,6 @@ const buildMediaPage = (localeKey) => {
       </article>
     </section>
     ${renderTalks(localeKey)}
-    <section class="section-block media-teaching" aria-labelledby="teaching-media-title" lang="en">
-      <div class="section-heading"><p class="eyebrow">Teaching and presentations</p><h2 id="teaching-media-title">Technology in teaching practice</h2></div>
-      <div class="media-format-grid">
-        <article class="media-format-card"><header><span class="media-format-number">01</span><span class="media-format-symbol" aria-hidden="true">▶</span></header><div><p class="media-format-status">Available to watch</p><h3>Short teaching showcase</h3><p>A brief introduction to virtual reality and artificial intelligence in physiotherapy teaching and learning.</p><a class="secondary-link" href="#featured-video">View the featured video</a></div></article>
-        <article class="media-format-card"><header><span class="media-format-number">02</span><span class="media-format-symbol" aria-hidden="true">▤</span></header><div><p class="media-format-status">Materials being curated</p><h3>Presentation materials</h3><p>Selected conference slides and supporting notes will be added when ready.</p><a class="secondary-link" href="#talks">Browse Talks &amp; Presentations</a></div></article>
-      </div>
-    </section>
     <section class="section-block media-instagram-section">
       <div class="section-heading"><p class="eyebrow">${media.instagramEyebrow}</p><div><h2>${media.instagramTitle}</h2><p>${media.instagramIntro}</p></div></div>
       ${profileConnections(profile,localeKey,"media")}
@@ -3481,7 +3484,7 @@ const addExternalLinkTargets = (html) => html.replace(/<a\b[^>]*>/gi, (tag) => {
 });
 
 const writeHtml = (filePath, html) => {
-  fs.writeFileSync(filePath, addExternalLinkTargets(html));
+  fs.writeFileSync(filePath, addExternalLinkTargets(filePath.includes(`${path.sep}zh-hans${path.sep}`) ? normaliseSimplifiedCopy(html) : html));
 };
 
 for (const [localeKey, locale] of Object.entries(locales)) {
@@ -3528,7 +3531,7 @@ for (const [localeKey, locale] of Object.entries(locales)) {
 ${posts.map((post) => `<item><title>${xmlEscape(stripHtml(titleFor(post, localeKey)))}</title><link>${absoluteUrlFor(localeKey, { post })}</link><guid isPermaLink="true">${absoluteUrlFor(localeKey, { post })}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate><description>${xmlEscape(summaryFor(post, localeKey, 220))}</description><category>${xmlEscape(categoryFor(post, locale))}</category></item>`).join("\n")}
 </channel></rss>`;
   fs.writeFileSync(path.join(localeRoot, "feed.xml"), feed);
-  const searchIndex = revampSearchIndex(buildSearchEntries(localeKey),localeKey,localeRoot);
+  const searchIndex = revampSearchIndex(buildSearchEntries(localeKey),localeKey,localeRoot).map(entry=>localeKey==='zh-hans' ? Object.fromEntries(Object.entries(entry).map(([key,value])=>[key,typeof value==='string' ? normaliseSimplifiedCopy(value) : value])) : entry);
   const localizedSearchIndex = localizePersonalName(JSON.stringify(searchIndex, null, 2), localeKey);
   fs.writeFileSync(path.join(localeRoot, "search-index.json"), `${localizedSearchIndex}\n`);
   const inlineSearchIndex = localizePersonalName(JSON.stringify(searchIndex), localeKey)

@@ -80,7 +80,7 @@ for (const file of htmlFiles) {
     .map((match) => attributes(match[0]).hreflang)
     .filter(Boolean);
   if (canonical.length) {
-    const expectedAlternates = relative(file) === "cardiorespiratory/index.html" ? ["en", "x-default"] : ["en", "zh-Hant", "zh-Hans", "x-default"];
+    const expectedAlternates = relative(file).startsWith("cardiorespiratory/") ? ["en", "x-default"] : ["en", "zh-Hant", "zh-Hans", "x-default"];
     for (const hreflang of expectedAlternates) {
       if (!alternates.includes(hreflang)) record(errors, file, `missing hreflang \"${hreflang}\"`);
     }

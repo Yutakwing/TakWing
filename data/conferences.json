@@ -1,5 +1,35 @@
 [
   {
+    "id": "hrc-report-back-2026",
+    "title": "Beyond Technology: A Human-Centred Future for Community Healthcare",
+    "format": "Plenary report-back / synthesis",
+    "year": 2026,
+    "dateLabel": "11 December 2026",
+    "dateLabelZhHant": "2026年12月11日",
+    "dateLabelZhHans": "2026年12月11日",
+    "event": "Healthcare Research Conference 2026 — Enhancing Health and Well-being: Community Health Perspectives",
+    "location": "Saint Francis University, Hong Kong",
+    "role": "Report-back presenter",
+    "href": "./posts/beyond-technology-community-healthcare-research-conference-2026.html",
+    "inMediaTalks": true,
+    "source": "Verified media.html record and published reflection, 11–13 December 2026"
+  },
+  {
+    "id": "ipcrf-2026",
+    "title": "From Novelty to Curriculum Integration: A Practical Toolkit for Implementing Virtual Reality in Health Professions Education",
+    "format": "Oral presentation",
+    "year": 2026,
+    "dateLabel": "30 July 2026",
+    "dateLabelZhHant": "2026年7月30日",
+    "dateLabelZhHans": "2026年7月30日",
+    "event": "International Postgraduate Conference and Research Forum (IPCRF) 2026",
+    "location": "The Education University of Hong Kong · B4-LP-03",
+    "role": "Speaker and Panel Chair",
+    "href": "./posts/why-universities-are-attracted-to-vr-and-why-novelty-is-not-enough.html",
+    "inMediaTalks": true,
+    "source": "Verified media.html record, 30 July 2026"
+  },
+  {
     "id": "25110",
     "title": "Student-Informed Pedagogical Adaptations in Physiotherapy Education: Insights from Physiotherapy Modules",
     "format": "Poster",

@@ -51,3 +51,16 @@ export function normaliseEditorialLanguages(html, locale) {
   }
   return tokens.join("");
 }
+
+// Keep the approved Mainland wording in generated copy, including TOC anchors.
+// The proper name of the funding scheme retains its official wording.
+export function normaliseSimplifiedCopy(html) {
+ const terms = [["头戴装置","头戴设备"],["投影片","幻灯片"],["资讯","信息"],["透过","通过"],["连结","连接"],["支援","支持"],["储存","存储"],["质素","质量"]];
+ return html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/gi).map(part=>{
+  if (/^<(?:script|style)\b/i.test(part)) return part;
+  const officialName="专业服务协进支援计划";
+  part=part.replaceAll(officialName,"__OFFICIAL_FUNDING_SCHEME__");
+  for (const [from,to] of terms) part=part.replaceAll(from,to);
+  return part.replaceAll("__OFFICIAL_FUNDING_SCHEME__",officialName);
+ }).join("");
+}
